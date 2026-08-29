@@ -2,7 +2,7 @@ import { createApp } from './app.js';
 import { readConfig } from './config.js';
 
 const config = readConfig();
-const app = createApp();
+const app = createApp(config);
 
 try {
   await app.listen(config);

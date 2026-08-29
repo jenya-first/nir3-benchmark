@@ -7,11 +7,11 @@ services:
       dockerfile: apps/benchmark-api/Dockerfile
     environment:
       HOST: 0.0.0.0
-      PORT: 4000
+      PORT: 4100
     ports:
-      - "4000:4000"
+      - "4100:4100"
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4100/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 5s
       timeout: 3s
       retries: 10

@@ -163,14 +163,18 @@ components:
         productType: { type: string, enum: [piece, bulk] }
         image: { $ref: '#/components/schemas/ImageAsset' }
     CatalogDetail:
-      allOf:
-        - { $ref: '#/components/schemas/CatalogSummary' }
-        - type: object
-          additionalProperties: false
-          required: [children, showcases]
-          properties:
-            children: { type: array, items: { $ref: '#/components/schemas/CatalogSummary' } }
-            showcases: { type: array, items: { $ref: '#/components/schemas/ShowcaseSummary' } }
+      type: object
+      additionalProperties: false
+      required: [id, slug, name, description, featured, image, children, showcases]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        name: { type: string }
+        description: { type: string }
+        featured: { type: boolean }
+        image: { $ref: '#/components/schemas/ImageAsset' }
+        children: { type: array, items: { $ref: '#/components/schemas/CatalogSummary' } }
+        showcases: { type: array, items: { $ref: '#/components/schemas/ShowcaseSummary' } }
     ProductAttribute:
       type: object
       additionalProperties: false

@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+import { createApp } from '../src/app.js';
+import { readConfig } from '../src/config.js';
+
+const config = readConfig({ PORT: '4000', BENCH_FIXED_DELAY_MS: '0', BENCH_DATASET_VERSION: '1.0.0' });
+
+test('all public GET routes and stable errors respond as contracted', async () => {
+  const app = createApp(config, undefined, false);
+  const cases = [
+    ['/health', 200], ['/v1/meta', 200], ['/v1/catalogs', 200], ['/v1/catalogs/oils', 200],
+    ['/v1/showcases/motor-oils?page=1&pageSize=24&sort=price-asc&quality=standard', 200],
+    ['/v1/products/synthetic-oil-5w30', 200], ['/v1/products/synthetic-oil-5w30/recommendations?limit=4', 200],
+    ['/v1/catalogs/missing', 404], ['/v1/products/missing', 404], ['/v1/showcases/missing', 404],
+    ['/v1/showcases/motor-oils?priceMin=200&priceMax=100', 400], ['/v1/showcases/motor-oils?page=0', 400],
+  ] as const;
+  for (const [url, status] of cases) assert.equal((await app.inject({ method: 'GET', url })).statusCode, status, url);
+  assert.deepEqual((await app.inject({ method: 'GET', url: '/v1/showcases/motor-oils?page=0' })).json(), {
+    code: 'INVALID_QUERY',
+    message: 'querystring/page must be >= 1',
+  });
+  await app.close();
+});
+
+test('data responses include deterministic benchmark headers and health has no delay headers', async () => {
+  const app = createApp(config, undefined, false);
+  const health = await app.inject({ method: 'GET', url: '/health' });
+  assert.equal(health.headers['server-timing'], undefined);
+  const data = await app.inject({ method: 'GET', url: '/v1/meta', headers: { 'x-request-id': 'test-request' } });
+  assert.equal(data.headers['x-dataset-version'], '1.0.0');
+  assert.equal(data.headers['cache-control'], 'no-store');
+  assert.match(String(data.headers['server-timing']), /^fixed-delay;dur=0, handler;dur=/);
+  assert.equal(data.headers['x-request-id'], 'test-request');
+  await app.close();
+});
+
+test('100 identical requests produce byte-equivalent bodies and no network fetch', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('External network access is forbidden'); };
+  const app = createApp(config, undefined, false);
+  try {
+    const hashes = new Set<string>();
+    for (let index = 0; index < 100; index++) {
+      const response = await app.inject({ method: 'GET', url: '/v1/showcases/motor-oils?page=1&pageSize=24&sort=price-desc&quality=standard&quality=premium' });
+      assert.equal(response.statusCode, 200);
+      hashes.add(createHash('sha256').update(response.body).digest('hex'));
+    }
+    assert.equal(hashes.size, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+    await app.close();
+  }
+});
+
+test('configured fixed delay is applied to data but not health', async () => {
+  const app = createApp({ ...config, fixedDelayMs: 25 }, undefined, false);
+  const healthStart = performance.now();
+  await app.inject({ method: 'GET', url: '/health' });
+  const healthElapsed = performance.now() - healthStart;
+  const dataStart = performance.now();
+  await app.inject({ method: 'GET', url: '/v1/catalogs' });
+  const dataElapsed = performance.now() - dataStart;
+  assert.ok(dataElapsed >= 20, `data elapsed ${dataElapsed}`);
+  assert.ok(dataElapsed > healthElapsed, `health ${healthElapsed}, data ${dataElapsed}`);
+  await app.close();
+});
