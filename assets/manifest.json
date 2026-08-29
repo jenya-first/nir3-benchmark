@@ -1,0 +1,576 @@
+{
+  "assets": [
+    {
+      "path": "/assets/catalog-1-480x320.webp",
+      "bytes": 2582
+    },
+    {
+      "path": "/assets/catalog-2-480x320.webp",
+      "bytes": 2746
+    },
+    {
+      "path": "/assets/catalog-3-480x320.webp",
+      "bytes": 3490
+    },
+    {
+      "path": "/assets/catalog-4-480x320.webp",
+      "bytes": 2656
+    },
+    {
+      "path": "/assets/catalog-5-480x320.webp",
+      "bytes": 2658
+    },
+    {
+      "path": "/assets/catalog-6-480x320.webp",
+      "bytes": 3154
+    },
+    {
+      "path": "/assets/hero-1280x720.webp",
+      "bytes": 10092
+    },
+    {
+      "path": "/assets/hero-1920x1080.webp",
+      "bytes": 15990
+    },
+    {
+      "path": "/assets/product-1-360x360.webp",
+      "bytes": 6160
+    },
+    {
+      "path": "/assets/product-1-gallery-2-800x800.webp",
+      "bytes": 16476
+    },
+    {
+      "path": "/assets/product-1-gallery-3-800x800.webp",
+      "bytes": 16476
+    },
+    {
+      "path": "/assets/product-1-gallery-800x800.webp",
+      "bytes": 16476
+    },
+    {
+      "path": "/assets/product-10-360x360.webp",
+      "bytes": 3892
+    },
+    {
+      "path": "/assets/product-10-gallery-800x800.webp",
+      "bytes": 9532
+    },
+    {
+      "path": "/assets/product-11-360x360.webp",
+      "bytes": 3666
+    },
+    {
+      "path": "/assets/product-11-gallery-800x800.webp",
+      "bytes": 9004
+    },
+    {
+      "path": "/assets/product-12-360x360.webp",
+      "bytes": 3308
+    },
+    {
+      "path": "/assets/product-12-gallery-800x800.webp",
+      "bytes": 8174
+    },
+    {
+      "path": "/assets/product-13-360x360.webp",
+      "bytes": 3680
+    },
+    {
+      "path": "/assets/product-13-gallery-800x800.webp",
+      "bytes": 9022
+    },
+    {
+      "path": "/assets/product-14-360x360.webp",
+      "bytes": 4000
+    },
+    {
+      "path": "/assets/product-14-gallery-800x800.webp",
+      "bytes": 9716
+    },
+    {
+      "path": "/assets/product-15-360x360.webp",
+      "bytes": 3386
+    },
+    {
+      "path": "/assets/product-15-gallery-800x800.webp",
+      "bytes": 8444
+    },
+    {
+      "path": "/assets/product-16-360x360.webp",
+      "bytes": 3820
+    },
+    {
+      "path": "/assets/product-16-gallery-800x800.webp",
+      "bytes": 9674
+    },
+    {
+      "path": "/assets/product-17-360x360.webp",
+      "bytes": 3536
+    },
+    {
+      "path": "/assets/product-17-gallery-800x800.webp",
+      "bytes": 8774
+    },
+    {
+      "path": "/assets/product-18-360x360.webp",
+      "bytes": 3632
+    },
+    {
+      "path": "/assets/product-18-gallery-800x800.webp",
+      "bytes": 9182
+    },
+    {
+      "path": "/assets/product-19-360x360.webp",
+      "bytes": 6160
+    },
+    {
+      "path": "/assets/product-19-gallery-800x800.webp",
+      "bytes": 16476
+    },
+    {
+      "path": "/assets/product-2-360x360.webp",
+      "bytes": 13590
+    },
+    {
+      "path": "/assets/product-2-gallery-800x800.webp",
+      "bytes": 26256
+    },
+    {
+      "path": "/assets/product-20-360x360.webp",
+      "bytes": 13590
+    },
+    {
+      "path": "/assets/product-20-gallery-800x800.webp",
+      "bytes": 26256
+    },
+    {
+      "path": "/assets/product-21-360x360.webp",
+      "bytes": 3876
+    },
+    {
+      "path": "/assets/product-21-gallery-800x800.webp",
+      "bytes": 9486
+    },
+    {
+      "path": "/assets/product-22-360x360.webp",
+      "bytes": 3704
+    },
+    {
+      "path": "/assets/product-22-gallery-800x800.webp",
+      "bytes": 9120
+    },
+    {
+      "path": "/assets/product-23-360x360.webp",
+      "bytes": 3908
+    },
+    {
+      "path": "/assets/product-23-gallery-800x800.webp",
+      "bytes": 9524
+    },
+    {
+      "path": "/assets/product-24-360x360.webp",
+      "bytes": 3972
+    },
+    {
+      "path": "/assets/product-24-gallery-800x800.webp",
+      "bytes": 9830
+    },
+    {
+      "path": "/assets/product-25-360x360.webp",
+      "bytes": 3986
+    },
+    {
+      "path": "/assets/product-25-gallery-800x800.webp",
+      "bytes": 9760
+    },
+    {
+      "path": "/assets/product-26-360x360.webp",
+      "bytes": 3992
+    },
+    {
+      "path": "/assets/product-26-gallery-800x800.webp",
+      "bytes": 10116
+    },
+    {
+      "path": "/assets/product-27-360x360.webp",
+      "bytes": 4002
+    },
+    {
+      "path": "/assets/product-27-gallery-800x800.webp",
+      "bytes": 10020
+    },
+    {
+      "path": "/assets/product-28-360x360.webp",
+      "bytes": 3892
+    },
+    {
+      "path": "/assets/product-28-gallery-800x800.webp",
+      "bytes": 9532
+    },
+    {
+      "path": "/assets/product-29-360x360.webp",
+      "bytes": 3906
+    },
+    {
+      "path": "/assets/product-29-gallery-800x800.webp",
+      "bytes": 9668
+    },
+    {
+      "path": "/assets/product-3-360x360.webp",
+      "bytes": 3982
+    },
+    {
+      "path": "/assets/product-3-gallery-800x800.webp",
+      "bytes": 9802
+    },
+    {
+      "path": "/assets/product-30-360x360.webp",
+      "bytes": 3718
+    },
+    {
+      "path": "/assets/product-30-gallery-800x800.webp",
+      "bytes": 9154
+    },
+    {
+      "path": "/assets/product-31-360x360.webp",
+      "bytes": 3916
+    },
+    {
+      "path": "/assets/product-31-gallery-800x800.webp",
+      "bytes": 9672
+    },
+    {
+      "path": "/assets/product-32-360x360.webp",
+      "bytes": 4000
+    },
+    {
+      "path": "/assets/product-32-gallery-800x800.webp",
+      "bytes": 9716
+    },
+    {
+      "path": "/assets/product-33-360x360.webp",
+      "bytes": 3904
+    },
+    {
+      "path": "/assets/product-33-gallery-800x800.webp",
+      "bytes": 9670
+    },
+    {
+      "path": "/assets/product-34-360x360.webp",
+      "bytes": 4000
+    },
+    {
+      "path": "/assets/product-34-gallery-800x800.webp",
+      "bytes": 10078
+    },
+    {
+      "path": "/assets/product-35-360x360.webp",
+      "bytes": 3998
+    },
+    {
+      "path": "/assets/product-35-gallery-800x800.webp",
+      "bytes": 9568
+    },
+    {
+      "path": "/assets/product-36-360x360.webp",
+      "bytes": 3922
+    },
+    {
+      "path": "/assets/product-36-gallery-800x800.webp",
+      "bytes": 9996
+    },
+    {
+      "path": "/assets/product-37-360x360.webp",
+      "bytes": 6160
+    },
+    {
+      "path": "/assets/product-37-gallery-800x800.webp",
+      "bytes": 16476
+    },
+    {
+      "path": "/assets/product-38-360x360.webp",
+      "bytes": 13590
+    },
+    {
+      "path": "/assets/product-38-gallery-800x800.webp",
+      "bytes": 26256
+    },
+    {
+      "path": "/assets/product-39-360x360.webp",
+      "bytes": 3876
+    },
+    {
+      "path": "/assets/product-39-gallery-800x800.webp",
+      "bytes": 9486
+    },
+    {
+      "path": "/assets/product-4-360x360.webp",
+      "bytes": 3298
+    },
+    {
+      "path": "/assets/product-4-gallery-800x800.webp",
+      "bytes": 8150
+    },
+    {
+      "path": "/assets/product-40-360x360.webp",
+      "bytes": 3704
+    },
+    {
+      "path": "/assets/product-40-gallery-800x800.webp",
+      "bytes": 9120
+    },
+    {
+      "path": "/assets/product-41-360x360.webp",
+      "bytes": 3908
+    },
+    {
+      "path": "/assets/product-41-gallery-800x800.webp",
+      "bytes": 9524
+    },
+    {
+      "path": "/assets/product-42-360x360.webp",
+      "bytes": 3972
+    },
+    {
+      "path": "/assets/product-42-gallery-800x800.webp",
+      "bytes": 9830
+    },
+    {
+      "path": "/assets/product-43-360x360.webp",
+      "bytes": 3986
+    },
+    {
+      "path": "/assets/product-43-gallery-800x800.webp",
+      "bytes": 9760
+    },
+    {
+      "path": "/assets/product-44-360x360.webp",
+      "bytes": 3992
+    },
+    {
+      "path": "/assets/product-44-gallery-800x800.webp",
+      "bytes": 10116
+    },
+    {
+      "path": "/assets/product-45-360x360.webp",
+      "bytes": 4002
+    },
+    {
+      "path": "/assets/product-45-gallery-800x800.webp",
+      "bytes": 10020
+    },
+    {
+      "path": "/assets/product-46-360x360.webp",
+      "bytes": 3892
+    },
+    {
+      "path": "/assets/product-46-gallery-800x800.webp",
+      "bytes": 9532
+    },
+    {
+      "path": "/assets/product-47-360x360.webp",
+      "bytes": 3906
+    },
+    {
+      "path": "/assets/product-47-gallery-800x800.webp",
+      "bytes": 9668
+    },
+    {
+      "path": "/assets/product-48-360x360.webp",
+      "bytes": 3718
+    },
+    {
+      "path": "/assets/product-48-gallery-800x800.webp",
+      "bytes": 9154
+    },
+    {
+      "path": "/assets/product-49-360x360.webp",
+      "bytes": 3680
+    },
+    {
+      "path": "/assets/product-49-gallery-800x800.webp",
+      "bytes": 9022
+    },
+    {
+      "path": "/assets/product-5-360x360.webp",
+      "bytes": 3908
+    },
+    {
+      "path": "/assets/product-5-gallery-800x800.webp",
+      "bytes": 9524
+    },
+    {
+      "path": "/assets/product-50-360x360.webp",
+      "bytes": 3046
+    },
+    {
+      "path": "/assets/product-50-gallery-800x800.webp",
+      "bytes": 7446
+    },
+    {
+      "path": "/assets/product-51-360x360.webp",
+      "bytes": 4000
+    },
+    {
+      "path": "/assets/product-51-gallery-800x800.webp",
+      "bytes": 9716
+    },
+    {
+      "path": "/assets/product-52-360x360.webp",
+      "bytes": 3386
+    },
+    {
+      "path": "/assets/product-52-gallery-800x800.webp",
+      "bytes": 8444
+    },
+    {
+      "path": "/assets/product-53-360x360.webp",
+      "bytes": 3820
+    },
+    {
+      "path": "/assets/product-53-gallery-800x800.webp",
+      "bytes": 9674
+    },
+    {
+      "path": "/assets/product-54-360x360.webp",
+      "bytes": 3536
+    },
+    {
+      "path": "/assets/product-54-gallery-800x800.webp",
+      "bytes": 8774
+    },
+    {
+      "path": "/assets/product-55-360x360.webp",
+      "bytes": 3632
+    },
+    {
+      "path": "/assets/product-55-gallery-800x800.webp",
+      "bytes": 9182
+    },
+    {
+      "path": "/assets/product-56-360x360.webp",
+      "bytes": 3046
+    },
+    {
+      "path": "/assets/product-56-gallery-800x800.webp",
+      "bytes": 7446
+    },
+    {
+      "path": "/assets/product-57-360x360.webp",
+      "bytes": 3046
+    },
+    {
+      "path": "/assets/product-57-gallery-800x800.webp",
+      "bytes": 7446
+    },
+    {
+      "path": "/assets/product-58-360x360.webp",
+      "bytes": 3210
+    },
+    {
+      "path": "/assets/product-58-gallery-800x800.webp",
+      "bytes": 7564
+    },
+    {
+      "path": "/assets/product-59-360x360.webp",
+      "bytes": 3388
+    },
+    {
+      "path": "/assets/product-59-gallery-800x800.webp",
+      "bytes": 7928
+    },
+    {
+      "path": "/assets/product-6-360x360.webp",
+      "bytes": 3972
+    },
+    {
+      "path": "/assets/product-6-gallery-800x800.webp",
+      "bytes": 9830
+    },
+    {
+      "path": "/assets/product-60-360x360.webp",
+      "bytes": 3046
+    },
+    {
+      "path": "/assets/product-60-gallery-800x800.webp",
+      "bytes": 7446
+    },
+    {
+      "path": "/assets/product-61-360x360.webp",
+      "bytes": 3290
+    },
+    {
+      "path": "/assets/product-61-gallery-800x800.webp",
+      "bytes": 7900
+    },
+    {
+      "path": "/assets/product-62-360x360.webp",
+      "bytes": 3046
+    },
+    {
+      "path": "/assets/product-62-gallery-800x800.webp",
+      "bytes": 7446
+    },
+    {
+      "path": "/assets/product-63-360x360.webp",
+      "bytes": 3046
+    },
+    {
+      "path": "/assets/product-63-gallery-800x800.webp",
+      "bytes": 7446
+    },
+    {
+      "path": "/assets/product-64-360x360.webp",
+      "bytes": 3210
+    },
+    {
+      "path": "/assets/product-64-gallery-800x800.webp",
+      "bytes": 7564
+    },
+    {
+      "path": "/assets/product-7-360x360.webp",
+      "bytes": 3986
+    },
+    {
+      "path": "/assets/product-7-gallery-800x800.webp",
+      "bytes": 9760
+    },
+    {
+      "path": "/assets/product-8-360x360.webp",
+      "bytes": 3808
+    },
+    {
+      "path": "/assets/product-8-gallery-800x800.webp",
+      "bytes": 9670
+    },
+    {
+      "path": "/assets/product-9-360x360.webp",
+      "bytes": 3614
+    },
+    {
+      "path": "/assets/product-9-gallery-800x800.webp",
+      "bytes": 9242
+    },
+    {
+      "path": "/assets/showcase-1-480x320.webp",
+      "bytes": 3154
+    },
+    {
+      "path": "/assets/showcase-2-480x320.webp",
+      "bytes": 3686
+    },
+    {
+      "path": "/assets/showcase-3-480x320.webp",
+      "bytes": 3282
+    },
+    {
+      "path": "/assets/showcase-4-480x320.webp",
+      "bytes": 3344
+    },
+    {
+      "path": "/assets/showcase-5-480x320.webp",
+      "bytes": 3498
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+[
+  {
+    "id": 1,
+    "slug": "oils",
+    "name": "Запчасти",
+    "description": "Каталог «Запчасти»",
+    "featured": true,
+    "image": {
+      "id": "catalog-1-480x320",
+      "src": "/assets/catalog-1-480x320.webp",
+      "alt": "Запчасти",
+      "width": 480,
+      "height": 320
+    },
+    "children": [
+      {
+        "id": 2,
+        "slug": "aksessuary",
+        "name": "Аксессуары",
+        "description": "Каталог «Аксессуары»",
+        "featured": true,
+        "image": {
+          "id": "catalog-2-480x320",
+          "src": "/assets/catalog-2-480x320.webp",
+          "alt": "Аксессуары",
+          "width": 480,
+          "height": 320
+        }
+      },
+      {
+        "id": 3,
+        "slug": "soputstvuyuschie-tovary",
+        "name": "Сопутствующие товары",
+        "description": "Каталог «Сопутствующие товары»",
+        "featured": true,
+        "image": {
+          "id": "catalog-3-480x320",
+          "src": "/assets/catalog-3-480x320.webp",
+          "alt": "Сопутствующие товары",
+          "width": 480,
+          "height": 320
+        }
+      },
+      {
+        "id": 4,
+        "slug": "avtohimiya",
+        "name": "Автохимия",
+        "description": "Каталог «Автохимия»",
+        "featured": false,
+        "image": {
+          "id": "catalog-4-480x320",
+          "src": "/assets/catalog-4-480x320.webp",
+          "alt": "Автохимия",
+          "width": 480,
+          "height": 320
+        }
+      }
+    ],
+    "showcases": [
+      {
+        "id": 1,
+        "slug": "motor-oils",
+        "name": "Моторные масла",
+        "productType": "piece",
+        "description": "Фиксированная витрина «Моторные масла»",
+        "image": {
+          "id": "showcase-1-480x320",
+          "src": "/assets/showcase-1-480x320.webp",
+          "alt": "Моторные масла",
+          "width": 480,
+          "height": 320
+        }
+      },
+      {
+        "id": 2,
+        "slug": "transmission-oils",
+        "name": "Трансмиссионные масла",
+        "productType": "piece",
+        "description": "Фиксированная витрина «Трансмиссионные масла»",
+        "image": {
+          "id": "showcase-2-480x320",
+          "src": "/assets/showcase-2-480x320.webp",
+          "alt": "Трансмиссионные масла",
+          "width": 480,
+          "height": 320
+        }
+      },
+      {
+        "id": 3,
+        "slug": "oil-filters",
+        "name": "Масляные фильтры",
+        "productType": "piece",
+        "description": "Фиксированная витрина «Масляные фильтры»",
+        "image": {
+          "id": "showcase-3-480x320",
+          "src": "/assets/showcase-3-480x320.webp",
+          "alt": "Масляные фильтры",
+          "width": 480,
+          "height": 320
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "aksessuary",
+    "name": "Аксессуары",
+    "description": "Каталог «Аксессуары»",
+    "featured": true,
+    "image": {
+      "id": "catalog-2-480x320",
+      "src": "/assets/catalog-2-480x320.webp",
+      "alt": "Аксессуары",
+      "width": 480,
+      "height": 320
+    },
+    "children": [],
+    "showcases": [
+      {
+        "id": 2,
+        "slug": "transmission-oils",
+        "name": "Трансмиссионные масла",
+        "productType": "piece",
+        "description": "Фиксированная витрина «Трансмиссионные масла»",
+        "image": {
+          "id": "showcase-2-480x320",
+          "src": "/assets/showcase-2-480x320.webp",
+          "alt": "Трансмиссионные масла",
+          "width": 480,
+          "height": 320
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "soputstvuyuschie-tovary",
+    "name": "Сопутствующие товары",
+    "description": "Каталог «Сопутствующие товары»",
+    "featured": true,
+    "image": {
+      "id": "catalog-3-480x320",
+      "src": "/assets/catalog-3-480x320.webp",
+      "alt": "Сопутствующие товары",
+      "width": 480,
+      "height": 320
+    },
+    "children": [],
+    "showcases": [
+      {
+        "id": 3,
+        "slug": "oil-filters",
+        "name": "Масляные фильтры",
+        "productType": "piece",
+        "description": "Фиксированная витрина «Масляные фильтры»",
+        "image": {
+          "id": "showcase-3-480x320",
+          "src": "/assets/showcase-3-480x320.webp",
+          "alt": "Масляные фильтры",
+          "width": 480,
+          "height": 320
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "avtohimiya",
+    "name": "Автохимия",
+    "description": "Каталог «Автохимия»",
+    "featured": false,
+    "image": {
+      "id": "catalog-4-480x320",
+      "src": "/assets/catalog-4-480x320.webp",
+      "alt": "Автохимия",
+      "width": 480,
+      "height": 320
+    },
+    "children": [],
+    "showcases": [
+      {
+        "id": 4,
+        "slug": "air-filters",
+        "name": "Воздушные фильтры",
+        "productType": "piece",
+        "description": "Фиксированная витрина «Воздушные фильтры»",
+        "image": {
+          "id": "showcase-4-480x320",
+          "src": "/assets/showcase-4-480x320.webp",
+          "alt": "Воздушные фильтры",
+          "width": 480,
+          "height": 320
+        }
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "avtomasla",
+    "name": "Автомасла",
+    "description": "Каталог «Автомасла»",
+    "featured": false,
+    "image": {
+      "id": "catalog-5-480x320",
+      "src": "/assets/catalog-5-480x320.webp",
+      "alt": "Автомасла",
+      "width": 480,
+      "height": 320
+    },
+    "children": [],
+    "showcases": [
+      {
+        "id": 5,
+        "slug": "service-fluids",
+        "name": "Технические жидкости",
+        "productType": "bulk",
+        "description": "Фиксированная витрина «Технические жидкости»",
+        "image": {
+          "id": "showcase-5-480x320",
+          "src": "/assets/showcase-5-480x320.webp",
+          "alt": "Технические жидкости",
+          "width": 480,
+          "height": 320
+        }
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "motornye-masla",
+    "name": "Моторные масла",
+    "description": "Каталог «Моторные масла»",
+    "featured": false,
+    "image": {
+      "id": "catalog-6-480x320",
+      "src": "/assets/catalog-6-480x320.webp",
+      "alt": "Моторные масла",
+      "width": 480,
+      "height": 320
+    },
+    "children": [],
+    "showcases": [
+      {
+        "id": 1,
+        "slug": "motor-oils",
+        "name": "Моторные масла",
+        "productType": "piece",
+        "description": "Фиксированная витрина «Моторные масла»",
+        "image": {
+          "id": "showcase-1-480x320",
+          "src": "/assets/showcase-1-480x320.webp",
+          "alt": "Моторные масла",
+          "width": 480,
+          "height": 320
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "id": 268,
+  "title": "Фильтр масляный GAZ G21, FOTON",
+  "description": "",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Бренд запчасти",
+        "type": "customentity",
+        "value": "FOTON"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#F0F0F0",
+  "originalId": "c082c864-4a99-11f0-0a80-0c8d00459bdc",
+  "showcaseId": 74,
+  "showcase": {
+    "id": 74,
+    "name": "Масляные фильтры",
+    "hasMainCharacteristic": false,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [],
+      "filter": [
+        {
+          "name": "Бренд запчасти",
+          "values": [
+            "LYNXauto",
+            "LADA",
+            "TOYOTA LEXUS",
+            "VOLVO",
+            "KIA HYUNDAI",
+            "NISSAN INFINITI",
+            "JAPANPARTS",
+            "GOODWILL",
+            "FORD",
+            "AMD",
+            "Ливны",
+            "MANDO",
+            "MARSHALL",
+            "Vag",
+            "FOTON",
+            "RENAULT",
+            "BMW",
+            "Hengst",
+            "Mazda",
+            "MECAFILTER",
+            "SCT Germany",
+            "GENERAL MOTORS",
+            "M-FILTER",
+            "WINKOD",
+            "FLEETGUARD",
+            "LAND ROVER",
+            "MANN-FILTER",
+            "STELLOX",
+            "Green filter",
+            "FILTRON"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "250",
+            "1200"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "maslyanye-filtry",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 269,
+      "articleNumber": "SPM40004240A7507",
+      "quantity": 5,
+      "reserved": 0,
+      "price": 700,
+      "originalId": "c082c864-4a99-11f0-0a80-0c8d00459bdc",
+      "modifications": [],
+      "productId": 268,
+      "files": []
+    }
+  ]
+}

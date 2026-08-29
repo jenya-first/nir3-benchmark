@@ -1,0 +1,197 @@
+{
+  "id": 506,
+  "title": "Havens Robusta Perfo SAE 10W40 API CK-4/SN, CJ-4/SN, ACEA E9",
+  "description": "",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Проверено лабораторно",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "name": "SAE",
+        "type": "customentity",
+        "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости",
+        "value": "10W40"
+      },
+      {
+        "name": "ACEA",
+        "type": "string",
+        "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб.",
+        "value": "E9"
+      },
+      {
+        "name": "API",
+        "type": "string",
+        "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства.",
+        "value": "CK-4, SN, CJ-4"
+      },
+      {
+        "name": "Бренд масла",
+        "type": "customentity",
+        "value": "Havens"
+      },
+      {
+        "name": "Страна бренда",
+        "type": "customentity",
+        "value": "ОАЭ"
+      },
+      {
+        "name": "Страна-изготовитель",
+        "type": "customentity",
+        "value": "ОАЭ"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#F0F0F0",
+  "originalId": "91f156d6-664a-11f0-0a80-198100361b67",
+  "showcaseId": 46,
+  "showcase": {
+    "id": 46,
+    "name": "Фасованные моторные масла",
+    "hasMainCharacteristic": true,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [
+        388,
+        562,
+        364
+      ],
+      "filter": [
+        {
+          "name": "Качество",
+          "values": [
+            "Стандартное",
+            "Премиальное",
+            "Улучшенное",
+            "В очереди на испытания"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Проверено лабораторно",
+          "values": [
+            "false",
+            "true"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "SAE",
+          "values": [
+            "10W40",
+            "5W40",
+            "0W20",
+            "5W30",
+            "0W30",
+            "0W40"
+          ],
+          "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+        },
+        {
+          "name": "ACEA",
+          "values": [
+            "A3/B4",
+            "C3",
+            "A1/B1",
+            "E6",
+            "E9",
+            "C2",
+            "E4",
+            "E7",
+            "C5",
+            "A5/B5"
+          ],
+          "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+        },
+        {
+          "name": "API",
+          "values": [
+            "SL/CF",
+            "SN PLUS",
+            "SN/CF",
+            "SM/CF",
+            "SN",
+            "CF",
+            "SP",
+            "CK-4",
+            "CJ-4",
+            "SP(RC)",
+            "CI-4"
+          ],
+          "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+        },
+        {
+          "name": "Бренд масла",
+          "values": [
+            "Havens",
+            "MAG",
+            "ZIC"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Применение",
+          "values": [
+            "Легкомоторный транспорт",
+            "Коммерческий транспорт"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна бренда",
+          "values": [
+            "ОАЭ",
+            "Южная Корея"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна-изготовитель",
+          "values": [
+            "ОАЭ",
+            "Неизвестно"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "ILSAC",
+          "values": [
+            "GF-6A"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "750",
+            "6430"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "fasovannye-motornye-masla",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 512,
+      "articleNumber": "HRP10W40CK420",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 11650,
+      "originalId": "947428ae-664a-11f0-0a80-11520036fbd8",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "20л"
+        }
+      ],
+      "productId": 506,
+      "files": []
+    }
+  ]
+}

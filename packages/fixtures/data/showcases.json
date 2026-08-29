@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "slug": "motor-oils",
+    "name": "Моторные масла",
+    "productType": "piece",
+    "description": "Фиксированная витрина «Моторные масла»",
+    "image": {
+      "id": "showcase-1-480x320",
+      "src": "/assets/showcase-1-480x320.webp",
+      "alt": "Моторные масла",
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "id": 2,
+    "slug": "transmission-oils",
+    "name": "Трансмиссионные масла",
+    "productType": "piece",
+    "description": "Фиксированная витрина «Трансмиссионные масла»",
+    "image": {
+      "id": "showcase-2-480x320",
+      "src": "/assets/showcase-2-480x320.webp",
+      "alt": "Трансмиссионные масла",
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "id": 3,
+    "slug": "oil-filters",
+    "name": "Масляные фильтры",
+    "productType": "piece",
+    "description": "Фиксированная витрина «Масляные фильтры»",
+    "image": {
+      "id": "showcase-3-480x320",
+      "src": "/assets/showcase-3-480x320.webp",
+      "alt": "Масляные фильтры",
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "id": 4,
+    "slug": "air-filters",
+    "name": "Воздушные фильтры",
+    "productType": "piece",
+    "description": "Фиксированная витрина «Воздушные фильтры»",
+    "image": {
+      "id": "showcase-4-480x320",
+      "src": "/assets/showcase-4-480x320.webp",
+      "alt": "Воздушные фильтры",
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "id": 5,
+    "slug": "service-fluids",
+    "name": "Технические жидкости",
+    "productType": "bulk",
+    "description": "Фиксированная витрина «Технические жидкости»",
+    "image": {
+      "id": "showcase-5-480x320",
+      "src": "/assets/showcase-5-480x320.webp",
+      "alt": "Технические жидкости",
+      "width": 480,
+      "height": 320
+    }
+  }
+]

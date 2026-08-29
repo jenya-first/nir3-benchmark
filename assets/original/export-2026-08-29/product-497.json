@@ -1,0 +1,213 @@
+{
+  "id": 497,
+  "title": "MAG ENDURANCE PLUS 5W30 API CK-4, ACEA E6/E9",
+  "description": "",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Проверено лабораторно",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "name": "SAE",
+        "type": "customentity",
+        "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости",
+        "value": "5W30"
+      },
+      {
+        "name": "ACEA",
+        "type": "string",
+        "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб.",
+        "value": "E6, E9"
+      },
+      {
+        "name": "API",
+        "type": "string",
+        "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства.",
+        "value": "CK-4"
+      },
+      {
+        "name": "Бренд масла",
+        "type": "customentity",
+        "value": "MAG"
+      },
+      {
+        "name": "Страна бренда",
+        "type": "customentity",
+        "value": "ОАЭ"
+      },
+      {
+        "name": "Страна-изготовитель",
+        "type": "customentity",
+        "value": "ОАЭ"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#F0F0F0",
+  "originalId": "79d10b04-6614-11f0-0a80-0e40002cf26b",
+  "showcaseId": 46,
+  "showcase": {
+    "id": 46,
+    "name": "Фасованные моторные масла",
+    "hasMainCharacteristic": true,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [
+        388,
+        562,
+        364
+      ],
+      "filter": [
+        {
+          "name": "Качество",
+          "values": [
+            "Стандартное",
+            "Премиальное",
+            "Улучшенное",
+            "В очереди на испытания"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Проверено лабораторно",
+          "values": [
+            "false",
+            "true"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "SAE",
+          "values": [
+            "10W40",
+            "5W40",
+            "0W20",
+            "5W30",
+            "0W30",
+            "0W40"
+          ],
+          "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+        },
+        {
+          "name": "ACEA",
+          "values": [
+            "A3/B4",
+            "C3",
+            "A1/B1",
+            "E6",
+            "E9",
+            "C2",
+            "E4",
+            "E7",
+            "C5",
+            "A5/B5"
+          ],
+          "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+        },
+        {
+          "name": "API",
+          "values": [
+            "SL/CF",
+            "SN PLUS",
+            "SN/CF",
+            "SM/CF",
+            "SN",
+            "CF",
+            "SP",
+            "CK-4",
+            "CJ-4",
+            "SP(RC)",
+            "CI-4"
+          ],
+          "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+        },
+        {
+          "name": "Бренд масла",
+          "values": [
+            "Havens",
+            "MAG",
+            "ZIC"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Применение",
+          "values": [
+            "Легкомоторный транспорт",
+            "Коммерческий транспорт"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна бренда",
+          "values": [
+            "ОАЭ",
+            "Южная Корея"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна-изготовитель",
+          "values": [
+            "ОАЭ",
+            "Неизвестно"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "ILSAC",
+          "values": [
+            "GF-6A"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "750",
+            "6430"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "fasovannye-motornye-masla",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 502,
+      "articleNumber": "6290360973555",
+      "quantity": 1,
+      "reserved": 0,
+      "price": 16560,
+      "originalId": "d395207a-6614-11f0-0a80-0462002be49c",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "20л"
+        }
+      ],
+      "productId": 497,
+      "files": []
+    },
+    {
+      "id": 503,
+      "articleNumber": "6290360974156",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 148150,
+      "originalId": "4a847f3c-6615-11f0-0a80-14ba002c60c3",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "208л"
+        }
+      ],
+      "productId": 497,
+      "files": []
+    }
+  ]
+}

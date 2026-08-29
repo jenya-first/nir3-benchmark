@@ -1,0 +1,88 @@
+{
+  "id": 306,
+  "title": "Масляный фильтр Vag",
+  "description": "",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Бренд запчасти",
+        "type": "customentity",
+        "value": "Vag"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#F0F0F0",
+  "originalId": "0b909a0d-d77a-11ef-0a80-04fd00e4ee94",
+  "showcaseId": 74,
+  "showcase": {
+    "id": 74,
+    "name": "Масляные фильтры",
+    "hasMainCharacteristic": false,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [],
+      "filter": [
+        {
+          "name": "Бренд запчасти",
+          "values": [
+            "LYNXauto",
+            "LADA",
+            "TOYOTA LEXUS",
+            "VOLVO",
+            "KIA HYUNDAI",
+            "NISSAN INFINITI",
+            "JAPANPARTS",
+            "GOODWILL",
+            "FORD",
+            "AMD",
+            "Ливны",
+            "MANDO",
+            "MARSHALL",
+            "Vag",
+            "FOTON",
+            "RENAULT",
+            "BMW",
+            "Hengst",
+            "Mazda",
+            "MECAFILTER",
+            "SCT Germany",
+            "GENERAL MOTORS",
+            "M-FILTER",
+            "WINKOD",
+            "FLEETGUARD",
+            "LAND ROVER",
+            "MANN-FILTER",
+            "STELLOX",
+            "Green filter",
+            "FILTRON"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "250",
+            "1200"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "maslyanye-filtry",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 307,
+      "articleNumber": "06l115562",
+      "quantity": 2,
+      "reserved": 0,
+      "price": 400,
+      "originalId": "0b909a0d-d77a-11ef-0a80-04fd00e4ee94",
+      "modifications": [],
+      "productId": 306,
+      "files": []
+    }
+  ]
+}

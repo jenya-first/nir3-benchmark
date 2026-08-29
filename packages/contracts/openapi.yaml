@@ -1,0 +1,285 @@
+openapi: 3.1.0
+info:
+  title: NIR3 Benchmark API
+  version: 1.0.0
+servers:
+  - url: http://api.benchmark.local
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service readiness
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
+  /v1/meta:
+    get:
+      operationId: getMeta
+      responses:
+        '200': { $ref: '#/components/responses/MetaResponse' }
+  /v1/catalogs:
+    get:
+      operationId: getCatalogs
+      responses:
+        '200':
+          description: Catalog list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/CatalogSummary' }
+  /v1/catalogs/{slug}:
+    get:
+      operationId: getCatalog
+      parameters: [{ $ref: '#/components/parameters/Slug' }]
+      responses:
+        '200':
+          description: Catalog details
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CatalogDetail' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/showcases/{slug}:
+    get:
+      operationId: getShowcase
+      parameters:
+        - { $ref: '#/components/parameters/Slug' }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 48, default: 24 } }
+        - { name: sort, in: query, schema: { $ref: '#/components/schemas/Sort' } }
+        - { name: quality, in: query, schema: { type: array, items: { type: string } }, style: form, explode: true }
+        - { name: viscosity, in: query, schema: { type: array, items: { type: string } }, style: form, explode: true }
+        - { name: brand, in: query, schema: { type: array, items: { type: string } }, style: form, explode: true }
+        - { name: priceMin, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: priceMax, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        '200':
+          description: Filtered showcase
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowcasePageResponse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/products/{slug}:
+    get:
+      operationId: getProduct
+      parameters: [{ $ref: '#/components/parameters/Slug' }]
+      responses:
+        '200':
+          description: Product details
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductDetail' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/products/{slug}/recommendations:
+    get:
+      operationId: getRecommendations
+      parameters:
+        - { $ref: '#/components/parameters/Slug' }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 8, default: 4 } }
+      responses:
+        '200':
+          description: Stable recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ProductCard' }
+        '404': { $ref: '#/components/responses/NotFound' }
+components:
+  parameters:
+    Slug: { name: slug, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' } }
+  responses:
+    MetaResponse:
+      description: Dataset metadata
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/DatasetMeta' }
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties: { status: { type: string, const: ok } }
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code: { type: string, enum: [NOT_FOUND, INVALID_QUERY, INTERNAL_ERROR] }
+        message: { type: string }
+    Money:
+      type: object
+      additionalProperties: false
+      required: [amountMinor, currency]
+      properties:
+        amountMinor: { type: integer, minimum: 0 }
+        currency: { type: string, const: RUB }
+    ImageAsset:
+      type: object
+      additionalProperties: false
+      required: [id, src, alt, width, height]
+      properties:
+        id: { type: string }
+        src: { type: string, pattern: '^/assets/' }
+        alt: { type: string }
+        width: { type: integer, minimum: 1 }
+        height: { type: integer, minimum: 1 }
+        srcSet:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [src, width]
+            properties:
+              src: { type: string, pattern: '^/assets/' }
+              width: { type: integer, minimum: 1 }
+    CatalogSummary:
+      type: object
+      additionalProperties: false
+      required: [id, slug, name, description, featured, image]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        name: { type: string }
+        description: { type: string }
+        featured: { type: boolean }
+        image: { $ref: '#/components/schemas/ImageAsset' }
+    ShowcaseSummary:
+      type: object
+      additionalProperties: false
+      required: [id, slug, name, description, productType, image]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        name: { type: string }
+        description: { type: string }
+        productType: { type: string, enum: [piece, bulk] }
+        image: { $ref: '#/components/schemas/ImageAsset' }
+    CatalogDetail:
+      allOf:
+        - { $ref: '#/components/schemas/CatalogSummary' }
+        - type: object
+          additionalProperties: false
+          required: [children, showcases]
+          properties:
+            children: { type: array, items: { $ref: '#/components/schemas/CatalogSummary' } }
+            showcases: { type: array, items: { $ref: '#/components/schemas/ShowcaseSummary' } }
+    ProductAttribute:
+      type: object
+      additionalProperties: false
+      required: [key, label, value]
+      properties: { key: { type: string }, label: { type: string }, value: { type: string } }
+    ProductVariant:
+      type: object
+      additionalProperties: false
+      required: [id, sku, label, price, stock, image]
+      properties:
+        id: { type: string }
+        sku: { type: string }
+        label: { type: string }
+        price: { $ref: '#/components/schemas/Money' }
+        stock: { type: integer, minimum: 0 }
+        image: { $ref: '#/components/schemas/ImageAsset' }
+    FilterValues:
+      type: object
+      additionalProperties: false
+      required: [quality, viscosity, brand]
+      properties: { quality: { type: string }, viscosity: { type: string }, brand: { type: string } }
+    ProductCard:
+      type: object
+      additionalProperties: false
+      required: [id, slug, title, shortDescription, image, minPrice, badge, filterValues]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        title: { type: string }
+        shortDescription: { type: string }
+        image: { $ref: '#/components/schemas/ImageAsset' }
+        minPrice: { $ref: '#/components/schemas/Money' }
+        badge: { type: [string, 'null'], enum: [standard, improved, premium, null] }
+        filterValues: { $ref: '#/components/schemas/FilterValues' }
+    ProductDetail:
+      type: object
+      additionalProperties: false
+      required: [id, slug, title, description, showcase, gallery, attributes, variants]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        title: { type: string }
+        description: { type: string }
+        showcase:
+          type: object
+          additionalProperties: false
+          required: [id, slug, name, productType]
+          properties:
+            id: { type: integer }
+            slug: { type: string }
+            name: { type: string }
+            productType: { type: string, enum: [piece, bulk] }
+        gallery: { type: array, minItems: 1, items: { $ref: '#/components/schemas/ImageAsset' } }
+        attributes: { type: array, minItems: 6, maxItems: 8, items: { $ref: '#/components/schemas/ProductAttribute' } }
+        variants: { type: array, minItems: 1, items: { $ref: '#/components/schemas/ProductVariant' } }
+    FilterOption:
+      type: object
+      additionalProperties: false
+      required: [value, label, count]
+      properties: { value: { type: string }, label: { type: string }, count: { type: integer, minimum: 0 } }
+    FilterDefinition:
+      type: object
+      additionalProperties: false
+      required: [key, label, type, options]
+      properties:
+        key: { type: string, enum: [quality, viscosity, brand] }
+        label: { type: string }
+        type: { type: string, const: multi-select }
+        options: { type: array, items: { $ref: '#/components/schemas/FilterOption' } }
+    AppliedFilters:
+      type: object
+      additionalProperties: false
+      required: [quality, viscosity, brand]
+      properties:
+        quality: { type: array, items: { type: string } }
+        viscosity: { type: array, items: { type: string } }
+        brand: { type: array, items: { type: string } }
+        priceMin: { type: integer, minimum: 0 }
+        priceMax: { type: integer, minimum: 0 }
+    Sort: { type: string, enum: [price-asc, price-desc, title-asc], default: price-asc }
+    ShowcasePageResponse:
+      type: object
+      additionalProperties: false
+      required: [showcase, filters, appliedFilters, sort, products]
+      properties:
+        showcase: { $ref: '#/components/schemas/ShowcaseSummary' }
+        filters: { type: array, items: { $ref: '#/components/schemas/FilterDefinition' } }
+        appliedFilters: { $ref: '#/components/schemas/AppliedFilters' }
+        sort: { $ref: '#/components/schemas/Sort' }
+        products:
+          type: object
+          additionalProperties: false
+          required: [items, total, page, pageSize, pageCount]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/ProductCard' } }
+            total: { type: integer, minimum: 0 }
+            page: { type: integer, minimum: 1 }
+            pageSize: { type: integer, minimum: 1, maximum: 48 }
+            pageCount: { type: integer, minimum: 0 }
+    DatasetMeta:
+      type: object
+      additionalProperties: false
+      required: [datasetVersion, datasetSha256, generatedAt, catalogCount, showcaseCount, productCount, fixedDelayMs, cacheMode]
+      properties:
+        datasetVersion: { type: string }
+        datasetSha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+        generatedAt: { type: string, format: date-time }
+        catalogCount: { type: integer, minimum: 0 }
+        showcaseCount: { type: integer, minimum: 0 }
+        productCount: { type: integer, minimum: 0 }
+        fixedDelayMs: { type: integer, minimum: 0 }
+        cacheMode: { type: string, enum: [none] }

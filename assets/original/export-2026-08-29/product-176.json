@@ -1,0 +1,239 @@
+{
+  "id": 176,
+  "title": "Havens Super 5000 SAE 10W40 API SL/CF",
+  "description": "Полусинтетическое моторное масло премиум класса\nAPI SL /CF;\nACEA A3/B4",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Качество",
+        "type": "customentity",
+        "value": "Стандартное"
+      },
+      {
+        "name": "Проверено лабораторно",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "name": "SAE",
+        "type": "customentity",
+        "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости",
+        "value": "10W40"
+      },
+      {
+        "name": "ACEA",
+        "type": "string",
+        "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб.",
+        "value": "A3/B4"
+      },
+      {
+        "name": "API",
+        "type": "string",
+        "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства.",
+        "value": "SL/CF"
+      },
+      {
+        "name": "Бренд масла",
+        "type": "customentity",
+        "value": "Havens"
+      },
+      {
+        "name": "Применение",
+        "type": "string",
+        "value": "Легкомоторный транспорт"
+      },
+      {
+        "name": "Страна бренда",
+        "type": "customentity",
+        "value": "ОАЭ"
+      },
+      {
+        "name": "Страна-изготовитель",
+        "type": "customentity",
+        "value": "ОАЭ"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#FAFFDC",
+  "originalId": "f37a949c-f1ef-11ef-0a80-0d61005d77ae",
+  "showcaseId": 46,
+  "showcase": {
+    "id": 46,
+    "name": "Фасованные моторные масла",
+    "hasMainCharacteristic": true,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [
+        388,
+        562,
+        364
+      ],
+      "filter": [
+        {
+          "name": "Качество",
+          "values": [
+            "Стандартное",
+            "Премиальное",
+            "Улучшенное",
+            "В очереди на испытания"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Проверено лабораторно",
+          "values": [
+            "false",
+            "true"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "SAE",
+          "values": [
+            "10W40",
+            "5W40",
+            "0W20",
+            "5W30",
+            "0W30",
+            "0W40"
+          ],
+          "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+        },
+        {
+          "name": "ACEA",
+          "values": [
+            "A3/B4",
+            "C3",
+            "A1/B1",
+            "E6",
+            "E9",
+            "C2",
+            "E4",
+            "E7",
+            "C5",
+            "A5/B5"
+          ],
+          "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+        },
+        {
+          "name": "API",
+          "values": [
+            "SL/CF",
+            "SN PLUS",
+            "SN/CF",
+            "SM/CF",
+            "SN",
+            "CF",
+            "SP",
+            "CK-4",
+            "CJ-4",
+            "SP(RC)",
+            "CI-4"
+          ],
+          "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+        },
+        {
+          "name": "Бренд масла",
+          "values": [
+            "Havens",
+            "MAG",
+            "ZIC"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Применение",
+          "values": [
+            "Легкомоторный транспорт",
+            "Коммерческий транспорт"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна бренда",
+          "values": [
+            "ОАЭ",
+            "Южная Корея"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна-изготовитель",
+          "values": [
+            "ОАЭ",
+            "Неизвестно"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "ILSAC",
+          "values": [
+            "GF-6A"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "750",
+            "6430"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "fasovannye-motornye-masla",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 176,
+      "articleNumber": "HS510W40SL1",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 750,
+      "originalId": "f37e93d2-f1ef-11ef-0a80-0d61005d77b2",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "1л"
+        }
+      ],
+      "productId": 176,
+      "files": []
+    },
+    {
+      "id": 177,
+      "articleNumber": "HS510W40SL4",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 2600,
+      "originalId": "f3824daa-f1ef-11ef-0a80-0d61005d77b6",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "4л"
+        }
+      ],
+      "productId": 176,
+      "files": [
+        {
+          "id": 459,
+          "path": "product/attachment-1741624403780.webp",
+          "name": "FNDorxpcfhSPiea-1600x900-noPad.webp",
+          "size": 42320,
+          "priority": 0,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 177,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1741624403780.webp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "id": 436,
+  "title": "Havens Super 9000 SAE 10W40 API SN PLUS, SN/CF, SM/CF",
+  "description": "Полусинтетическое моторное масло премиум класса\nAPI SN Plus; SN/CF;\nACEA A3/B4.",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Качество",
+        "type": "customentity",
+        "value": "Стандартное"
+      },
+      {
+        "name": "Проверено лабораторно",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "name": "SAE",
+        "type": "customentity",
+        "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости",
+        "value": "10W40"
+      },
+      {
+        "name": "ACEA",
+        "type": "string",
+        "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб.",
+        "value": "A3/B4"
+      },
+      {
+        "name": "API",
+        "type": "string",
+        "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства.",
+        "value": "SN PLUS, SN/CF, SM/CF"
+      },
+      {
+        "name": "Бренд масла",
+        "type": "customentity",
+        "value": "Havens"
+      },
+      {
+        "name": "Применение",
+        "type": "string",
+        "value": "Легкомоторный транспорт"
+      },
+      {
+        "name": "Страна бренда",
+        "type": "customentity",
+        "value": "ОАЭ"
+      },
+      {
+        "name": "Страна-изготовитель",
+        "type": "customentity",
+        "value": "ОАЭ"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#FAFFDC",
+  "originalId": "f36f9b16-f1ef-11ef-0a80-0d61005d7799",
+  "showcaseId": 46,
+  "showcase": {
+    "id": 46,
+    "name": "Фасованные моторные масла",
+    "hasMainCharacteristic": true,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [
+        388,
+        562,
+        364
+      ],
+      "filter": [
+        {
+          "name": "Качество",
+          "values": [
+            "Стандартное",
+            "Премиальное",
+            "Улучшенное",
+            "В очереди на испытания"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Проверено лабораторно",
+          "values": [
+            "false",
+            "true"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "SAE",
+          "values": [
+            "10W40",
+            "5W40",
+            "0W20",
+            "5W30",
+            "0W30",
+            "0W40"
+          ],
+          "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+        },
+        {
+          "name": "ACEA",
+          "values": [
+            "A3/B4",
+            "C3",
+            "A1/B1",
+            "E6",
+            "E9",
+            "C2",
+            "E4",
+            "E7",
+            "C5",
+            "A5/B5"
+          ],
+          "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+        },
+        {
+          "name": "API",
+          "values": [
+            "SL/CF",
+            "SN PLUS",
+            "SN/CF",
+            "SM/CF",
+            "SN",
+            "CF",
+            "SP",
+            "CK-4",
+            "CJ-4",
+            "SP(RC)",
+            "CI-4"
+          ],
+          "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+        },
+        {
+          "name": "Бренд масла",
+          "values": [
+            "Havens",
+            "MAG",
+            "ZIC"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Применение",
+          "values": [
+            "Легкомоторный транспорт",
+            "Коммерческий транспорт"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна бренда",
+          "values": [
+            "ОАЭ",
+            "Южная Корея"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна-изготовитель",
+          "values": [
+            "ОАЭ",
+            "Неизвестно"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "ILSAC",
+          "values": [
+            "GF-6A"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "750",
+            "6430"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "fasovannye-motornye-masla",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 437,
+      "articleNumber": "HS910W40SNP4",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 2810,
+      "originalId": "f376fa87-f1ef-11ef-0a80-0d61005d77a1",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "4л"
+        }
+      ],
+      "productId": 436,
+      "files": [
+        {
+          "id": 1260,
+          "path": "product/attachment-1f01b088-7d81-68e0-bfd4-a17397cebfc8.png",
+          "name": "doctor.png",
+          "size": 42036,
+          "priority": 0,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 437,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b088-7d81-68e0-bfd4-a17397cebfc8.png"
+        },
+        {
+          "id": 1254,
+          "path": "product/attachment-1f01b088-7d83-6ff0-9f59-9aac0f74e129.png",
+          "name": "innovation.png",
+          "size": 38470,
+          "priority": 1,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 437,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b088-7d83-6ff0-9f59-9aac0f74e129.png"
+        },
+        {
+          "id": 1259,
+          "path": "product/attachment-1f01b088-7d83-6ff1-8ac1-515f53d5f14c.png",
+          "name": "metaverse.png",
+          "size": 32494,
+          "priority": 2,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 437,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b088-7d83-6ff1-8ac1-515f53d5f14c.png"
+        },
+        {
+          "id": 1258,
+          "path": "product/attachment-1f01b088-7d83-6ff2-bdb9-0865d0c99144.png",
+          "name": "phone.png",
+          "size": 29746,
+          "priority": 3,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 437,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b088-7d83-6ff2-bdb9-0865d0c99144.png"
+        },
+        {
+          "id": 1257,
+          "path": "product/attachment-1f01b088-7d83-6ff3-9e74-82f4a5c30bf9.png",
+          "name": "metaverse.png",
+          "size": 32494,
+          "priority": 4,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 437,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b088-7d83-6ff3-9e74-82f4a5c30bf9.png"
+        },
+        {
+          "id": 1256,
+          "path": "product/attachment-1f01b088-7d83-6ff4-894a-294babbcdc04.png",
+          "name": "phone.png",
+          "size": 29746,
+          "priority": 5,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 437,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b088-7d83-6ff4-894a-294babbcdc04.png"
+        },
+        {
+          "id": 1255,
+          "path": "product/attachment-1f01b088-7d83-6ff5-8945-731c235f4c3e.png",
+          "name": "doctor.png",
+          "size": 42036,
+          "priority": 6,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 437,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b088-7d83-6ff5-8945-731c235f4c3e.png"
+        }
+      ]
+    },
+    {
+      "id": 438,
+      "articleNumber": "HS910W40SNP1",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 800,
+      "originalId": "f3733064-f1ef-11ef-0a80-0d61005d779d",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "1л"
+        }
+      ],
+      "productId": 436,
+      "files": [
+        {
+          "id": 1246,
+          "path": "product/attachment-1f01b087-1284-6c00-b817-61117c6b5522.png",
+          "name": "doctor.png",
+          "size": 42036,
+          "priority": 0,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 438,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b087-1284-6c00-b817-61117c6b5522.png"
+        },
+        {
+          "id": 1244,
+          "path": "product/attachment-1f01b087-1284-6c01-9436-95a26b8152f6.png",
+          "name": "innovation.png",
+          "size": 38470,
+          "priority": 1,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 438,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b087-1284-6c01-9436-95a26b8152f6.png"
+        },
+        {
+          "id": 1243,
+          "path": "product/attachment-1f01b087-1284-6c02-834a-a42791b772a6.png",
+          "name": "metaverse.png",
+          "size": 32494,
+          "priority": 2,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 438,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b087-1284-6c02-834a-a42791b772a6.png"
+        },
+        {
+          "id": 1245,
+          "path": "product/attachment-1f01b087-1284-6c03-99bd-1646703101c6.png",
+          "name": "phone.png",
+          "size": 29746,
+          "priority": 3,
+          "articleId": null,
+          "brandId": null,
+          "catalogId": null,
+          "productId": 438,
+          "teamId": null,
+          "userId": null,
+          "showcaseId": null,
+          "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/product/attachment-1f01b087-1284-6c03-99bd-1646703101c6.png"
+        }
+      ]
+    }
+  ]
+}

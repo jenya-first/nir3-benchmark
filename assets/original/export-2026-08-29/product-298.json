@@ -1,0 +1,88 @@
+{
+  "id": 298,
+  "title": "Масляный фильтр NISSAN INFINITI",
+  "description": "",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Бренд запчасти",
+        "type": "customentity",
+        "value": "NISSAN INFINITI"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#F0F0F0",
+  "originalId": "0ba72f28-d77a-11ef-0a80-04fd00e4eeb8",
+  "showcaseId": 74,
+  "showcase": {
+    "id": 74,
+    "name": "Масляные фильтры",
+    "hasMainCharacteristic": false,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [],
+      "filter": [
+        {
+          "name": "Бренд запчасти",
+          "values": [
+            "LYNXauto",
+            "LADA",
+            "TOYOTA LEXUS",
+            "VOLVO",
+            "KIA HYUNDAI",
+            "NISSAN INFINITI",
+            "JAPANPARTS",
+            "GOODWILL",
+            "FORD",
+            "AMD",
+            "Ливны",
+            "MANDO",
+            "MARSHALL",
+            "Vag",
+            "FOTON",
+            "RENAULT",
+            "BMW",
+            "Hengst",
+            "Mazda",
+            "MECAFILTER",
+            "SCT Germany",
+            "GENERAL MOTORS",
+            "M-FILTER",
+            "WINKOD",
+            "FLEETGUARD",
+            "LAND ROVER",
+            "MANN-FILTER",
+            "STELLOX",
+            "Green filter",
+            "FILTRON"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "250",
+            "1200"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "maslyanye-filtry",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 299,
+      "articleNumber": "15208BN30A",
+      "quantity": 1,
+      "reserved": 0,
+      "price": 1100,
+      "originalId": "0ba72f28-d77a-11ef-0a80-04fd00e4eeb8",
+      "modifications": [],
+      "productId": 298,
+      "files": []
+    }
+  ]
+}

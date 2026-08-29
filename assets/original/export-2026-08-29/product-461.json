@@ -1,0 +1,234 @@
+{
+  "id": 461,
+  "title": "MAG PRIMA ENVO 5W40 ACEA C3 API SN, CF",
+  "description": "",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Качество",
+        "type": "customentity",
+        "value": "Премиальное"
+      },
+      {
+        "name": "Проверено лабораторно",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "name": "SAE",
+        "type": "customentity",
+        "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости",
+        "value": "5W40"
+      },
+      {
+        "name": "ACEA",
+        "type": "string",
+        "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб.",
+        "value": "C3"
+      },
+      {
+        "name": "API",
+        "type": "string",
+        "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства.",
+        "value": "SN, CF"
+      },
+      {
+        "name": "Бренд масла",
+        "type": "customentity",
+        "value": "MAG"
+      },
+      {
+        "name": "Страна бренда",
+        "type": "customentity",
+        "value": "ОАЭ"
+      },
+      {
+        "name": "Страна-изготовитель",
+        "type": "customentity",
+        "value": "ОАЭ"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#ECDBFE",
+  "originalId": "53ba737d-907c-11f0-0a80-0feb0016f0a9",
+  "showcaseId": 46,
+  "showcase": {
+    "id": 46,
+    "name": "Фасованные моторные масла",
+    "hasMainCharacteristic": true,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [
+        388,
+        562,
+        364
+      ],
+      "filter": [
+        {
+          "name": "Качество",
+          "values": [
+            "Стандартное",
+            "Премиальное",
+            "Улучшенное",
+            "В очереди на испытания"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Проверено лабораторно",
+          "values": [
+            "false",
+            "true"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "SAE",
+          "values": [
+            "10W40",
+            "5W40",
+            "0W20",
+            "5W30",
+            "0W30",
+            "0W40"
+          ],
+          "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+        },
+        {
+          "name": "ACEA",
+          "values": [
+            "A3/B4",
+            "C3",
+            "A1/B1",
+            "E6",
+            "E9",
+            "C2",
+            "E4",
+            "E7",
+            "C5",
+            "A5/B5"
+          ],
+          "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+        },
+        {
+          "name": "API",
+          "values": [
+            "SL/CF",
+            "SN PLUS",
+            "SN/CF",
+            "SM/CF",
+            "SN",
+            "CF",
+            "SP",
+            "CK-4",
+            "CJ-4",
+            "SP(RC)",
+            "CI-4"
+          ],
+          "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+        },
+        {
+          "name": "Бренд масла",
+          "values": [
+            "Havens",
+            "MAG",
+            "ZIC"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Применение",
+          "values": [
+            "Легкомоторный транспорт",
+            "Коммерческий транспорт"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна бренда",
+          "values": [
+            "ОАЭ",
+            "Южная Корея"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна-изготовитель",
+          "values": [
+            "ОАЭ",
+            "Неизвестно"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "ILSAC",
+          "values": [
+            "GF-6A"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "750",
+            "6430"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "fasovannye-motornye-masla",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 463,
+      "articleNumber": "6290360972305",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 1125,
+      "originalId": "5deb7b8f-907c-11f0-0a80-031400174b99",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "1л"
+        }
+      ],
+      "productId": 461,
+      "files": []
+    },
+    {
+      "id": 464,
+      "articleNumber": "6290360974101",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 4170,
+      "originalId": "5df17faf-907c-11f0-0a80-031400174ba1",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "4л"
+        }
+      ],
+      "productId": 461,
+      "files": []
+    },
+    {
+      "id": 465,
+      "articleNumber": "6290360974255",
+      "quantity": -1,
+      "reserved": 0,
+      "price": 139500,
+      "originalId": "5defcb38-907c-11f0-0a80-031400174b9d",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "208л"
+        }
+      ],
+      "productId": 461,
+      "files": []
+    }
+  ]
+}

@@ -2,6 +2,7 @@
   "name": "nir3-benchmark",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "npm@11.5.2",
   "workspaces": [
     "apps/*",
@@ -11,7 +12,11 @@
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "contracts:generate": "openapi-typescript packages/contracts/openapi.yaml -o packages/contracts/src/generated.ts",
+    "fixtures:export": "tsx tools/export-legacy-data.ts",
+    "fixtures:generate": "tsx tools/generate-fixtures.ts",
+    "fixtures:validate": "tsx packages/fixtures/src/validate.ts"
   },
   "engines": {
     "node": "22.14.0",
@@ -21,6 +26,10 @@
     "unifont": "0.7.1"
   },
   "devDependencies": {
-    "unifont": "0.7.1"
+    "openapi-typescript": "7.10.1",
+    "sharp": "0.34.3",
+    "tsx": "4.20.0",
+    "unifont": "0.7.1",
+    "yaml": "2.8.1"
   }
 }

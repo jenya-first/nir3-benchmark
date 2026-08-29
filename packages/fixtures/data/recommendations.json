@@ -1,0 +1,386 @@
+{
+  "synthetic-oil-5w30": [
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-2",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-3",
+    "havens-triple-c-sae-0w20-api-sp-4",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5"
+  ],
+  "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-2": [
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-3",
+    "havens-triple-c-sae-0w20-api-sp-4",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6"
+  ],
+  "mag-prima-envo-5w40-acea-c3-api-sn-cf-3": [
+    "havens-triple-c-sae-0w20-api-sp-4",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7"
+  ],
+  "havens-triple-c-sae-0w20-api-sp-4": [
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7",
+    "havens-safeguard-sae-0w30-acea-c2-c3-8"
+  ],
+  "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5": [
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7",
+    "havens-safeguard-sae-0w30-acea-c2-c3-8",
+    "havens-safeguard-sae-5w40-acea-c3-9"
+  ],
+  "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6": [
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7",
+    "havens-safeguard-sae-0w30-acea-c2-c3-8",
+    "havens-safeguard-sae-5w40-acea-c3-9",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10"
+  ],
+  "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7": [
+    "havens-safeguard-sae-0w30-acea-c2-c3-8",
+    "havens-safeguard-sae-5w40-acea-c3-9",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10",
+    "havens-triple-c-sae-0w40-acea-a3-b4-11"
+  ],
+  "havens-safeguard-sae-0w30-acea-c2-c3-8": [
+    "havens-safeguard-sae-5w40-acea-c3-9",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10",
+    "havens-triple-c-sae-0w40-acea-a3-b4-11",
+    "havens-triple-c-sae-5w30-api-sp-12"
+  ],
+  "havens-safeguard-sae-5w40-acea-c3-9": [
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10",
+    "havens-triple-c-sae-0w40-acea-a3-b4-11",
+    "havens-triple-c-sae-5w30-api-sp-12",
+    "havens-triple-c-sae-5w40-acea-a3-b4-13"
+  ],
+  "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10": [
+    "havens-triple-c-sae-0w40-acea-a3-b4-11",
+    "havens-triple-c-sae-5w30-api-sp-12",
+    "havens-triple-c-sae-5w40-acea-a3-b4-13",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14"
+  ],
+  "havens-triple-c-sae-0w40-acea-a3-b4-11": [
+    "havens-triple-c-sae-5w30-api-sp-12",
+    "havens-triple-c-sae-5w40-acea-a3-b4-13",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14",
+    "havens-hybrid-sae-0w20-acea-c5-15"
+  ],
+  "havens-triple-c-sae-5w30-api-sp-12": [
+    "havens-triple-c-sae-5w40-acea-a3-b4-13",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14",
+    "havens-hybrid-sae-0w20-acea-c5-15",
+    "havens-safeguard-sae-5w30-acea-c2-c3-16"
+  ],
+  "havens-triple-c-sae-5w40-acea-a3-b4-13": [
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14",
+    "havens-hybrid-sae-0w20-acea-c5-15",
+    "havens-safeguard-sae-5w30-acea-c2-c3-16",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17"
+  ],
+  "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14": [
+    "havens-hybrid-sae-0w20-acea-c5-15",
+    "havens-safeguard-sae-5w30-acea-c2-c3-16",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17",
+    "havens-special-oef-5w30-acea-a5-b5-18"
+  ],
+  "havens-hybrid-sae-0w20-acea-c5-15": [
+    "havens-safeguard-sae-5w30-acea-c2-c3-16",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17",
+    "havens-special-oef-5w30-acea-a5-b5-18",
+    "havens-super-5000-sae-10w40-api-sl-cf-19"
+  ],
+  "havens-safeguard-sae-5w30-acea-c2-c3-16": [
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17",
+    "havens-special-oef-5w30-acea-a5-b5-18",
+    "havens-super-5000-sae-10w40-api-sl-cf-19",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-20"
+  ],
+  "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17": [
+    "havens-special-oef-5w30-acea-a5-b5-18",
+    "havens-super-5000-sae-10w40-api-sl-cf-19",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-20",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-21"
+  ],
+  "havens-special-oef-5w30-acea-a5-b5-18": [
+    "havens-super-5000-sae-10w40-api-sl-cf-19",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-20",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-21",
+    "havens-triple-c-sae-0w20-api-sp-22"
+  ],
+  "havens-super-5000-sae-10w40-api-sl-cf-19": [
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-20",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-21",
+    "havens-triple-c-sae-0w20-api-sp-22",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-23"
+  ],
+  "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-20": [
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-21",
+    "havens-triple-c-sae-0w20-api-sp-22",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-23",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-24"
+  ],
+  "mag-prima-envo-5w40-acea-c3-api-sn-cf-21": [
+    "havens-triple-c-sae-0w20-api-sp-22",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-23",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-24",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-25"
+  ],
+  "havens-triple-c-sae-0w20-api-sp-22": [
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-23",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-24",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-25",
+    "havens-safeguard-sae-0w30-acea-c2-c3-26"
+  ],
+  "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-23": [
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-24",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-25",
+    "havens-safeguard-sae-0w30-acea-c2-c3-26",
+    "havens-safeguard-sae-5w40-acea-c3-27"
+  ],
+  "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-24": [
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-25",
+    "havens-safeguard-sae-0w30-acea-c2-c3-26",
+    "havens-safeguard-sae-5w40-acea-c3-27",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-28"
+  ],
+  "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-25": [
+    "havens-safeguard-sae-0w30-acea-c2-c3-26",
+    "havens-safeguard-sae-5w40-acea-c3-27",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-28",
+    "havens-triple-c-sae-0w40-acea-a3-b4-29"
+  ],
+  "havens-safeguard-sae-0w30-acea-c2-c3-26": [
+    "havens-safeguard-sae-5w40-acea-c3-27",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-28",
+    "havens-triple-c-sae-0w40-acea-a3-b4-29",
+    "havens-triple-c-sae-5w30-api-sp-30"
+  ],
+  "havens-safeguard-sae-5w40-acea-c3-27": [
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-28",
+    "havens-triple-c-sae-0w40-acea-a3-b4-29",
+    "havens-triple-c-sae-5w30-api-sp-30",
+    "havens-triple-c-sae-5w40-acea-a3-b4-31"
+  ],
+  "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-28": [
+    "havens-triple-c-sae-0w40-acea-a3-b4-29",
+    "havens-triple-c-sae-5w30-api-sp-30",
+    "havens-triple-c-sae-5w40-acea-a3-b4-31",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-32"
+  ],
+  "havens-triple-c-sae-0w40-acea-a3-b4-29": [
+    "havens-triple-c-sae-5w30-api-sp-30",
+    "havens-triple-c-sae-5w40-acea-a3-b4-31",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-32",
+    "havens-hybrid-sae-0w20-acea-c5-33"
+  ],
+  "havens-triple-c-sae-5w30-api-sp-30": [
+    "havens-triple-c-sae-5w40-acea-a3-b4-31",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-32",
+    "havens-hybrid-sae-0w20-acea-c5-33",
+    "havens-safeguard-sae-5w30-acea-c2-c3-34"
+  ],
+  "havens-triple-c-sae-5w40-acea-a3-b4-31": [
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-32",
+    "havens-hybrid-sae-0w20-acea-c5-33",
+    "havens-safeguard-sae-5w30-acea-c2-c3-34",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-35"
+  ],
+  "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-32": [
+    "havens-hybrid-sae-0w20-acea-c5-33",
+    "havens-safeguard-sae-5w30-acea-c2-c3-34",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-35",
+    "havens-special-oef-5w30-acea-a5-b5-36"
+  ],
+  "havens-hybrid-sae-0w20-acea-c5-33": [
+    "havens-safeguard-sae-5w30-acea-c2-c3-34",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-35",
+    "havens-special-oef-5w30-acea-a5-b5-36",
+    "havens-super-5000-sae-10w40-api-sl-cf-37"
+  ],
+  "havens-safeguard-sae-5w30-acea-c2-c3-34": [
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-35",
+    "havens-special-oef-5w30-acea-a5-b5-36",
+    "havens-super-5000-sae-10w40-api-sl-cf-37",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-38"
+  ],
+  "zic-x7-ls-10w-40-acea-c3-api-sn-cf-35": [
+    "havens-special-oef-5w30-acea-a5-b5-36",
+    "havens-super-5000-sae-10w40-api-sl-cf-37",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-38",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-39"
+  ],
+  "havens-special-oef-5w30-acea-a5-b5-36": [
+    "havens-super-5000-sae-10w40-api-sl-cf-37",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-38",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-39",
+    "havens-triple-c-sae-0w20-api-sp-40"
+  ],
+  "havens-super-5000-sae-10w40-api-sl-cf-37": [
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-38",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-39",
+    "havens-triple-c-sae-0w20-api-sp-40",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-41"
+  ],
+  "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-38": [
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-39",
+    "havens-triple-c-sae-0w20-api-sp-40",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-41",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-42"
+  ],
+  "mag-prima-envo-5w40-acea-c3-api-sn-cf-39": [
+    "havens-triple-c-sae-0w20-api-sp-40",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-41",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-42",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-43"
+  ],
+  "havens-triple-c-sae-0w20-api-sp-40": [
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-41",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-42",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-43",
+    "havens-safeguard-sae-0w30-acea-c2-c3-44"
+  ],
+  "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-41": [
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-42",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-43",
+    "havens-safeguard-sae-0w30-acea-c2-c3-44",
+    "havens-safeguard-sae-5w40-acea-c3-45"
+  ],
+  "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-42": [
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-43",
+    "havens-safeguard-sae-0w30-acea-c2-c3-44",
+    "havens-safeguard-sae-5w40-acea-c3-45",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-46"
+  ],
+  "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-43": [
+    "havens-safeguard-sae-0w30-acea-c2-c3-44",
+    "havens-safeguard-sae-5w40-acea-c3-45",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-46",
+    "havens-triple-c-sae-0w40-acea-a3-b4-47"
+  ],
+  "havens-safeguard-sae-0w30-acea-c2-c3-44": [
+    "havens-safeguard-sae-5w40-acea-c3-45",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-46",
+    "havens-triple-c-sae-0w40-acea-a3-b4-47",
+    "havens-triple-c-sae-5w30-api-sp-48"
+  ],
+  "havens-safeguard-sae-5w40-acea-c3-45": [
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-46",
+    "havens-triple-c-sae-0w40-acea-a3-b4-47",
+    "havens-triple-c-sae-5w30-api-sp-48",
+    "synthetic-oil-5w30"
+  ],
+  "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-46": [
+    "havens-triple-c-sae-0w40-acea-a3-b4-47",
+    "havens-triple-c-sae-5w30-api-sp-48",
+    "synthetic-oil-5w30",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-2"
+  ],
+  "havens-triple-c-sae-0w40-acea-a3-b4-47": [
+    "havens-triple-c-sae-5w30-api-sp-48",
+    "synthetic-oil-5w30",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-2",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-3"
+  ],
+  "havens-triple-c-sae-5w30-api-sp-48": [
+    "synthetic-oil-5w30",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-2",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-3",
+    "havens-triple-c-sae-0w20-api-sp-4"
+  ],
+  "havens-triple-c-sae-5w40-acea-a3-b4-49": [
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-2",
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-3",
+    "havens-triple-c-sae-0w20-api-sp-4",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5"
+  ],
+  "maslyanyy-filtr-lynxauto-50": [
+    "mag-prima-envo-5w40-acea-c3-api-sn-cf-3",
+    "havens-triple-c-sae-0w20-api-sp-4",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6"
+  ],
+  "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-51": [
+    "havens-triple-c-sae-0w20-api-sp-4",
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7"
+  ],
+  "havens-hybrid-sae-0w20-acea-c5-52": [
+    "mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5",
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7",
+    "havens-safeguard-sae-0w30-acea-c2-c3-8"
+  ],
+  "havens-safeguard-sae-5w30-acea-c2-c3-53": [
+    "havens-robusta-perfo-sae-10w40-api-ck-4-sn-cj-4-sn-acea-e9-6",
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7",
+    "havens-safeguard-sae-0w30-acea-c2-c3-8",
+    "havens-safeguard-sae-5w40-acea-c3-9"
+  ],
+  "zic-x7-ls-10w-40-acea-c3-api-sn-cf-54": [
+    "mag-prima-elite-5w30-api-sp-sn-sn-plus-rc-7",
+    "havens-safeguard-sae-0w30-acea-c2-c3-8",
+    "havens-safeguard-sae-5w40-acea-c3-9",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10"
+  ],
+  "havens-special-oef-5w30-acea-a5-b5-55": [
+    "havens-safeguard-sae-0w30-acea-c2-c3-8",
+    "havens-safeguard-sae-5w40-acea-c3-9",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10",
+    "havens-triple-c-sae-0w40-acea-a3-b4-11"
+  ],
+  "maslyanyy-filtr-lynxauto-56": [
+    "havens-safeguard-sae-5w40-acea-c3-9",
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10",
+    "havens-triple-c-sae-0w40-acea-a3-b4-11",
+    "havens-triple-c-sae-5w30-api-sp-12"
+  ],
+  "maslyanyy-filtr-lynxauto-57": [
+    "mag-ultra-super-10w40-api-ci-4-acea-e4-e7-10",
+    "havens-triple-c-sae-0w40-acea-a3-b4-11",
+    "havens-triple-c-sae-5w30-api-sp-12",
+    "havens-triple-c-sae-5w40-acea-a3-b4-13"
+  ],
+  "maslyanyy-filtr-kia-hyundai-58": [
+    "havens-triple-c-sae-0w40-acea-a3-b4-11",
+    "havens-triple-c-sae-5w30-api-sp-12",
+    "havens-triple-c-sae-5w40-acea-a3-b4-13",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14"
+  ],
+  "maslyanyy-filtr-nissan-infiniti-59": [
+    "havens-triple-c-sae-5w30-api-sp-12",
+    "havens-triple-c-sae-5w40-acea-a3-b4-13",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14",
+    "havens-hybrid-sae-0w20-acea-c5-15"
+  ],
+  "maslyanyy-filtr-lynxauto-60": [
+    "havens-triple-c-sae-5w40-acea-a3-b4-13",
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14",
+    "havens-hybrid-sae-0w20-acea-c5-15",
+    "havens-safeguard-sae-5w30-acea-c2-c3-16"
+  ],
+  "maslyanyy-filtr-japanparts-61": [
+    "mag-prima-envo-extra-sae-0w20-api-sn-acea-c5-14",
+    "havens-hybrid-sae-0w20-acea-c5-15",
+    "havens-safeguard-sae-5w30-acea-c2-c3-16",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17"
+  ],
+  "maslyanyy-filtr-lynxauto-62": [
+    "havens-hybrid-sae-0w20-acea-c5-15",
+    "havens-safeguard-sae-5w30-acea-c2-c3-16",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17",
+    "havens-special-oef-5w30-acea-a5-b5-18"
+  ],
+  "maslyanyy-filtr-lynxauto-63": [
+    "havens-safeguard-sae-5w30-acea-c2-c3-16",
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17",
+    "havens-special-oef-5w30-acea-a5-b5-18",
+    "havens-super-5000-sae-10w40-api-sl-cf-19"
+  ],
+  "maslyanyy-filtr-kia-hyundai-64": [
+    "zic-x7-ls-10w-40-acea-c3-api-sn-cf-17",
+    "havens-special-oef-5w30-acea-a5-b5-18",
+    "havens-super-5000-sae-10w40-api-sl-cf-19",
+    "havens-super-9000-sae-10w40-api-sn-plus-sn-cf-sm-cf-20"
+  ]
+}

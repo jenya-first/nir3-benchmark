@@ -1,0 +1,239 @@
+{
+  "id": 580,
+  "title": "Havens Safeguard SAE 5W30 ACEA C2 C3",
+  "description": "Синтетическое моторное масло премиум класса\nACEA C2/C3;\nAPI SP; SN Plus; SN/CF;\nVW 504.00/507.00;\nMB 229.31/229.51/229.52;\nBMW LL04;\nGM dexos 2;\nRenault RN0700; RN0710; RN17 level;\nPorsche C30;\nFiat 9.55535-S3;\nFord WSS-M2C917-A;\nPSA B71 2290; B71 2297.",
+  "specifications": {
+    "attributes": [
+      {
+        "name": "Качество",
+        "type": "customentity",
+        "value": "Улучшенное"
+      },
+      {
+        "name": "Проверено лабораторно",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "name": "SAE",
+        "type": "customentity",
+        "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости",
+        "value": "5W30"
+      },
+      {
+        "name": "ACEA",
+        "type": "string",
+        "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб.",
+        "value": "C2, C3"
+      },
+      {
+        "name": "API",
+        "type": "string",
+        "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства.",
+        "value": "SP, SN PLUS, SN/CF"
+      },
+      {
+        "name": "Бренд масла",
+        "type": "customentity",
+        "value": "Havens"
+      },
+      {
+        "name": "Применение",
+        "type": "string",
+        "value": "Легкомоторный транспорт"
+      },
+      {
+        "name": "Страна бренда",
+        "type": "customentity",
+        "value": "ОАЭ"
+      },
+      {
+        "name": "Страна-изготовитель",
+        "type": "customentity",
+        "value": "ОАЭ"
+      }
+    ]
+  },
+  "isFilled": false,
+  "color": "#D7FFDD",
+  "originalId": "f2fd8e1a-f1ef-11ef-0a80-0d61005d76d6",
+  "showcaseId": 46,
+  "showcase": {
+    "id": 46,
+    "name": "Фасованные моторные масла",
+    "hasMainCharacteristic": true,
+    "productType": "piece",
+    "additionally": {
+      "recommendations": [
+        388,
+        562,
+        364
+      ],
+      "filter": [
+        {
+          "name": "Качество",
+          "values": [
+            "Стандартное",
+            "Премиальное",
+            "Улучшенное",
+            "В очереди на испытания"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Проверено лабораторно",
+          "values": [
+            "false",
+            "true"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "SAE",
+          "values": [
+            "10W40",
+            "5W40",
+            "0W20",
+            "5W30",
+            "0W30",
+            "0W40"
+          ],
+          "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+        },
+        {
+          "name": "ACEA",
+          "values": [
+            "A3/B4",
+            "C3",
+            "A1/B1",
+            "E6",
+            "E9",
+            "C2",
+            "E4",
+            "E7",
+            "C5",
+            "A5/B5"
+          ],
+          "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+        },
+        {
+          "name": "API",
+          "values": [
+            "SL/CF",
+            "SN PLUS",
+            "SN/CF",
+            "SM/CF",
+            "SN",
+            "CF",
+            "SP",
+            "CK-4",
+            "CJ-4",
+            "SP(RC)",
+            "CI-4"
+          ],
+          "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+        },
+        {
+          "name": "Бренд масла",
+          "values": [
+            "Havens",
+            "MAG",
+            "ZIC"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Применение",
+          "values": [
+            "Легкомоторный транспорт",
+            "Коммерческий транспорт"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна бренда",
+          "values": [
+            "ОАЭ",
+            "Южная Корея"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Страна-изготовитель",
+          "values": [
+            "ОАЭ",
+            "Неизвестно"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "ILSAC",
+          "values": [
+            "GF-6A"
+          ],
+          "tooltip": ""
+        },
+        {
+          "name": "Цена",
+          "values": [
+            "750",
+            "6430"
+          ],
+          "tooltip": "Диапазон цен"
+        }
+      ]
+    },
+    "slug": "fasovannye-motornye-masla",
+    "description": ""
+  },
+  "productVariants": [
+    {
+      "id": 595,
+      "articleNumber": "HS5W30C2C31",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 1350,
+      "originalId": "f3018576-f1ef-11ef-0a80-0d61005d76da",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "1л"
+        }
+      ],
+      "productId": 580,
+      "files": []
+    },
+    {
+      "id": 596,
+      "articleNumber": "HS5W30C2C34",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 4930,
+      "originalId": "f3055163-f1ef-11ef-0a80-0d61005d76de",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "4л"
+        }
+      ],
+      "productId": 580,
+      "files": []
+    },
+    {
+      "id": 597,
+      "articleNumber": "HS5W30C2C35",
+      "quantity": 0,
+      "reserved": 0,
+      "price": 6110,
+      "originalId": "f309346e-f1ef-11ef-0a80-0d61005d76e2",
+      "modifications": [
+        {
+          "key": "Объем",
+          "value": "5л"
+        }
+      ],
+      "productId": 580,
+      "files": []
+    }
+  ]
+}

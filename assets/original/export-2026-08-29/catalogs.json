@@ -1,0 +1,1317 @@
+[
+  {
+    "id": 47,
+    "name": "Запчасти",
+    "top": true,
+    "slug": "zapchasti",
+    "description": "",
+    "showcases": [],
+    "children": [
+      {
+        "id": 89,
+        "name": "Фильтры",
+        "top": false,
+        "slug": "filtry",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 47,
+          "child_id": 89
+        }
+      },
+      {
+        "id": 91,
+        "name": "Тормозная система",
+        "top": false,
+        "slug": "tormoznaya-sistema",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 47,
+          "child_id": 91
+        }
+      },
+      {
+        "id": 90,
+        "name": "Электрооборудование",
+        "top": false,
+        "slug": "elektrooborudovanie",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 47,
+          "child_id": 90
+        }
+      }
+    ],
+    "parents": [],
+    "files": [
+      {
+        "id": 273,
+        "path": "catalog/attachment-1731765662285.jpg",
+        "name": "zapchasti_dlya_spectehniki-2.jpg",
+        "size": 252254,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 47,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1731765662285.jpg"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Аксессуары",
+    "top": true,
+    "slug": "aksessuary",
+    "description": "",
+    "showcases": [
+      {
+        "id": 76,
+        "name": "Изолента",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "50",
+                "50"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "izolenta",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-06-05T10:30:11.640Z",
+          "updatedAt": "2026-06-05T10:30:11.640Z",
+          "catalog_id": 48,
+          "showcase_id": 76
+        }
+      },
+      {
+        "id": 78,
+        "name": "Свечи зажигания",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [
+            356
+          ],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "1750",
+                "1750"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "svechi-zazhiganiya",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-06-04T14:47:39.555Z",
+          "updatedAt": "2026-06-04T14:47:39.555Z",
+          "catalog_id": 48,
+          "showcase_id": 78
+        }
+      }
+    ],
+    "children": [],
+    "parents": [],
+    "files": [
+      {
+        "id": 267,
+        "path": "catalog/attachment-1731762714057.jpg",
+        "name": "tekstura-avtomobilnye.jpg",
+        "size": 267572,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 48,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1731762714057.jpg"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Сопутствующие товары",
+    "top": false,
+    "slug": "soputstvuyushie-tovary",
+    "description": "",
+    "showcases": [],
+    "children": [],
+    "parents": [
+      {
+        "id": 92,
+        "name": "Общий",
+        "top": false,
+        "slug": "obshij",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-05-21T15:53:48.359Z",
+          "updatedAt": "2026-05-21T15:53:48.359Z",
+          "parent_id": 92,
+          "child_id": 49
+        }
+      },
+      {
+        "id": 114,
+        "name": "Новый каталог 1",
+        "top": false,
+        "slug": "novyj-katalog-1",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-05-26T14:04:39.574Z",
+          "updatedAt": "2026-05-26T14:04:39.574Z",
+          "parent_id": 114,
+          "child_id": 49
+        }
+      }
+    ],
+    "files": [
+      {
+        "id": 235,
+        "path": "catalog/attachment-1731506715165.jpg",
+        "name": "0yl4jzg2hmu27m4hak88s8amjsl4ellr.jpg",
+        "size": 354648,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 49,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1731506715165.jpg"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Автохимия",
+    "top": true,
+    "slug": "avtohimiya",
+    "description": "",
+    "showcases": [
+      {
+        "id": 57,
+        "name": "Смазки",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "250",
+                "250"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "smazki",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 53,
+          "showcase_id": 57
+        }
+      },
+      {
+        "id": 59,
+        "name": "Тормозная жидкость",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [
+            619,
+            618
+          ],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "270",
+                "270"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "tormoznaya-zhidkost",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 53,
+          "showcase_id": 59
+        }
+      },
+      {
+        "id": 56,
+        "name": "Очистители",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "240",
+                "300"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "ochistiteli",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 53,
+          "showcase_id": 56
+        }
+      },
+      {
+        "id": 26,
+        "name": "Герметик",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [
+            119,
+            112,
+            114
+          ],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "200",
+                "300"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "germetik",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 53,
+          "showcase_id": 26
+        }
+      },
+      {
+        "id": 58,
+        "name": "Стеклоочистительная жидкость",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "111",
+                "200"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "stekloochistitelnaya-zhidkost",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 53,
+          "showcase_id": 58
+        }
+      },
+      {
+        "id": 55,
+        "name": "Антифриз",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "330",
+                "385"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "antifriz",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 53,
+          "showcase_id": 55
+        }
+      }
+    ],
+    "children": [
+      {
+        "id": 87,
+        "name": "Автомасла",
+        "top": true,
+        "slug": "avtomasla",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 53,
+          "child_id": 87
+        }
+      }
+    ],
+    "parents": [],
+    "files": [
+      {
+        "id": 266,
+        "path": "catalog/attachment-1731762615374.png",
+        "name": "0ue511tm3bj295mkcq3dd2x8wqytkunk.png",
+        "size": 426079,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 53,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1731762615374.png"
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Автомасла",
+    "top": true,
+    "slug": "avtomasla",
+    "description": "",
+    "showcases": [
+      {
+        "id": 48,
+        "name": "Трансмиссионные масла",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [
+            271,
+            112,
+            413
+          ],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "600",
+                "1000"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "transmissionnye-masla",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 87,
+          "showcase_id": 48
+        }
+      },
+      {
+        "id": 47,
+        "name": "Гидравлические масла",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [
+            462,
+            366,
+            271
+          ],
+          "filter": [
+            {
+              "name": "Цена",
+              "values": [
+                "260",
+                "450"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "gidravlicheskie-masla",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 87,
+          "showcase_id": 47
+        }
+      }
+    ],
+    "children": [
+      {
+        "id": 88,
+        "name": "Моторные масла",
+        "top": true,
+        "slug": "motornye-masla",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 87,
+          "child_id": 88
+        }
+      }
+    ],
+    "parents": [
+      {
+        "id": 53,
+        "name": "Автохимия",
+        "top": true,
+        "slug": "avtohimiya",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 53,
+          "child_id": 87
+        }
+      }
+    ],
+    "files": [
+      {
+        "id": 428,
+        "path": "catalog/attachment-1741424789448.jpg",
+        "name": "01-masla-vse.jpg",
+        "size": 89364,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 87,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1741424789448.jpg"
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Моторные масла",
+    "top": true,
+    "slug": "motornye-masla",
+    "description": "",
+    "showcases": [
+      {
+        "id": 25,
+        "name": "Моторные масла на розлив",
+        "hasMainCharacteristic": true,
+        "productType": "bulk",
+        "additionally": {
+          "recommendations": [
+            462,
+            389,
+            413
+          ],
+          "filter": [
+            {
+              "name": "Качество",
+              "values": [
+                "Улучшенное",
+                "В очереди на испытания"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Проверено лабораторно",
+              "values": [
+                "false",
+                "true"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "SAE",
+              "values": [
+                "5W30",
+                "5W40",
+                "10W40"
+              ],
+              "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+            },
+            {
+              "name": "ACEA",
+              "values": [
+                "C3",
+                "A3/B4",
+                "A5/B5",
+                "E3",
+                "E5",
+                "E7",
+                "A1/B1"
+              ],
+              "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+            },
+            {
+              "name": "API",
+              "values": [
+                "SN",
+                "CF",
+                "MB",
+                "SL",
+                "CI-4",
+                " CH-4",
+                "SP",
+                "SM"
+              ],
+              "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+            },
+            {
+              "name": "Бренд масла",
+              "values": [
+                "ZIC",
+                "Castrol",
+                "Shell",
+                "Takayama",
+                "Total",
+                "Rolf",
+                "Mobil"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Применение",
+              "values": [
+                "Легкомоторный транспорт",
+                "Коммерческий транспорт"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Страна бренда",
+              "values": [
+                "Южная Корея",
+                "Великобритания",
+                "Неверифицированная",
+                "Франция",
+                "США"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "ILSAC",
+              "values": [
+                "GF-5"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "450",
+                "450"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "motornye-masla-na-rozliv",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 88,
+          "showcase_id": 25
+        }
+      },
+      {
+        "id": 46,
+        "name": "Фасованные моторные масла",
+        "hasMainCharacteristic": true,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [
+            388,
+            562,
+            364
+          ],
+          "filter": [
+            {
+              "name": "Качество",
+              "values": [
+                "Стандартное",
+                "Премиальное",
+                "Улучшенное",
+                "В очереди на испытания"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Проверено лабораторно",
+              "values": [
+                "false",
+                "true"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "SAE",
+              "values": [
+                "10W40",
+                "5W40",
+                "0W20",
+                "5W30",
+                "0W30",
+                "0W40"
+              ],
+              "tooltip": "<em>Sociery of automotive Engineers</em> – общество автомобильных инженеров. Класс вязкости"
+            },
+            {
+              "name": "ACEA",
+              "values": [
+                "A3/B4",
+                "C3",
+                "A1/B1",
+                "E6",
+                "E9",
+                "C2",
+                "E4",
+                "E7",
+                "C5",
+                "A5/B5"
+              ],
+              "tooltip": "*Association des Constructeurs Européens d'Automobiles* – ассоциация европейских производителей автомобилей. Используется в качестве классификации моторных масел.\n\nСамая строгая классификация из всех существующих по версии Масла СПб."
+            },
+            {
+              "name": "API",
+              "values": [
+                "SL/CF",
+                "SN PLUS",
+                "SN/CF",
+                "SM/CF",
+                "SN",
+                "CF",
+                "SP",
+                "CK-4",
+                "CJ-4",
+                "SP(RC)",
+                "CI-4"
+              ],
+              "tooltip": "*American Petrolium Institute* – Американский институт нефти. Международный стандарт классификаций моторных масел преимущественно для машин американского производства."
+            },
+            {
+              "name": "Бренд масла",
+              "values": [
+                "Havens",
+                "MAG",
+                "ZIC"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Применение",
+              "values": [
+                "Легкомоторный транспорт",
+                "Коммерческий транспорт"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Страна бренда",
+              "values": [
+                "ОАЭ",
+                "Южная Корея"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Страна-изготовитель",
+              "values": [
+                "ОАЭ",
+                "Неизвестно"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "ILSAC",
+              "values": [
+                "GF-6A"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "750",
+                "6430"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "fasovannye-motornye-masla",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 88,
+          "showcase_id": 46
+        }
+      }
+    ],
+    "children": [],
+    "parents": [
+      {
+        "id": 87,
+        "name": "Автомасла",
+        "top": true,
+        "slug": "avtomasla",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 87,
+          "child_id": 88
+        }
+      }
+    ],
+    "files": [
+      {
+        "id": 433,
+        "path": "catalog/attachment-1741432798645.jpg",
+        "name": "images.jpg",
+        "size": 11946,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 88,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1741432798645.jpg"
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Фильтры",
+    "top": false,
+    "slug": "filtry",
+    "description": "",
+    "showcases": [
+      {
+        "id": 49,
+        "name": "Воздушные фильтры",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Бренд запчасти",
+              "values": [
+                "TOYOTA LEXUS",
+                "LYNXauto",
+                "Green filter",
+                "JAPANPARTS",
+                "STELLOX",
+                "M-FILTER",
+                "PILENGA",
+                "AMD",
+                "KIA HYUNDAI",
+                "SORL",
+                "MANNOL",
+                "Vag",
+                "METACO",
+                "BMW",
+                "GOODWILL",
+                "MARSHALL",
+                "MERCEDES-BENZ",
+                "VOLVO",
+                "LEGION",
+                "FILTRON",
+                "Nac",
+                "HOLA",
+                "BIG FILTER",
+                "Ливны"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "280",
+                "450"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "vozdushnye-filtry",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 89,
+          "showcase_id": 49
+        }
+      },
+      {
+        "id": 51,
+        "name": "Салонные фильтры",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Бренд запчасти",
+              "values": [
+                "BIG FILTER",
+                "LYNXauto",
+                "AMD",
+                "STELLOX",
+                "TSN",
+                "Mazda",
+                "MARSHALL",
+                "GOODWILL",
+                "Vag",
+                "KIA HYUNDAI",
+                "LADA",
+                "KORTEX",
+                "PILENGA",
+                "SAKURA",
+                "M-FILTER",
+                "FORD",
+                "Ливны",
+                "FILTRON",
+                "VOLVO"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "250",
+                "1100"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "salonnye-filtry",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 89,
+          "showcase_id": 51
+        }
+      },
+      {
+        "id": 74,
+        "name": "Масляные фильтры",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Бренд запчасти",
+              "values": [
+                "LYNXauto",
+                "LADA",
+                "TOYOTA LEXUS",
+                "VOLVO",
+                "KIA HYUNDAI",
+                "NISSAN INFINITI",
+                "JAPANPARTS",
+                "GOODWILL",
+                "FORD",
+                "AMD",
+                "Ливны",
+                "MANDO",
+                "MARSHALL",
+                "Vag",
+                "FOTON",
+                "RENAULT",
+                "BMW",
+                "Hengst",
+                "Mazda",
+                "MECAFILTER",
+                "SCT Germany",
+                "GENERAL MOTORS",
+                "M-FILTER",
+                "WINKOD",
+                "FLEETGUARD",
+                "LAND ROVER",
+                "MANN-FILTER",
+                "STELLOX",
+                "Green filter",
+                "FILTRON"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "250",
+                "1200"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "maslyanye-filtry",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-05-21T11:01:16.700Z",
+          "updatedAt": "2026-05-21T11:01:16.700Z",
+          "catalog_id": 89,
+          "showcase_id": 74
+        }
+      },
+      {
+        "id": 52,
+        "name": "Топливные фильтры",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Бренд запчасти",
+              "values": [
+                "GOODWILL",
+                "LYNXauto",
+                "IBERIS",
+                "BIG FILTER"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "400",
+                "400"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "toplivnye-filtry",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 89,
+          "showcase_id": 52
+        }
+      }
+    ],
+    "children": [],
+    "parents": [
+      {
+        "id": 47,
+        "name": "Запчасти",
+        "top": true,
+        "slug": "zapchasti",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 47,
+          "child_id": 89
+        }
+      }
+    ],
+    "files": [
+      {
+        "id": 437,
+        "path": "catalog/attachment-1741455128873.jpg",
+        "name": "Ð¤Ð¸Ð»ÑÑÑÑ.jpg",
+        "size": 223664,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 89,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1741455128873.jpg"
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "name": "Электрооборудование",
+    "top": false,
+    "slug": "elektrooborudovanie",
+    "description": "",
+    "showcases": [
+      {
+        "id": 53,
+        "name": "Лампочки",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Бренд запчасти",
+              "values": [
+                "Clearlight",
+                "Osram",
+                "LYNXauto",
+                "Bosch",
+                "Philips",
+                "HELLA",
+                "Narva"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "23",
+                "70"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "lampochki",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 90,
+          "showcase_id": 53
+        }
+      }
+    ],
+    "children": [],
+    "parents": [
+      {
+        "id": 47,
+        "name": "Запчасти",
+        "top": true,
+        "slug": "zapchasti",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 47,
+          "child_id": 90
+        }
+      }
+    ],
+    "files": [
+      {
+        "id": 443,
+        "path": "catalog/attachment-1741455589881.jpg",
+        "name": "Ð­Ð»ÐµÐºÑÑÐ¾Ð¾Ð±Ð¾ÑÑÐ´Ð¾Ð²Ð°Ð½Ð¸Ðµ.jpg",
+        "size": 122422,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 90,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1741455589881.jpg"
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Тормозная система",
+    "top": false,
+    "slug": "tormoznaya-sistema",
+    "description": "",
+    "showcases": [
+      {
+        "id": 54,
+        "name": "Тормозные колодки",
+        "hasMainCharacteristic": false,
+        "productType": "piece",
+        "additionally": {
+          "recommendations": [],
+          "filter": [
+            {
+              "name": "Бренд запчасти",
+              "values": [
+                "HOLA",
+                "Zekkert",
+                "LYNXauto",
+                "BREMBO",
+                "NK",
+                "CHERY",
+                "PILENGA",
+                "ZOMMER",
+                "ГОСТех"
+              ],
+              "tooltip": ""
+            },
+            {
+              "name": "Цена",
+              "values": [
+                "850",
+                "1900"
+              ],
+              "tooltip": "Диапазон цен"
+            }
+          ]
+        },
+        "slug": "tormoznye-kolodki",
+        "description": "",
+        "catalog_showcase_relations": {
+          "createdAt": "2026-02-01T17:04:29.635Z",
+          "updatedAt": "2026-02-01T17:05:13.480Z",
+          "catalog_id": 91,
+          "showcase_id": 54
+        }
+      }
+    ],
+    "children": [],
+    "parents": [
+      {
+        "id": 47,
+        "name": "Запчасти",
+        "top": true,
+        "slug": "zapchasti",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-02-01T17:05:34.406Z",
+          "updatedAt": "2026-02-01T17:06:09.933Z",
+          "parent_id": 47,
+          "child_id": 91
+        }
+      }
+    ],
+    "files": [
+      {
+        "id": 451,
+        "path": "catalog/attachment-1741521456918.webp",
+        "name": "Ð¢Ð¾ÑÐ¼Ð¾Ð·Ð½Ð°Ñ ÑÐ¸ÑÑÐµÐ¼Ð°.webp",
+        "size": 41952,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 91,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1741521456918.webp"
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Общий",
+    "top": false,
+    "slug": "obshij",
+    "description": "",
+    "showcases": [],
+    "children": [
+      {
+        "id": 49,
+        "name": "Сопутствующие товары",
+        "top": false,
+        "slug": "soputstvuyushie-tovary",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-05-21T15:53:48.359Z",
+          "updatedAt": "2026-05-21T15:53:48.359Z",
+          "parent_id": 92,
+          "child_id": 49
+        }
+      }
+    ],
+    "parents": [],
+    "files": [
+      {
+        "id": 1299,
+        "path": "catalog/attachment-1f104dbd-7b29-6530-96f8-23bb087da267.jpg",
+        "name": "012.jpg",
+        "size": 403536,
+        "priority": 0,
+        "articleId": null,
+        "brandId": null,
+        "catalogId": 92,
+        "productId": null,
+        "teamId": null,
+        "userId": null,
+        "showcaseId": null,
+        "link": "https://8a65626d-4a08e3fc-d26c-4aff-aae1-b72cd1ee7336.s3.timeweb.cloud/catalog/attachment-1f104dbd-7b29-6530-96f8-23bb087da267.jpg"
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Новый каталог 1",
+    "top": false,
+    "slug": "novyj-katalog-1",
+    "description": "",
+    "showcases": [],
+    "children": [
+      {
+        "id": 49,
+        "name": "Сопутствующие товары",
+        "top": false,
+        "slug": "soputstvuyushie-tovary",
+        "description": "",
+        "catalog_relations": {
+          "createdAt": "2026-05-26T14:04:39.574Z",
+          "updatedAt": "2026-05-26T14:04:39.574Z",
+          "parent_id": 114,
+          "child_id": 49
+        }
+      }
+    ],
+    "parents": [],
+    "files": []
+  }
+]

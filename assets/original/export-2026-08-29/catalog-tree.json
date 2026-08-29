@@ -1,0 +1,180 @@
+{
+  "initial": [
+    {
+      "id": 47,
+      "name": "Запчасти"
+    },
+    {
+      "id": 48,
+      "name": "Аксессуары"
+    },
+    {
+      "id": 53,
+      "name": "Автохимия"
+    },
+    {
+      "id": 87,
+      "name": "Автомасла"
+    },
+    {
+      "id": 88,
+      "name": "Моторные масла"
+    }
+  ],
+  "other": [
+    {
+      "id": 49,
+      "name": "Сопутствующие товары",
+      "children": [],
+      "parents": [
+        {
+          "id": 92,
+          "name": "Общий",
+          "slug": "obshij"
+        },
+        {
+          "id": 114,
+          "name": "Новый каталог 1",
+          "slug": "novyj-katalog-1"
+        }
+      ],
+      "showcases": []
+    },
+    {
+      "id": 87,
+      "name": "Автомасла",
+      "children": [
+        {
+          "id": 88,
+          "name": "Моторные масла",
+          "slug": "motornye-masla"
+        }
+      ],
+      "parents": [
+        {
+          "id": 53,
+          "name": "Автохимия",
+          "slug": "avtohimiya"
+        }
+      ],
+      "showcases": [
+        {
+          "id": 48,
+          "name": "Трансмиссионные масла",
+          "slug": "transmissionnye-masla",
+          "productCount": 6
+        },
+        {
+          "id": 47,
+          "name": "Гидравлические масла",
+          "slug": "gidravlicheskie-masla",
+          "productCount": 2
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Моторные масла",
+      "children": [],
+      "parents": [
+        {
+          "id": 87,
+          "name": "Автомасла",
+          "slug": "avtomasla"
+        }
+      ],
+      "showcases": [
+        {
+          "id": 46,
+          "name": "Фасованные моторные масла",
+          "slug": "fasovannye-motornye-masla",
+          "productCount": 18
+        },
+        {
+          "id": 25,
+          "name": "Моторные масла на розлив",
+          "slug": "motornye-masla-na-rozliv",
+          "productCount": 17
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Фильтры",
+      "children": [],
+      "parents": [
+        {
+          "id": 47,
+          "name": "Запчасти",
+          "slug": "zapchasti"
+        }
+      ],
+      "showcases": [
+        {
+          "id": 74,
+          "name": "Масляные фильтры",
+          "slug": "maslyanye-filtry",
+          "productCount": 108
+        },
+        {
+          "id": 49,
+          "name": "Воздушные фильтры",
+          "slug": "vozdushnye-filtry",
+          "productCount": 92
+        },
+        {
+          "id": 51,
+          "name": "Салонные фильтры",
+          "slug": "salonnye-filtry",
+          "productCount": 47
+        },
+        {
+          "id": 52,
+          "name": "Топливные фильтры",
+          "slug": "toplivnye-filtry",
+          "productCount": 4
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Электрооборудование",
+      "children": [],
+      "parents": [
+        {
+          "id": 47,
+          "name": "Запчасти",
+          "slug": "zapchasti"
+        }
+      ],
+      "showcases": [
+        {
+          "id": 53,
+          "name": "Лампочки",
+          "slug": "lampochki",
+          "productCount": 45
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Тормозная система",
+      "children": [],
+      "parents": [
+        {
+          "id": 47,
+          "name": "Запчасти",
+          "slug": "zapchasti"
+        }
+      ],
+      "showcases": [
+        {
+          "id": 54,
+          "name": "Тормозные колодки",
+          "slug": "tormoznye-kolodki",
+          "productCount": 16
+        }
+      ]
+    }
+  ]
+}

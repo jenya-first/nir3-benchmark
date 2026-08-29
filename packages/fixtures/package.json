@@ -10,5 +10,6 @@
     "test": "node --test",
     "build": "tsc"
   },
-  "devDependencies": { "typescript": "5.9.3" }
+  "dependencies": { "@nir3/contracts": "0.1.0" },
+  "devDependencies": { "@types/node": "22.15.0", "sharp": "0.34.3", "typescript": "5.9.3" }
 }

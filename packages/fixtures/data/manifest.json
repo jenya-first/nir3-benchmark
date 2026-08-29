@@ -1,0 +1,11 @@
+{
+  "datasetVersion": "1.0.0",
+  "datasetSha256": "f3bad6cca73ddf320f4241b0b24d2075cefa9113c68602faa58c75f8af6ceb47",
+  "seed": 20260822,
+  "generatedAt": "2026-08-29T00:00:00.000Z",
+  "catalogCount": 6,
+  "showcaseCount": 5,
+  "productCount": 64,
+  "measuredShowcaseSlug": "motor-oils",
+  "measuredProductSlug": "synthetic-oil-5w30"
+}
