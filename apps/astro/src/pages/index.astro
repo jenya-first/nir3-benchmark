@@ -1,18 +1,7 @@
 ---
+import BenchmarkLayout from '../layouts/BenchmarkLayout.astro';
 export const prerender = true;
 ---
-
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>NIR 3 Benchmark</title>
-  </head>
-  <body>
-    <main>
-      <h1>NIR 3 Benchmark</h1>
-      <p>Каркас Astro-приложения готов.</p>
-    </main>
-  </body>
-</html>
+<BenchmarkLayout title="NIR3 Benchmark" description="Детерминированный стенд реконструкции Astro" pageId="home-skeleton" renderMode="ssg">
+  <section class="status-page" id="about"><h1>NIR3 Benchmark</h1><p>Чистый каркас Astro готов к последовательной реализации эталонных страниц.</p></section>
+</BenchmarkLayout>

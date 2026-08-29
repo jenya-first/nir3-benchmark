@@ -1,0 +1,16 @@
+:root {
+  --color-brand: #ffad01;
+  --color-text: #1c1c1c;
+  --color-muted: #666;
+  --color-surface: #fff;
+  --color-surface-alt: #f4f4f4;
+  --color-border: #d9d9d9;
+  --container-max: 1280px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+}

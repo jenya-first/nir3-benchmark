@@ -2,7 +2,11 @@
   "name": "@nir3/styles",
   "version": "0.1.0",
   "private": true,
-  "exports": { "./reset.css": "./src/reset.css" },
+  "exports": {
+    "./reset.css": "./src/reset.css",
+    "./tokens.css": "./src/tokens.css",
+    "./layout.css": "./src/layout.css"
+  },
   "scripts": {
     "lint": "node --test",
     "typecheck": "node --test",
