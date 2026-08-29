@@ -1,0 +1,12 @@
+{
+  "name": "@nir3/styles",
+  "version": "0.1.0",
+  "private": true,
+  "exports": { "./reset.css": "./src/reset.css" },
+  "scripts": {
+    "lint": "node --test",
+    "typecheck": "node --test",
+    "test": "node --test",
+    "build": "node --test"
+  }
+}

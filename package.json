@@ -1,0 +1,26 @@
+{
+  "name": "nir3-benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.5.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "engines": {
+    "node": "22.14.0",
+    "npm": "11.5.2"
+  },
+  "overrides": {
+    "unifont": "0.7.1"
+  },
+  "devDependencies": {
+    "unifont": "0.7.1"
+  }
+}

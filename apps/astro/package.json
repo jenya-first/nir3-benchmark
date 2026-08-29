@@ -1,0 +1,27 @@
+{
+  "name": "@nir3/astro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "node dist/server/entry.mjs",
+    "lint": "astro check",
+    "typecheck": "astro check",
+    "test": "node --test",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/node": "9.3.1",
+    "@astrojs/react": "4.3.0",
+    "astro": "5.16.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.5",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "typescript": "5.9.3"
+  }
+}
