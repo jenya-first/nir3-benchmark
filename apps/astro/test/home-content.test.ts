@@ -11,8 +11,12 @@ test('home has the canonical five-section content hierarchy', () => {
 });
 
 test('all home images are local deterministic assets', () => {
-  const paths = [homeContent.hero.image.src, ...homeContent.categories.map((category) => category.image)];
-  assert.ok(paths.every((path) => path.startsWith('/assets/') && !path.includes('://')));
-  assert.equal(homeContent.hero.image.width, 1280);
-  assert.equal(homeContent.hero.image.height, 720);
+  const paths = [
+    ...homeContent.categories.map((category) => category.image),
+    ...homeContent.brands.map((brand) => brand.image),
+    ...homeContent.benefits.map((benefit) => benefit.icon),
+    ...homeContent.steps.map((step) => step.image),
+  ];
+  assert.ok(paths.every((path) => path.startsWith('/assets/') || path.startsWith('/design/')));
+  assert.ok(paths.every((path) => !path.includes('://')));
 });

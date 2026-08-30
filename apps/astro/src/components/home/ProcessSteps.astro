@@ -3,7 +3,11 @@ import type { homeContent } from '../../content/home.js';
 interface Props { items: typeof homeContent.steps; }
 const { items } = Astro.props;
 ---
-<section class="home-section" aria-labelledby="steps-title">
-  <div class="section-heading"><p class="eyebrow">Три шага</p><h2 id="steps-title">Как проходит подбор</h2></div>
-  <ol class="steps-grid">{items.map((item, index) => <li><span class="step-number" aria-hidden="true">{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol>
+<section class="legacy-process" aria-labelledby="steps-title">
+  <div class="legacy-container">
+    <h2 id="steps-title" class="legacy-section-title">Как проходит подбор</h2>
+    <ol class="legacy-mosaic">
+      {items.map((item, index) => <li class:list={['legacy-mosaic__card', `legacy-mosaic__card--${item.tone}`]}><p><span>{index + 1}.</span> {item.before} <strong>{item.accent}</strong> {item.after}</p><img src={item.image} alt="" width="260" height="220" loading="lazy" /></li>)}
+    </ol>
+  </div>
 </section>

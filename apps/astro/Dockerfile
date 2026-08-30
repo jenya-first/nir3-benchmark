@@ -5,6 +5,7 @@ COPY apps/astro/package.json apps/astro/package.json
 RUN npm ci --workspace @nir3/astro --include-workspace-root
 COPY apps/astro apps/astro
 COPY assets/generated assets/generated
+COPY assets/design assets/design
 RUN npm run build --workspace @nir3/astro
 
 FROM node:22.14.0-alpine AS runtime

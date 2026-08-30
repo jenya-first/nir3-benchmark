@@ -5,6 +5,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const generatedAssetsDirectory = fileURLToPath(new URL('../../assets/generated/', import.meta.url));
+const designAssetsDirectory = fileURLToPath(new URL('../../assets/design/', import.meta.url));
 
 function benchmarkAssets() {
   return {
@@ -18,8 +19,18 @@ function benchmarkAssets() {
           source: await readFile(new URL(fileName, new URL('../../assets/generated/', import.meta.url))),
         });
       }
+      await emitDirectory(this, designAssetsDirectory, 'design');
     },
   };
+}
+
+async function emitDirectory(context, directory, outputDirectory) {
+  for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    const sourcePath = new URL(`${entry.name}${entry.isDirectory() ? '/' : ''}`, new URL(`file:///${directory.replaceAll('\\', '/')}/`));
+    const outputPath = `${outputDirectory}/${entry.name}`;
+    if (entry.isDirectory()) await emitDirectory(context, fileURLToPath(sourcePath), outputPath);
+    else context.emitFile({ type: 'asset', fileName: outputPath, source: await readFile(sourcePath) });
+  }
 }
 
 export default defineConfig({

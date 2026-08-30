@@ -11,7 +11,7 @@ export const prerender = true;
 ---
 <BenchmarkLayout title="Масла и технические жидкости — NIR3 Benchmark" description="Моторные масла, автохимия и расходные материалы для автомобиля" pageId="home" renderMode="ssg">
   <Hero content={homeContent.hero} />
-  <CategoryGrid items={homeContent.categories} />
+  <CategoryGrid items={homeContent.categories} brands={homeContent.brands} />
   <Benefits items={homeContent.benefits} />
   <ProcessSteps items={homeContent.steps} />
   <CallToAction content={homeContent.cta} />

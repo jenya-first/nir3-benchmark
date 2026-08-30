@@ -1,85 +1,45 @@
-body {
-  min-height: 100vh;
-  color: var(--color-text);
-  background: var(--color-surface);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.5;
+body { min-height: 100vh; color: var(--color-text); background: var(--color-surface); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+.page-shell { display: grid; min-height: 100vh; grid-template-rows: auto 1fr auto; }
+.legacy-container { width: min(100% - 32px, 1536px); margin-inline: auto; }
+.main-content { width: 100%; min-width: 0; }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 8px 16px; color: #1c1c1c; background: #ffad01; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.legacy-header__top { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 30px; padding-right: 80px; background: #ffad01; }
+.legacy-header__address { min-width: 330px; padding: 12px 36px 12px 80px; border-radius: 0 20px 20px 0; color: #fff; background: #1c1c1c; font-size: 14px; line-height: 1.15; }
+.legacy-header__top nav { display: flex; gap: clamp(20px, 6vw, 130px); }
+.legacy-header__top a { color: #1c1c1c; font-size: 14px; text-decoration: none; text-transform: uppercase; }
+.legacy-header__top a:hover, .legacy-header__top a:focus-visible { color: #fff; }
+.legacy-header__schedule { display: flex; align-items: flex-end; flex-direction: column; font-size: 14px; white-space: nowrap; }
+.legacy-header__center { display: grid; min-height: 126px; grid-template-columns: auto 1fr auto; align-items: center; gap: 60px; padding: 28px 80px; color: #f0f0f0; background: #1c1c1c; }
+.legacy-header__center img { display: block; width: auto; height: 60px; }
+.legacy-header__center p { justify-self: center; color: #d5d5d5; font-size: 20px; font-weight: 650; text-transform: uppercase; }
+.legacy-header__catalog-link { padding: 12px 22px; border: 3px solid #ffad01; border-radius: 15px; color: #1c1c1c; background: #f0f0f0; font-weight: 700; text-decoration: none; }
+.legacy-header__bottom { display: grid; grid-template-columns: repeat(3, 1fr); background: #ffad01; }
+.legacy-header__bottom a { padding: 21px 10px; color: #1c1c1c; font-weight: 750; text-align: center; text-decoration: none; text-transform: uppercase; }
+.legacy-header__bottom a:hover, .legacy-header__bottom a:focus-visible { color: #f0f0f0; background: #1c1c1c; }
+.legacy-header__mobile { display: none; }
+.legacy-footer { padding: 50px 0; color: #f0f0f0; background: #1c1c1c; }
+.legacy-footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 50px; }
+.legacy-footer__grid > * { display: flex; align-items: flex-start; flex-direction: column; gap: 22px; }
+.legacy-footer h2 { color: #888; font-size: 20px; text-transform: uppercase; }
+.legacy-footer a { width: fit-content; color: #f0f0f0; font-size: 18px; text-decoration: none; }
+.legacy-footer a:hover, .legacy-footer a:focus-visible { color: #ffad01; }
+.legacy-footer p { max-width: 32ch; color: #aaa; }
+.legacy-footer__copyright { padding-top: 50px; font-size: 14px; }
+.status-page { display: grid; width: min(100% - 32px, 1280px); min-height: 45vh; align-content: center; gap: 16px; margin-inline: auto; padding-block: 48px; }
+@media (max-width: 924px) {
+  .legacy-header__top { min-height: 65px; padding: 10px 20px; }
+  .legacy-header__address { min-width: 0; padding: 0; border-radius: 0; color: #1c1c1c; background: transparent; font-size: 12px; }
+  .legacy-header__top nav, .legacy-header__schedule strong, .legacy-header__center, .legacy-header__bottom { display: none; }
+  .legacy-header__schedule { font-size: 11px; }
+  .legacy-header__mobile { position: relative; display: flex; min-height: 58px; align-items: center; justify-content: space-between; padding: 10px 20px; color: #f0f0f0; background: #1c1c1c; }
+  .legacy-header__mobile > a { color: #f0f0f0; font-weight: 700; text-decoration: none; }
+  .legacy-header__mobile img { display: block; width: auto; height: 25px; }
+  .legacy-header__mobile summary { display: grid; width: 34px; gap: 6px; cursor: pointer; list-style: none; }
+  .legacy-header__mobile summary span { display: block; height: 2px; background: #f0f0f0; }
+  .legacy-header__mobile details nav { position: absolute; z-index: 20; top: 58px; left: 0; display: grid; width: 100%; padding: 20px; gap: 16px; background: #1c1c1c; }
+  .legacy-header__mobile details:not([open]) nav { display: none; }
+  .legacy-header__mobile details nav a { color: #f0f0f0; text-decoration: none; }
+  .legacy-footer__grid { grid-template-columns: repeat(2, 1fr); }
 }
-
-.page-shell {
-  display: grid;
-  min-height: 100vh;
-  grid-template-rows: auto 1fr auto;
-}
-
-.container {
-  width: min(100% - 2 * var(--space-6), var(--container-max));
-  margin-inline: auto;
-}
-
-.site-header,
-.site-footer {
-  background: var(--color-surface-alt);
-  border-block: 1px solid var(--color-border);
-}
-
-.site-header__inner,
-.site-footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding-block: var(--space-4);
-}
-
-.site-logo {
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-}
-
-.site-nav a:hover,
-.site-nav a:focus-visible {
-  text-decoration-thickness: 2px;
-}
-
-.main-content {
-  width: min(100% - 2 * var(--space-6), var(--container-max));
-  margin-inline: auto;
-  padding-block: var(--space-12);
-}
-
-.skip-link {
-  position: fixed;
-  z-index: 10;
-  top: var(--space-2);
-  left: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-brand);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
-.status-page {
-  display: grid;
-  min-height: 45vh;
-  align-content: center;
-  gap: var(--space-4);
-  max-width: 44rem;
-}
-
-@media (max-width: 700px) {
-  .site-header__inner,
-  .site-footer__inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
+@media (max-width: 560px) { .legacy-footer__grid { grid-template-columns: 1fr; } .legacy-footer__grid > * { gap: 12px; } }

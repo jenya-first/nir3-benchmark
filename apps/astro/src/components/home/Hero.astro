@@ -3,14 +3,20 @@ import type { homeContent } from '../../content/home.js';
 interface Props { content: typeof homeContent.hero; }
 const { content } = Astro.props;
 ---
-<section class="home-hero" aria-labelledby="home-title">
-  <div class="home-hero__content">
-    <p class="eyebrow">{content.eyebrow}</p>
-    <h1 id="home-title">{content.title}</h1>
-    <p class="home-hero__description">{content.description}</p>
-    <a class="button-link" href={content.link.href}>{content.link.label}</a>
+<section class="legacy-hero" aria-label="Главные направления">
+  <div class="legacy-container legacy-hero__grid">
+    <article class="legacy-banner legacy-banner--oil">
+      <picture class="legacy-banner__media">
+        <source media="(max-width: 1100px)" srcset="/design/images/banners/fullMotorOilBanner.webp" />
+        <img src="/design/images/banners/motorOilBanner.svg" alt="Моторные масла" width="870" height="480" loading="eager" fetchpriority="high" />
+      </picture>
+      <h1 id="home-title">{content.title}</h1>
+      <p>{content.description}</p>
+      <a class="legacy-banner__button legacy-banner__button--yellow" href={content.primaryLink.href}>{content.primaryLink.label}</a>
+    </article>
+    <article class="legacy-banner legacy-banner--car">
+      <h2>{content.secondaryTitle}</h2>
+      <a class="legacy-banner__button legacy-banner__button--blue" href={content.secondaryLink.href}>{content.secondaryLink.label}</a>
+    </article>
   </div>
-  <picture class="home-hero__media">
-    <img src={content.image.src} srcset={content.image.srcset} sizes="(max-width: 760px) 100vw, 50vw" alt={content.image.alt} width={content.image.width} height={content.image.height} loading="eager" fetchpriority="high" />
-  </picture>
 </section>
