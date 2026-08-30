@@ -1,7 +1,18 @@
 ---
 import BenchmarkLayout from '../layouts/BenchmarkLayout.astro';
+import Benefits from '../components/home/Benefits.astro';
+import CallToAction from '../components/home/CallToAction.astro';
+import CategoryGrid from '../components/home/CategoryGrid.astro';
+import Hero from '../components/home/Hero.astro';
+import ProcessSteps from '../components/home/ProcessSteps.astro';
+import { homeContent } from '../content/home.js';
+import '@nir3/styles/home.css';
 export const prerender = true;
 ---
-<BenchmarkLayout title="NIR3 Benchmark" description="Детерминированный стенд реконструкции Astro" pageId="home-skeleton" renderMode="ssg">
-  <section class="status-page" id="about"><h1>NIR3 Benchmark</h1><p>Чистый каркас Astro готов к последовательной реализации эталонных страниц.</p></section>
+<BenchmarkLayout title="Масла и технические жидкости — NIR3 Benchmark" description="Моторные масла, автохимия и расходные материалы для автомобиля" pageId="home" renderMode="ssg">
+  <Hero content={homeContent.hero} />
+  <CategoryGrid items={homeContent.categories} />
+  <Benefits items={homeContent.benefits} />
+  <ProcessSteps items={homeContent.steps} />
+  <CallToAction content={homeContent.cta} />
 </BenchmarkLayout>

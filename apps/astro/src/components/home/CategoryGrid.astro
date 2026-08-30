@@ -1,0 +1,12 @@
+---
+import type { homeContent } from '../../content/home.js';
+interface Props { items: typeof homeContent.categories; }
+const { items } = Astro.props;
+---
+<section class="home-section" aria-labelledby="categories-title">
+  <div class="section-heading"><p class="eyebrow">Ассортимент</p><h2 id="categories-title">Популярные категории</h2></div>
+  <ul class="category-grid">
+    {items.map((item) => <li class="category-card"><a href={`/catalogs/${item.slug}`}><img src={item.image} alt="" width="480" height="320" loading="lazy" /><span class="category-card__body"><strong>{item.name}</strong><span>{item.description}</span></span></a></li>)}
+  </ul>
+  <p class="section-action"><a class="text-link" href="/catalogs">Смотреть все каталоги</a></p>
+</section>

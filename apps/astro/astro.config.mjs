@@ -1,11 +1,32 @@
 import node from '@astrojs/node';
 import react from '@astrojs/react';
 import { defineConfig, envField } from 'astro/config';
+import { readdir, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const generatedAssetsDirectory = fileURLToPath(new URL('../../assets/generated/', import.meta.url));
+
+function benchmarkAssets() {
+  return {
+    name: 'nir3-benchmark-assets',
+    apply: 'build',
+    async generateBundle() {
+      for (const fileName of (await readdir(generatedAssetsDirectory)).sort()) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `assets/${fileName}`,
+          source: await readFile(new URL(fileName, new URL('../../assets/generated/', import.meta.url))),
+        });
+      }
+    },
+  };
+}
 
 export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   integrations: [react()],
+  vite: { plugins: [benchmarkAssets()] },
   trailingSlash: 'never',
   prefetch: false,
   env: {

@@ -1,0 +1,9 @@
+---
+import type { homeContent } from '../../content/home.js';
+interface Props { items: typeof homeContent.benefits; }
+const { items } = Astro.props;
+---
+<section id="about" class="home-section home-section--tinted" aria-labelledby="benefits-title">
+  <div class="section-heading"><p class="eyebrow">Преимущества</p><h2 id="benefits-title">Почему выбирают нас</h2></div>
+  <ul class="feature-grid">{items.map((item) => <li><h3>{item.title}</h3><p>{item.text}</p></li>)}</ul>
+</section>

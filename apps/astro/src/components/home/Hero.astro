@@ -1,0 +1,16 @@
+---
+import type { homeContent } from '../../content/home.js';
+interface Props { content: typeof homeContent.hero; }
+const { content } = Astro.props;
+---
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero__content">
+    <p class="eyebrow">{content.eyebrow}</p>
+    <h1 id="home-title">{content.title}</h1>
+    <p class="home-hero__description">{content.description}</p>
+    <a class="button-link" href={content.link.href}>{content.link.label}</a>
+  </div>
+  <picture class="home-hero__media">
+    <img src={content.image.src} srcset={content.image.srcset} sizes="(max-width: 760px) 100vw, 50vw" alt={content.image.alt} width={content.image.width} height={content.image.height} loading="eager" fetchpriority="high" />
+  </picture>
+</section>

@@ -5,7 +5,8 @@
   "exports": {
     "./reset.css": "./src/reset.css",
     "./tokens.css": "./src/tokens.css",
-    "./layout.css": "./src/layout.css"
+    "./layout.css": "./src/layout.css",
+    "./home.css": "./src/home.css"
   },
   "scripts": {
     "lint": "node --test",

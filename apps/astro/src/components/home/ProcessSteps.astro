@@ -1,0 +1,9 @@
+---
+import type { homeContent } from '../../content/home.js';
+interface Props { items: typeof homeContent.steps; }
+const { items } = Astro.props;
+---
+<section class="home-section" aria-labelledby="steps-title">
+  <div class="section-heading"><p class="eyebrow">Три шага</p><h2 id="steps-title">Как проходит подбор</h2></div>
+  <ol class="steps-grid">{items.map((item, index) => <li><span class="step-number" aria-hidden="true">{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol>
+</section>

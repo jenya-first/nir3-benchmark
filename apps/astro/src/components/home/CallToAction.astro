@@ -1,0 +1,6 @@
+---
+import type { homeContent } from '../../content/home.js';
+interface Props { content: typeof homeContent.cta; }
+const { content } = Astro.props;
+---
+<section class="home-cta" aria-labelledby="cta-title"><div><h2 id="cta-title">{content.title}</h2><p>{content.text}</p></div><a class="button-link button-link--dark" href={content.link.href}>{content.link.label}</a></section>
