@@ -7,7 +7,7 @@ export const homeContent = {
     secondaryLink: { href: '/catalogs', label: 'Каталоги' },
   },
   categories: [
-    { href: '/showcases/motor-oils', name: 'Моторные масла', action: 'На витрину', image: '/design/images/engineOils/canister.webp' },
+    { href: '/catalogs/motornye-masla', name: 'Моторные масла', action: 'Каталог', image: '/design/images/engineOils/canister.webp' },
     { href: '/catalogs/oils', name: 'Выбор запчастей', action: 'Выбрать', image: '/design/images/engineOils/carPartsCloseUp.webp' },
     { href: '/catalogs/soputstvuyuschie-tovary', name: 'Всё для техобслуживания', action: 'Каталог', image: '/design/images/engineOils/caPartsForMaintenanceCloseUp.webp' },
     { href: '/catalogs/aksessuary', name: 'Аксессуары', action: 'Каталог', image: '/assets/catalog-2-480x320.webp' },
