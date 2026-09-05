@@ -6,7 +6,8 @@
     "./reset.css": "./src/reset.css",
     "./tokens.css": "./src/tokens.css",
     "./layout.css": "./src/layout.css",
-    "./home.css": "./src/home.css"
+    "./home.css": "./src/home.css",
+    "./catalogs.css": "./src/catalogs.css"
   },
   "scripts": {
     "lint": "node --test",

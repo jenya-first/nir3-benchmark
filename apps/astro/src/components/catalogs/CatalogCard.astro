@@ -1,0 +1,28 @@
+---
+interface CardImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  href: string;
+  name: string;
+  description: string;
+  image: CardImage;
+  kind?: 'catalog' | 'showcase';
+}
+
+const { href, name, description, image, kind = 'catalog' } = Astro.props;
+---
+<a class="catalog-card" href={href} data-card-kind={kind}>
+  <span class="catalog-card__media">
+    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  </span>
+  <span class="catalog-card__body">
+    {kind === 'showcase' && <span class="catalog-card__kind">Витрина</span>}
+    <span class="catalog-card__title">{name}</span>
+    <span class="catalog-card__description">{description}</span>
+  </span>
+</a>

@@ -1,0 +1,52 @@
+---
+import { BENCH_DATASET_VERSION } from 'astro:env/server';
+import type { components } from '@nir3/contracts';
+import CatalogCard from '../../components/catalogs/CatalogCard.astro';
+import BenchmarkLayout from '../../layouts/BenchmarkLayout.astro';
+import { getBuildFixtureData } from '../../lib/repository/build-repository.js';
+import '@nir3/styles/catalogs.css';
+
+type CatalogDetail = components['schemas']['CatalogDetail'];
+interface Props { catalog: CatalogDetail; }
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  const data = getBuildFixtureData(BENCH_DATASET_VERSION);
+  return data.catalogs.map((catalog) => ({ params: { slug: catalog.slug }, props: { catalog } }));
+}
+
+const { catalog } = Astro.props;
+const children = [...catalog.children].sort((left, right) => left.id - right.id);
+const showcases = [...catalog.showcases].sort((left, right) => left.id - right.id);
+const isEmpty = children.length === 0 && showcases.length === 0;
+---
+<BenchmarkLayout title={`${catalog.name} — NIR3 Benchmark`} description={catalog.description} pageId="catalog-detail" renderMode="ssg">
+  <div class="catalog-page">
+    <nav class="catalog-page__breadcrumb" aria-label="Хлебные крошки">
+      <a href="/">Главная</a><span aria-hidden="true">/</span><a href="/catalogs">Каталоги</a><span aria-hidden="true">/</span><span aria-current="page">{catalog.name}</span>
+    </nav>
+    <h1 class="catalog-page__title">{catalog.name}</h1>
+    <p class="catalog-page__intro">{catalog.description}</p>
+
+    {children.length > 0 && (
+      <section class="catalog-section" aria-labelledby="child-catalogs-title">
+        <h2 id="child-catalogs-title" class="catalog-section__title">Каталоги</h2>
+        <ul class="catalog-grid" data-testid="child-catalog-grid">
+          {children.map((child) => <li><CatalogCard href={`/catalogs/${child.slug}`} name={child.name} description={child.description} image={child.image} /></li>)}
+        </ul>
+      </section>
+    )}
+
+    {showcases.length > 0 && (
+      <section class="catalog-section" aria-labelledby="showcases-title">
+        <h2 id="showcases-title" class="catalog-section__title">Витрины</h2>
+        <ul class="catalog-grid" data-testid="showcase-grid">
+          {showcases.map((showcase) => <li><CatalogCard href={`/showcases/${showcase.slug}`} name={showcase.name} description={showcase.description} image={showcase.image} kind="showcase" /></li>)}
+        </ul>
+      </section>
+    )}
+
+    {isEmpty && <p class="catalog-page__empty">В этом каталоге пока нет дочерних каталогов или витрин.</p>}
+  </div>
+</BenchmarkLayout>
