@@ -9,7 +9,8 @@
     "./home.css": "./src/home.css",
     "./catalogs.css": "./src/catalogs.css",
     "./showcase.css": "./src/showcase.css",
-    "./product.css": "./src/product.css"
+    "./product.css": "./src/product.css",
+    "./mode-benchmark.css": "./src/mode-benchmark.css"
   },
   "scripts": {
     "lint": "node --test",

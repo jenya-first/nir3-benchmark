@@ -1,0 +1,45 @@
+---
+import { PUBLIC_API_ORIGIN } from 'astro:env/client';
+import ShowcaseModeApp from '../../../components/mode-benchmark/ShowcaseModeApp.js';
+import BenchmarkLayout from '../../../layouts/BenchmarkLayout.astro';
+import { serverApi } from '../../../lib/api/server-client.js';
+import type { ShowcasePageResponse } from '../../../lib/api/types.js';
+import '@nir3/styles/mode-benchmark.css';
+
+export const prerender = false;
+Astro.response.headers.set('X-Render-Mode', 'ssr');
+let initialData: ShowcasePageResponse | null = null;
+try {
+  initialData = await serverApi.getShowcase('motor-oils', {
+    page: 1,
+    pageSize: 24,
+    sort: 'price-asc',
+    quality: [],
+    viscosity: [],
+    brand: [],
+  });
+} catch {
+  Astro.response.status = 502;
+}
+const endpoint = `${PUBLIC_API_ORIGIN}/v1/showcases/motor-oils`;
+---
+
+<BenchmarkLayout
+  title="Astro SSR с гидратацией — NIR3 Benchmark"
+  description="Контролируемый SSR-режим витрины"
+  pageId="mode-benchmark"
+  renderMode="ssr"
+>
+  {
+    initialData ? (
+      <ShowcaseModeApp initialData={initialData} endpoint={endpoint} mode="ssr" client:load />
+    ) : (
+      <section class="mode-error">
+        <>
+          <h1>Витрина временно недоступна</h1>
+          <p>Не удалось получить данные benchmark API.</p>
+        </>
+      </section>
+    )
+  }
+</BenchmarkLayout>

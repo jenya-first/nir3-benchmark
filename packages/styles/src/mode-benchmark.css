@@ -1,0 +1,219 @@
+.mode-showcase,
+.mode-skeleton,
+.mode-error {
+  width: min(100% - 40px, 1480px);
+  margin-inline: auto;
+  padding: 34px 0 72px;
+}
+.mode-showcase__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.mode-showcase__header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+.mode-showcase__header p {
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+.mode-showcase__header strong {
+  color: var(--color-text);
+  font-size: 20px;
+}
+.mode-showcase__layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+.mode-filters {
+  display: grid;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+.mode-filters > label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+.mode-filters select {
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 9px;
+  background: #fff;
+  font: inherit;
+}
+.mode-filters fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mode-filters legend {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 750;
+}
+.mode-filters fieldset label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.mode-filters input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-brand);
+}
+.mode-filters small {
+  color: var(--color-muted);
+}
+.mode-filters > button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-brand);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.mode-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.mode-product-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+}
+.mode-product-card a {
+  color: inherit;
+  text-decoration: none;
+}
+.mode-product-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.mode-product-card h2 {
+  min-height: 44px;
+  margin: 12px 0 0;
+  font-size: 17px;
+}
+.mode-product-card p {
+  display: -webkit-box;
+  min-height: 42px;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 13px;
+  white-space: pre-line;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.mode-product-card strong {
+  margin-top: auto;
+  font-size: 18px;
+}
+.mode-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 34px;
+}
+.mode-pagination button {
+  min-width: 38px;
+  min-height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+}
+.mode-pagination button:disabled {
+  color: #fff;
+  background: var(--color-text);
+}
+.mode-empty {
+  min-height: 360px;
+  padding: 40px;
+  text-align: center;
+}
+.mode-error {
+  min-height: 50vh;
+  align-content: center;
+}
+.mode-skeleton__header {
+  width: 45%;
+  height: 80px;
+  margin-bottom: 30px;
+  border-radius: 14px;
+  background: #e8e8e8;
+}
+.mode-skeleton__body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+}
+.mode-skeleton__filters {
+  height: 520px;
+  border-radius: 18px;
+  background: #e8e8e8;
+}
+.mode-skeleton__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.mode-skeleton__grid span {
+  display: block;
+  aspect-ratio: 0.72;
+  border-radius: 24px;
+  background: #e8e8e8;
+}
+@media (max-width: 900px) {
+  .mode-showcase__layout,
+  .mode-skeleton__body {
+    grid-template-columns: 1fr;
+  }
+  .mode-product-grid,
+  .mode-skeleton__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mode-skeleton__filters {
+    height: 180px;
+  }
+}
+@media (max-width: 520px) {
+  .mode-showcase,
+  .mode-skeleton {
+    width: min(100% - 28px, 480px);
+  }
+  .mode-showcase__header {
+    align-items: start;
+    flex-direction: column;
+  }
+  .mode-product-grid,
+  .mode-skeleton__grid {
+    gap: 12px;
+  }
+  .mode-product-card {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .mode-product-card h2 {
+    font-size: 14px;
+  }
+}

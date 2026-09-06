@@ -13,10 +13,13 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "contracts:generate": "openapi-typescript packages/contracts/openapi.yaml -o packages/contracts/src/generated.ts",
     "fixtures:export": "tsx tools/export-legacy-data.ts",
     "fixtures:generate": "tsx tools/generate-fixtures.ts",
-    "fixtures:validate": "tsx packages/fixtures/src/validate.ts"
+    "fixtures:validate": "tsx packages/fixtures/src/validate.ts",
+    "verify:render-modes": "tsx tools/verify-render-modes.ts"
   },
   "engines": {
     "node": "22.14.0",
@@ -27,6 +30,8 @@
   },
   "devDependencies": {
     "openapi-typescript": "7.10.1",
+    "prettier": "3.6.2",
+    "prettier-plugin-astro": "0.14.1",
     "sharp": "0.34.3",
     "tsx": "4.20.0",
     "unifont": "0.7.1",

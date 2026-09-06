@@ -1,0 +1,8 @@
+node_modules/
+**/dist/
+**/.astro/
+old_projects/
+assets/
+packages/contracts/src/generated.ts
+packages/fixtures/data/
+package-lock.json

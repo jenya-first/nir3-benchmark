@@ -1,0 +1,32 @@
+---
+import { PUBLIC_API_ORIGIN } from 'astro:env/client';
+import ShowcaseModeApp from '../../../components/mode-benchmark/ShowcaseModeApp.js';
+import BenchmarkLayout from '../../../layouts/BenchmarkLayout.astro';
+import '@nir3/styles/mode-benchmark.css';
+
+export const prerender = true;
+const endpoint = `${PUBLIC_API_ORIGIN}/v1/showcases/motor-oils`;
+---
+
+<BenchmarkLayout
+  title="Astro-hosted React CSR — NIR3 Benchmark"
+  description="Контролируемый CSR-режим витрины"
+  pageId="mode-benchmark"
+  renderMode="csr"
+>
+  <ShowcaseModeApp initialData={null} endpoint={endpoint} mode="csr" client:only="react">
+    <div
+      slot="fallback"
+      class="mode-skeleton"
+      data-render-mode="csr"
+      data-testid="mode-skeleton"
+      aria-label="Загрузка витрины"
+    >
+      <div class="mode-skeleton__header"></div><div class="mode-skeleton__body">
+        <div class="mode-skeleton__filters"></div><div class="mode-skeleton__grid">
+          {Array.from({ length: 24 }, () => <span />)}
+        </div>
+      </div>
+    </div>
+  </ShowcaseModeApp>
+</BenchmarkLayout>
