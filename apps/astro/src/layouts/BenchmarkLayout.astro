@@ -4,12 +4,12 @@ import '@nir3/styles/tokens.css';
 import '@nir3/styles/layout.css';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
-interface Props { title: string; description: string; pageId: string; renderMode?: 'ssg' | 'ssr' | 'csr'; }
-const { title, description, pageId, renderMode } = Astro.props;
+interface Props { title: string; description: string; pageId: string; renderMode?: 'ssg' | 'ssr' | 'csr'; canonicalUrl?: string; }
+const { title, description, pageId, renderMode, canonicalUrl } = Astro.props;
 ---
 <!doctype html>
 <html lang="ru" data-benchmark-page={pageId} data-render-mode={renderMode}>
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><title>{title}</title></head>
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} />{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}<title>{title}</title></head>
   <body>
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <div class="page-shell"><SiteHeader /><main id="main-content" class="main-content" tabindex="-1"><slot /></main><SiteFooter /></div>

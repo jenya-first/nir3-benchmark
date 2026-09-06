@@ -2,13 +2,28 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BenchmarkApiError } from '../src/lib/api/errors.js';
 import { requestJson } from '../src/lib/api/request.js';
-import { serializeShowcaseQuery } from '../src/lib/api/query.js';
+import { parseShowcaseQuery, serializeCanonicalShowcaseQuery, serializeShowcaseQuery, ShowcaseQueryError } from '../src/lib/api/query.js';
 import { getBuildFixtureData } from '../src/lib/repository/build-repository.js';
 
 const baseOptions = { origin: 'http://api.benchmark.local', expectedDatasetVersion: '1.0.0', timeoutMs: 50 };
 
 test('serializes repeatable filters in stable order', () => {
-  assert.equal(serializeShowcaseQuery({ page: 2, sort: 'price-desc', quality: ['premium', 'standard'], brand: ['maslo'] }), '?page=2&sort=price-desc&quality=premium&quality=standard&brand=maslo');
+  assert.equal(serializeShowcaseQuery({ page: 2, sort: 'price-desc', quality: ['standard', 'premium', 'premium'], brand: ['maslo'] }), '?page=2&sort=price-desc&quality=premium&quality=standard&brand=maslo');
+});
+
+test('parses showcase defaults, repeated arrays and a stable canonical URL', () => {
+  const query = parseShowcaseQuery(new URLSearchParams('brand=zeta&quality=premium&brand=alpha&page=2&sort=price-desc'));
+  assert.deepEqual(query, {
+    page: 2, pageSize: 24, sort: 'price-desc', quality: ['premium'], viscosity: [], brand: ['alpha', 'zeta'],
+  });
+  assert.equal(serializeCanonicalShowcaseQuery(query), '?page=2&sort=price-desc&quality=premium&brand=alpha&brand=zeta');
+});
+
+test('rejects malformed showcase scalar parameters', () => {
+  assert.throws(() => parseShowcaseQuery(new URLSearchParams('page=0')), ShowcaseQueryError);
+  assert.throws(() => parseShowcaseQuery(new URLSearchParams('pageSize=49')), ShowcaseQueryError);
+  assert.throws(() => parseShowcaseQuery(new URLSearchParams('sort=random')), ShowcaseQueryError);
+  assert.throws(() => parseShowcaseQuery(new URLSearchParams('priceMin=200&priceMax=100')), ShowcaseQueryError);
 });
 
 test('returns JSON when status and dataset version are valid', async () => {

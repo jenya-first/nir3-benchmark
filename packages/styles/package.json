@@ -7,7 +7,8 @@
     "./tokens.css": "./src/tokens.css",
     "./layout.css": "./src/layout.css",
     "./home.css": "./src/home.css",
-    "./catalogs.css": "./src/catalogs.css"
+    "./catalogs.css": "./src/catalogs.css",
+    "./showcase.css": "./src/showcase.css"
   },
   "scripts": {
     "lint": "node --test",
