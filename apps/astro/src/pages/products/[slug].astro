@@ -1,0 +1,47 @@
+---
+import { BenchmarkApiError } from '../../lib/api/errors.js';
+import { serverApi } from '../../lib/api/server-client.js';
+import type { ProductCard, ProductDetail } from '../../lib/api/types.js';
+import ProductGalleryIsland from '../../components/islands/ProductGalleryIsland.js';
+import ProductPurchaseIsland from '../../components/islands/ProductPurchaseIsland.js';
+import RecommendationCard from '../../components/product/RecommendationCard.astro';
+import BenchmarkLayout from '../../layouts/BenchmarkLayout.astro';
+import '@nir3/styles/product.css';
+
+export const prerender = false;
+const slug = Astro.params.slug ?? '';
+let product: ProductDetail | null = null;
+let recommendations: ProductCard[] = [];
+let status = 200;
+let errorTitle = '';
+let errorMessage = '';
+try {
+  [product, recommendations] = await Promise.all([serverApi.getProduct(slug), serverApi.getRecommendations(slug)]);
+} catch (error) {
+  if (error instanceof BenchmarkApiError && error.status === 404) {
+    status = 404; errorTitle = 'Товар не найден'; errorMessage = 'Запрошенный товар отсутствует в наборе данных.';
+  } else {
+    status = 502; errorTitle = 'Товар временно недоступен'; errorMessage = 'Не удалось получить данные от benchmark API.';
+  }
+}
+Astro.response.status = status;
+const primaryVariant = product?.variants[0];
+const attributeValue = (value: string) => value === 'true' ? 'Да' : value === 'false' ? 'Нет' : value;
+---
+<BenchmarkLayout title={product ? `${product.title} — NIR3 Benchmark` : `${errorTitle} — NIR3 Benchmark`} description={product?.description ?? errorMessage} pageId="product" renderMode="ssr" canonicalUrl={`/products/${slug}`}>
+  {product && primaryVariant ? <div class="product-page">
+    <nav class="product-page__breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/catalogs">Каталоги</a><span aria-hidden="true">/</span><a href={`/showcases/${product.showcase.slug}`}>{product.showcase.name}</a><span aria-hidden="true">/</span><span aria-current="page">{product.title}</span></nav>
+    <div class="product-page__grid">
+      <ProductGalleryIsland images={product.gallery} client:load />
+      <article class="product-page__details">
+        <h1>{product.title}</h1>
+        <section class="product-page__section" aria-labelledby="attributes-heading"><h2 id="attributes-heading">Характеристики</h2><dl class="product-attributes"><div><dt>Артикул (SKU)</dt><dd>{primaryVariant.sku}</dd></div><div><dt>Варианты</dt><dd>{product.variants.map((variant) => variant.label).join(', ')}</dd></div>{product.attributes.map((attribute) => <div><dt>{attribute.label}</dt><dd>{attributeValue(attribute.value)}</dd></div>)}</dl></section>
+        <section class="product-page__section" aria-labelledby="description-heading"><h2 id="description-heading">Описание</h2><p class="product-page__description">{product.description}</p></section>
+      </article>
+      <aside class="product-page__aside">
+        <ProductPurchaseIsland variants={product.variants} productType={product.showcase.productType} client:load />
+      </aside>
+    </div>
+    <section class="product-recommendations" aria-labelledby="recommendations-heading"><h2 id="recommendations-heading">Покупают в комплекте</h2><div class="product-recommendations__grid">{recommendations.map((recommendation) => <RecommendationCard product={recommendation} />)}</div></section>
+  </div> : <section class="product-error" data-testid="product-error"><p class="product-error__code">Ошибка {status}</p><h1>{errorTitle}</h1><p>{errorMessage}</p><a href="/catalogs">Вернуться в каталоги</a></section>}
+</BenchmarkLayout>

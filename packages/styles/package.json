@@ -8,7 +8,8 @@
     "./layout.css": "./src/layout.css",
     "./home.css": "./src/home.css",
     "./catalogs.css": "./src/catalogs.css",
-    "./showcase.css": "./src/showcase.css"
+    "./showcase.css": "./src/showcase.css",
+    "./product.css": "./src/product.css"
   },
   "scripts": {
     "lint": "node --test",
