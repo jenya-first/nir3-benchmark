@@ -1,6 +1,15 @@
 ---
 import type { homeContent } from '../../content/home.js';
-interface Props { content: typeof homeContent.cta; }
+interface Props {
+  content: typeof homeContent.cta;
+}
 const { content } = Astro.props;
 ---
-<section class="legacy-cta" aria-labelledby="cta-title"><div class="legacy-container"><h2 id="cta-title">{content.title}</h2><p>{content.text}</p><a href={content.link.href}>{content.link.label}</a></div></section>
+
+<section class="legacy-cta" aria-labelledby="cta-title">
+  <div class="legacy-container">
+    <h2 id="cta-title">{content.title}</h2><p>{content.text}</p><a href={content.link.href}
+      >{content.link.label}</a
+    >
+  </div>
+</section>

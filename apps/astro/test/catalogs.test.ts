@@ -6,7 +6,10 @@ import { fixtureData } from '@nir3/fixtures';
 test('catalog fixtures contain six ordered top-level cards with local stable images', () => {
   const catalogs = [...fixtureData.catalogs].sort((left, right) => left.id - right.id);
   assert.equal(catalogs.length, 6);
-  assert.deepEqual(catalogs.map(({ id }) => id), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(
+    catalogs.map(({ id }) => id),
+    [1, 2, 3, 4, 5, 6],
+  );
   for (const catalog of catalogs) {
     assert.match(catalog.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.match(catalog.image.src, /^\/assets\/[a-z0-9-]+\.webp$/);

@@ -1,0 +1,36 @@
+name: benchmark-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run contracts:generate
+      - run: git diff --exit-code -- packages/contracts/src/generated.ts
+      - run: npm run fixtures:validate
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: git diff --check
+      - run: docker compose -f infra/compose.yaml up --build --wait
+      - run: ASTRO_ORIGIN=http://127.0.0.1:8080 npm run verify:render-modes
+      - run: ASTRO_ORIGIN=http://127.0.0.1:8080 npm run performance:smoke
+      - run: npm run e2e
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:8080
+      - run: npm run visual
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:8080
+      - if: always()
+        run: docker compose -f infra/compose.yaml down --volumes

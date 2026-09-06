@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { CART_STORAGE_KEY, cartReducer, clampCartToStock, parseStoredCart } from '../src/lib/cart.js';
+import {
+  CART_STORAGE_KEY,
+  cartReducer,
+  clampCartToStock,
+  parseStoredCart,
+} from '../src/lib/cart.js';
 
 test('cart reducer adds, clamps and removes a local cart item', () => {
   let cart = cartReducer([], { type: 'set', variantId: 'variant-a', quantity: 1, stock: 2 });
@@ -14,20 +19,35 @@ test('cart reducer adds, clamps and removes a local cart item', () => {
 
 test('cart parser accepts only the documented persisted shape', () => {
   assert.equal(CART_STORAGE_KEY, 'nir3-cart-v1');
-  assert.deepEqual(parseStoredCart('[{"variantId":"a","quantity":2},{"variantId":"b","quantity":0},{"quantity":1}]'), [{ variantId: 'a', quantity: 2 }]);
+  assert.deepEqual(
+    parseStoredCart(
+      '[{"variantId":"a","quantity":2},{"variantId":"b","quantity":0},{"quantity":1}]',
+    ),
+    [{ variantId: 'a', quantity: 2 }],
+  );
   assert.deepEqual(parseStoredCart('invalid'), []);
 });
 
 test('persisted cart is bounded by current stock and unknown variants are removed', () => {
   const cart = clampCartToStock(
-    [{ variantId: 'known', quantity: 8 }, { variantId: 'missing', quantity: 1 }, { variantId: 'empty', quantity: 1 }],
-    new Map([['known', 3], ['empty', 0]]),
+    [
+      { variantId: 'known', quantity: 8 },
+      { variantId: 'missing', quantity: 1 },
+      { variantId: 'empty', quantity: 1 },
+    ],
+    new Map([
+      ['known', 3],
+      ['empty', 0],
+    ]),
   );
   assert.deepEqual(cart, [{ variantId: 'known', quantity: 3 }]);
 });
 
 test('product route is SSR with two server requests and small islands only', async () => {
-  const source = await readFile(new URL('../src/pages/products/[slug].astro', import.meta.url), 'utf8');
+  const source = await readFile(
+    new URL('../src/pages/products/[slug].astro', import.meta.url),
+    'utf8',
+  );
   assert.match(source, /export const prerender = false/);
   assert.equal(source.match(/serverApi\.getProduct/g)?.length, 1);
   assert.equal(source.match(/serverApi\.getRecommendations/g)?.length, 1);
@@ -40,7 +60,10 @@ test('product route is SSR with two server requests and small islands only', asy
 });
 
 test('purchase island reads storage after mount and performs no network request', async () => {
-  const source = await readFile(new URL('../src/components/islands/ProductPurchaseIsland.tsx', import.meta.url), 'utf8');
+  const source = await readFile(
+    new URL('../src/components/islands/ProductPurchaseIsland.tsx', import.meta.url),
+    'utf8',
+  );
   assert.match(source, /useEffect\(\(\) => \{[\s\S]*localStorage\.getItem/);
   assert.match(source, /localStorage\.getItem\(CART_STORAGE_KEY\)/);
   assert.doesNotMatch(source, /fetch\(|credentials|cookie|auth/i);
@@ -49,7 +72,10 @@ test('purchase island reads storage after mount and performs no network request'
 });
 
 test('gallery has thumbnails, fixed dimensions and keyboard controls without Swiper', async () => {
-  const source = await readFile(new URL('../src/components/islands/ProductGalleryIsland.tsx', import.meta.url), 'utf8');
+  const source = await readFile(
+    new URL('../src/components/islands/ProductGalleryIsland.tsx', import.meta.url),
+    'utf8',
+  );
   assert.match(source, /ArrowLeft/);
   assert.match(source, /ArrowRight/);
   assert.match(source, /width=\{image\.width\}/);

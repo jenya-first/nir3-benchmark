@@ -19,7 +19,12 @@
     "fixtures:export": "tsx tools/export-legacy-data.ts",
     "fixtures:generate": "tsx tools/generate-fixtures.ts",
     "fixtures:validate": "tsx packages/fixtures/src/validate.ts",
-    "verify:render-modes": "tsx tools/verify-render-modes.ts"
+    "verify:render-modes": "tsx tools/verify-render-modes.ts",
+    "performance:smoke": "tsx tools/performance-smoke.ts",
+    "e2e": "playwright test tests/e2e",
+    "visual": "playwright test tests/visual",
+    "visual:update": "playwright test tests/visual --update-snapshots",
+    "test:browser": "playwright test"
   },
   "engines": {
     "node": "22.14.0",
@@ -29,6 +34,8 @@
     "unifont": "0.7.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.55.0",
+    "@playwright/test": "^1.55.0",
     "openapi-typescript": "7.10.1",
     "prettier": "3.6.2",
     "prettier-plugin-astro": "0.14.1",

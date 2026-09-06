@@ -16,9 +16,17 @@ interface Props {
 
 const { href, name, description, image, kind = 'catalog' } = Astro.props;
 ---
+
 <a class="catalog-card" href={href} data-card-kind={kind}>
   <span class="catalog-card__media">
-    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+    <img
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading="lazy"
+      decoding="async"
+    />
   </span>
   <span class="catalog-card__body">
     {kind === 'showcase' && <span class="catalog-card__kind">Витрина</span>}

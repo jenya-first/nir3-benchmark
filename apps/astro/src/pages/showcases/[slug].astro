@@ -1,6 +1,10 @@
 ---
 import { BenchmarkApiError } from '../../lib/api/errors.js';
-import { parseShowcaseQuery, serializeCanonicalShowcaseQuery, ShowcaseQueryError } from '../../lib/api/query.js';
+import {
+  parseShowcaseQuery,
+  serializeCanonicalShowcaseQuery,
+  ShowcaseQueryError,
+} from '../../lib/api/query.js';
 import { serverApi } from '../../lib/api/server-client.js';
 import type { ShowcasePageResponse } from '../../lib/api/types.js';
 import ProductCard from '../../components/showcase/ProductCard.astro';
@@ -42,6 +46,7 @@ const canonicalQuery = query ? serializeCanonicalShowcaseQuery(query) : '';
 const canonicalUrl = `/showcases/${slug}${canonicalQuery}`;
 const hrefForPage = (page: number) => serializeCanonicalShowcaseQuery({ ...(query ?? {}), page });
 ---
+
 <BenchmarkLayout
   title={data ? `${data.showcase.name} — NIR3 Benchmark` : `${errorTitle} — NIR3 Benchmark`}
   description={data?.showcase.description ?? errorMessage}
@@ -49,30 +54,75 @@ const hrefForPage = (page: number) => serializeCanonicalShowcaseQuery({ ...(quer
   renderMode="ssr"
   canonicalUrl={canonicalUrl}
 >
-  {data && query ? (
-    <div class="showcase-page">
-      <nav class="showcase-page__breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/catalogs">Каталоги</a><span aria-hidden="true">/</span><span aria-current="page">{data.showcase.name}</span></nav>
-      <header class="showcase-page__header">
-        <div><h1>{data.showcase.name}</h1><p>{data.showcase.description}</p></div>
-        <p class="showcase-page__count" data-testid="product-count"><strong>{data.products.total}</strong> товаров</p>
-      </header>
-      <div class="showcase-page__layout">
-        <aside class="showcase-page__filters" aria-label="Фильтры товаров">
-          <details open><summary>Фильтры</summary><ShowcaseFilters filters={data.filters} applied={data.appliedFilters} query={query} /></details>
-        </aside>
-        <section class="showcase-page__results" aria-label="Товары">
-          {data.products.items.length > 0 ? (
-            <div class="product-grid" data-testid="product-grid">{data.products.items.map((product) => <ProductCard product={product} />)}</div>
-          ) : (
-            <div class="showcase-empty" data-testid="showcase-empty"><h2>Товары не найдены</h2><p>Измените или сбросьте фильтры, чтобы увидеть товары.</p><a href="?page=1&sort=price-asc">Сбросить фильтры</a></div>
-          )}
-          <Pagination page={data.products.page} pageCount={data.products.pageCount} hrefForPage={hrefForPage} />
-        </section>
+  {
+    data && query ? (
+      <div class="showcase-page">
+        <nav class="showcase-page__breadcrumb" aria-label="Хлебные крошки">
+          <>
+            <a href="/">Главная</a>
+            <span aria-hidden="true">/</span>
+            <a href="/catalogs">Каталоги</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{data.showcase.name}</span>
+          </>
+        </nav>
+        <header class="showcase-page__header">
+          <div>
+            <>
+              <h1>{data.showcase.name}</h1>
+              <p>{data.showcase.description}</p>
+            </>
+          </div>
+          <p class="showcase-page__count" data-testid="product-count">
+            <strong>{data.products.total}</strong> товаров
+          </p>
+        </header>
+        <div class="showcase-page__layout">
+          <aside class="showcase-page__filters" aria-label="Фильтры товаров">
+            <details open>
+              <>
+                <summary>Фильтры</summary>
+                <ShowcaseFilters
+                  filters={data.filters}
+                  applied={data.appliedFilters}
+                  query={query}
+                />
+              </>
+            </details>
+          </aside>
+          <section class="showcase-page__results" aria-label="Товары">
+            {data.products.items.length > 0 ? (
+              <div class="product-grid" data-testid="product-grid">
+                {data.products.items.map((product) => (
+                  <ProductCard product={product} />
+                ))}
+              </div>
+            ) : (
+              <div class="showcase-empty" data-testid="showcase-empty">
+                <h2>Товары не найдены</h2>
+                <p>Измените или сбросьте фильтры, чтобы увидеть товары.</p>
+                <a href="?page=1&sort=price-asc">Сбросить фильтры</a>
+              </div>
+            )}
+            <Pagination
+              page={data.products.page}
+              pageCount={data.products.pageCount}
+              hrefForPage={hrefForPage}
+            />
+          </section>
+        </div>
       </div>
-    </div>
-  ) : (
-    <section class="showcase-error" data-testid="showcase-error"><p class="showcase-error__code">Ошибка {status}</p><h1>{errorTitle}</h1><p>{errorMessage}</p><a href="/catalogs">Вернуться в каталоги</a></section>
-  )}
+    ) : (
+      <section class="showcase-error" data-testid="showcase-error">
+        <>
+          <p class="showcase-error__code">Ошибка {status}</p>
+          <h1>{errorTitle}</h1>
+          <p>{errorMessage}</p>
+          <a href="/catalogs">Вернуться в каталоги</a>
+        </>
+      </section>
+    )
+  }
 </BenchmarkLayout>
 
 <script>

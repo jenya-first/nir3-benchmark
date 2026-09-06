@@ -1,4 +1,9 @@
-export type BenchmarkApiErrorCode = 'HTTP_ERROR' | 'INVALID_RESPONSE' | 'NETWORK_ERROR' | 'TIMEOUT' | 'DATASET_VERSION_MISMATCH';
+export type BenchmarkApiErrorCode =
+  | 'HTTP_ERROR'
+  | 'INVALID_RESPONSE'
+  | 'NETWORK_ERROR'
+  | 'TIMEOUT'
+  | 'DATASET_VERSION_MISMATCH';
 
 export class BenchmarkApiError extends Error {
   constructor(

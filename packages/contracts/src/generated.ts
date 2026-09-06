@@ -162,7 +162,13 @@ export interface components {
             productType: "piece" | "bulk";
             image: components["schemas"]["ImageAsset"];
         };
-        CatalogDetail: components["schemas"]["CatalogSummary"] & {
+        CatalogDetail: {
+            id: number;
+            slug: string;
+            name: string;
+            description: string;
+            featured: boolean;
+            image: components["schemas"]["ImageAsset"];
             children: components["schemas"]["CatalogSummary"][];
             showcases: components["schemas"]["ShowcaseSummary"][];
         };

@@ -22,7 +22,8 @@ function benchmarkAssets() {
           response.setHeader('Cache-Control', 'no-store');
           response.end(await readFile(asset));
         } catch (error) {
-          if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') return next();
+          if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT')
+            return next();
           next(error);
         }
       });
@@ -32,7 +33,9 @@ function benchmarkAssets() {
         this.emitFile({
           type: 'asset',
           fileName: `assets/${fileName}`,
-          source: await readFile(new URL(fileName, new URL('../../assets/generated/', import.meta.url))),
+          source: await readFile(
+            new URL(fileName, new URL('../../assets/generated/', import.meta.url)),
+          ),
         });
       }
       await emitDirectory(this, designAssetsDirectory, 'design');
@@ -64,11 +67,17 @@ function contentType(pathname) {
 }
 
 async function emitDirectory(context, directory, outputDirectory) {
-  for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
-    const sourcePath = new URL(`${entry.name}${entry.isDirectory() ? '/' : ''}`, new URL(`file:///${directory.replaceAll('\\', '/')}/`));
+  for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) =>
+    a.name.localeCompare(b.name),
+  )) {
+    const sourcePath = new URL(
+      `${entry.name}${entry.isDirectory() ? '/' : ''}`,
+      new URL(`file:///${directory.replaceAll('\\', '/')}/`),
+    );
     const outputPath = `${outputDirectory}/${entry.name}`;
     if (entry.isDirectory()) await emitDirectory(context, fileURLToPath(sourcePath), outputPath);
-    else context.emitFile({ type: 'asset', fileName: outputPath, source: await readFile(sourcePath) });
+    else
+      context.emitFile({ type: 'asset', fileName: outputPath, source: await readFile(sourcePath) });
   }
 }
 

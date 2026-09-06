@@ -9,7 +9,13 @@ import { homeContent } from '../content/home.js';
 import '@nir3/styles/home.css';
 export const prerender = true;
 ---
-<BenchmarkLayout title="Масла и технические жидкости — NIR3 Benchmark" description="Моторные масла, автохимия и расходные материалы для автомобиля" pageId="home" renderMode="ssg">
+
+<BenchmarkLayout
+  title="Масла и технические жидкости — NIR3 Benchmark"
+  description="Моторные масла, автохимия и расходные материалы для автомобиля"
+  pageId="home"
+  renderMode="ssg"
+>
   <Hero content={homeContent.hero} />
   <CategoryGrid items={homeContent.categories} brands={homeContent.brands} />
   <Benefits items={homeContent.benefits} />

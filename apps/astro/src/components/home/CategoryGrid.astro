@@ -1,17 +1,48 @@
 ---
 import type { homeContent } from '../../content/home.js';
-interface Props { items: typeof homeContent.categories; brands: typeof homeContent.brands; }
+interface Props {
+  items: typeof homeContent.categories;
+  brands: typeof homeContent.brands;
+}
 const { items, brands } = Astro.props;
 ---
+
 <section class="legacy-categories" aria-labelledby="categories-title">
   <div class="legacy-container">
-    <h2 id="categories-title" class="legacy-section-title legacy-section-title--light">Всё нужное в одном месте</h2>
+    <h2 id="categories-title" class="legacy-section-title legacy-section-title--light">
+      Всё нужное в одном месте
+    </h2>
     <ul class="legacy-category-grid">
-      {items.map((item) => <li><article class="legacy-category-card"><h3>{item.name}</h3><img src={item.image} alt="" width="480" height="320" loading="lazy" /><a href={item.href}>{item.action}</a></article></li>)}
+      {
+        items.map((item) => (
+          <li>
+            <article class="legacy-category-card">
+              <>
+                <h3>{item.name}</h3>
+                <img src={item.image} alt="" width="480" height="320" loading="lazy" />
+                <a href={item.href}>{item.action}</a>
+              </>
+            </article>
+          </li>
+        ))
+      }
     </ul>
     <div class="legacy-brands" aria-labelledby="brands-title">
       <h3 id="brands-title">Ассортимент моторных масел</h3>
-      <ul>{brands.map((brand) => <li><span><img src={brand.image} alt="" width="110" height="70" loading="lazy" /></span><strong>{brand.name}</strong></li>)}</ul>
+      <ul>
+        {
+          brands.map((brand) => (
+            <li>
+              <>
+                <span>
+                  <img src={brand.image} alt="" width="110" height="70" loading="lazy" />
+                </span>
+                <strong>{brand.name}</strong>
+              </>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>

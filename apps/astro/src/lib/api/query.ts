@@ -9,15 +9,20 @@ export class ShowcaseQueryError extends Error {
   }
 }
 
-export function parseShowcaseQuery(params: URLSearchParams): Required<Pick<ShowcaseQuery, 'page' | 'pageSize' | 'sort' | 'quality' | 'viscosity' | 'brand'>> & Pick<ShowcaseQuery, 'priceMin' | 'priceMax'> {
+export function parseShowcaseQuery(
+  params: URLSearchParams,
+): Required<Pick<ShowcaseQuery, 'page' | 'pageSize' | 'sort' | 'quality' | 'viscosity' | 'brand'>> &
+  Pick<ShowcaseQuery, 'priceMin' | 'priceMax'> {
   const page = parseInteger(params, 'page', 1, 1);
   const pageSize = parseInteger(params, 'pageSize', 24, 1, 48);
   const sortValue = params.get('sort') ?? 'price-asc';
-  if (!SORT_VALUES.includes(sortValue as (typeof SORT_VALUES)[number])) throw new ShowcaseQueryError('Параметр sort имеет недопустимое значение.');
+  if (!SORT_VALUES.includes(sortValue as (typeof SORT_VALUES)[number]))
+    throw new ShowcaseQueryError('Параметр sort имеет недопустимое значение.');
 
   const priceMin = parseOptionalInteger(params, 'priceMin', 0);
   const priceMax = parseOptionalInteger(params, 'priceMax', 0);
-  if (priceMin !== undefined && priceMax !== undefined && priceMin > priceMax) throw new ShowcaseQueryError('Минимальная цена не может превышать максимальную.');
+  if (priceMin !== undefined && priceMax !== undefined && priceMin > priceMax)
+    throw new ShowcaseQueryError('Минимальная цена не может превышать максимальную.');
 
   return {
     page,
@@ -34,8 +39,11 @@ export function parseShowcaseQuery(params: URLSearchParams): Required<Pick<Showc
 export function serializeShowcaseQuery(query: ShowcaseQuery): string {
   const params = new URLSearchParams();
   const scalarEntries = [
-    ['page', query.page], ['pageSize', query.pageSize], ['sort', query.sort],
-    ['priceMin', query.priceMin], ['priceMax', query.priceMax],
+    ['page', query.page],
+    ['pageSize', query.pageSize],
+    ['sort', query.sort],
+    ['priceMin', query.priceMin],
+    ['priceMax', query.priceMax],
   ] as const;
   for (const [key, value] of scalarEntries) if (value !== undefined) params.set(key, String(value));
   for (const key of ['quality', 'viscosity', 'brand'] as const) {
@@ -58,20 +66,34 @@ export function serializeCanonicalShowcaseQuery(query: ShowcaseQuery): string {
   });
 }
 
-function parseInteger(params: URLSearchParams, key: string, fallback: number, minimum: number, maximum = Number.MAX_SAFE_INTEGER): number {
+function parseInteger(
+  params: URLSearchParams,
+  key: string,
+  fallback: number,
+  minimum: number,
+  maximum = Number.MAX_SAFE_INTEGER,
+): number {
   const value = parseOptionalInteger(params, key, minimum, maximum);
   return value ?? fallback;
 }
 
-function parseOptionalInteger(params: URLSearchParams, key: string, minimum: number, maximum = Number.MAX_SAFE_INTEGER): number | undefined {
+function parseOptionalInteger(
+  params: URLSearchParams,
+  key: string,
+  minimum: number,
+  maximum = Number.MAX_SAFE_INTEGER,
+): number | undefined {
   const raw = params.get(key);
   if (raw === null || raw === '') return undefined;
   if (!/^\d+$/.test(raw)) throw new ShowcaseQueryError(`Параметр ${key} должен быть целым числом.`);
   const value = Number(raw);
-  if (!Number.isSafeInteger(value) || value < minimum || value > maximum) throw new ShowcaseQueryError(`Параметр ${key} находится вне допустимого диапазона.`);
+  if (!Number.isSafeInteger(value) || value < minimum || value > maximum)
+    throw new ShowcaseQueryError(`Параметр ${key} находится вне допустимого диапазона.`);
   return value;
 }
 
 function normalizeValues(values: string[]): string[] {
-  return [...new Set(values.map((value) => value.trim()).filter(Boolean))].sort((left, right) => left.localeCompare(right));
+  return [...new Set(values.map((value) => value.trim()).filter(Boolean))].sort((left, right) =>
+    left.localeCompare(right),
+  );
 }

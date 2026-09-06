@@ -14,8 +14,12 @@ const Ajv2020 = require('ajv/dist/2020').default;
 const addFormats = require('ajv-formats').default;
 
 test('every public response conforms to its OpenAPI schema', async () => {
-  const document = parse(await readFile(contractPath, 'utf8')) as { components: { schemas: Record<string, unknown> } };
-  const schemas = JSON.parse(JSON.stringify(document.components.schemas).replaceAll('#/components/schemas/', '#/$defs/')) as Record<string, unknown>;
+  const document = parse(await readFile(contractPath, 'utf8')) as {
+    components: { schemas: Record<string, unknown> };
+  };
+  const schemas = JSON.parse(
+    JSON.stringify(document.components.schemas).replaceAll('#/components/schemas/', '#/$defs/'),
+  ) as Record<string, unknown>;
   schemas.CatalogSummaryList = { type: 'array', items: { $ref: '#/$defs/CatalogSummary' } };
   schemas.ProductCardList = { type: 'array', items: { $ref: '#/$defs/ProductCard' } };
   const ajv = new Ajv2020({ allErrors: true, strict: false });

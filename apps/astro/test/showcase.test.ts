@@ -9,7 +9,10 @@ test('formats integer minor units as Russian rubles', () => {
 });
 
 test('showcase route is SSR and performs one initial showcase request', async () => {
-  const source = await readFile(new URL('../src/pages/showcases/[slug].astro', import.meta.url), 'utf8');
+  const source = await readFile(
+    new URL('../src/pages/showcases/[slug].astro', import.meta.url),
+    'utf8',
+  );
   assert.match(source, /export const prerender = false/);
   assert.equal(source.match(/await serverApi\.getShowcase/g)?.length, 1);
   assert.doesNotMatch(source, /client:/);
@@ -17,7 +20,10 @@ test('showcase route is SSR and performs one initial showcase request', async ()
 });
 
 test('product card exposes stable benchmark selectors and readable slug links', async () => {
-  const source = await readFile(new URL('../src/components/showcase/ProductCard.astro', import.meta.url), 'utf8');
+  const source = await readFile(
+    new URL('../src/components/showcase/ProductCard.astro', import.meta.url),
+    'utf8',
+  );
   assert.match(source, /data-product-id/);
   assert.match(source, /data-testid="product-card"/);
   assert.match(source, /\/products\/\$\{product\.slug\}/);

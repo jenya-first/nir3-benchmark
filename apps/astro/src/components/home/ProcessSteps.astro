@@ -1,13 +1,27 @@
 ---
 import type { homeContent } from '../../content/home.js';
-interface Props { items: typeof homeContent.steps; }
+interface Props {
+  items: typeof homeContent.steps;
+}
 const { items } = Astro.props;
 ---
+
 <section class="legacy-process" aria-labelledby="steps-title">
   <div class="legacy-container">
     <h2 id="steps-title" class="legacy-section-title">Как проходит подбор</h2>
     <ol class="legacy-mosaic">
-      {items.map((item, index) => <li class:list={['legacy-mosaic__card', `legacy-mosaic__card--${item.tone}`]}><p><span>{index + 1}.</span> {item.before} <strong>{item.accent}</strong> {item.after}</p><img src={item.image} alt="" width="260" height="220" loading="lazy" /></li>)}
+      {
+        items.map((item, index) => (
+          <li class:list={['legacy-mosaic__card', `legacy-mosaic__card--${item.tone}`]}>
+            <>
+              <p>
+                <span>{index + 1}.</span> {item.before} <strong>{item.accent}</strong> {item.after}
+              </p>
+              <img src={item.image} alt="" width="260" height="220" loading="lazy" />
+            </>
+          </li>
+        ))
+      }
     </ol>
   </div>
 </section>

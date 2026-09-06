@@ -1,17 +1,47 @@
 ---
 import type { homeContent } from '../../content/home.js';
-interface Props { items: typeof homeContent.benefits; }
+interface Props {
+  items: typeof homeContent.benefits;
+}
 const { items } = Astro.props;
 ---
+
 <section id="about" class="legacy-about" aria-labelledby="benefits-title">
   <div class="legacy-container">
     <h2 id="benefits-title" class="legacy-section-title">Почему масла и запчасти у нас?</h2>
     <div class="legacy-about__layout">
       <div class="legacy-about__content">
-        <div class="legacy-research"><strong>Исследования, тесты, изучение</strong><span>Проверяем характеристики и показываем качество моторного масла.</span></div>
-        <ul>{items.map((item) => <li><img src={item.icon} alt="" width="72" height="72" loading="lazy" /><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ul>
+        <div class="legacy-research">
+          <strong>Исследования, тесты, изучение</strong><span
+            >Проверяем характеристики и показываем качество моторного масла.</span
+          >
+        </div>
+        <ul>
+          {
+            items.map((item) => (
+              <li>
+                <>
+                  <img src={item.icon} alt="" width="72" height="72" loading="lazy" />
+                  <div>
+                    <>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </>
+                  </div>
+                </>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <img class="legacy-about__barrel" src="/design/images/about/barrel.webp" alt="Бочка моторного масла" width="600" height="600" loading="lazy" />
+      <img
+        class="legacy-about__barrel"
+        src="/design/images/about/barrel.webp"
+        alt="Бочка моторного масла"
+        width="600"
+        height="600"
+        loading="lazy"
+      />
     </div>
   </div>
 </section>

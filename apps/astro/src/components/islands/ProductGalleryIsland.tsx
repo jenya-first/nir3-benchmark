@@ -13,21 +13,90 @@ export default function ProductGalleryIsland({ images }: { images: Image[] }) {
     return () => window.removeEventListener('nir3:variant-image', onVariantImage);
   }, []);
   if (!image) return null;
-  const selectRelative = (offset: number) => { setVariantImage(null); setActive((current) => (current + offset + images.length) % images.length); };
-  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key === 'ArrowLeft') { event.preventDefault(); selectRelative(-1); }
-    if (event.key === 'ArrowRight') { event.preventDefault(); selectRelative(1); }
-    if (event.key === 'Home') { event.preventDefault(); setVariantImage(null); setActive(0); }
-    if (event.key === 'End') { event.preventDefault(); setVariantImage(null); setActive(images.length - 1); }
+  const selectRelative = (offset: number) => {
+    setVariantImage(null);
+    setActive((current) => (current + offset + images.length) % images.length);
   };
-  return <section className="product-gallery" aria-label="Галерея товара" data-testid="gallery-island" onKeyDown={onKeyDown}>
-    <div className="product-gallery__main"><img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" decoding="async" data-testid="gallery-active-image" /></div>
-    <div className="product-gallery__controls">
-      <button type="button" aria-label="Предыдущее изображение" disabled={images.length < 2} onClick={() => selectRelative(-1)}>‹</button>
-      <div className="product-gallery__thumbs" role="group" aria-label="Миниатюры">
-        {images.map((item, index) => <button key={item.id} type="button" className={!variantImage && index === active ? 'is-active' : ''} aria-label={`Показать изображение ${index + 1}`} aria-pressed={!variantImage && index === active} onClick={() => { setVariantImage(null); setActive(index); }} data-testid="gallery-thumbnail"><img src={item.src} alt="" width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} /></button>)}
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectRelative(-1);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      selectRelative(1);
+    }
+    if (event.key === 'Home') {
+      event.preventDefault();
+      setVariantImage(null);
+      setActive(0);
+    }
+    if (event.key === 'End') {
+      event.preventDefault();
+      setVariantImage(null);
+      setActive(images.length - 1);
+    }
+  };
+  return (
+    <section
+      className="product-gallery"
+      aria-label="Галерея товара"
+      data-testid="gallery-island"
+      onKeyDown={onKeyDown}
+    >
+      <div className="product-gallery__main">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          fetchPriority="high"
+          decoding="async"
+          data-testid="gallery-active-image"
+        />
       </div>
-      <button type="button" aria-label="Следующее изображение" disabled={images.length < 2} onClick={() => selectRelative(1)}>›</button>
-    </div>
-  </section>;
+      <div className="product-gallery__controls">
+        <button
+          type="button"
+          aria-label="Предыдущее изображение"
+          disabled={images.length < 2}
+          onClick={() => selectRelative(-1)}
+        >
+          ‹
+        </button>
+        <div className="product-gallery__thumbs" role="group" aria-label="Миниатюры">
+          {images.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              className={!variantImage && index === active ? 'is-active' : ''}
+              aria-label={`Показать изображение ${index + 1}`}
+              aria-pressed={!variantImage && index === active}
+              onClick={() => {
+                setVariantImage(null);
+                setActive(index);
+              }}
+              data-testid="gallery-thumbnail"
+            >
+              <img
+                src={item.src}
+                alt=""
+                width={item.width}
+                height={item.height}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label="Следующее изображение"
+          disabled={images.length < 2}
+          onClick={() => selectRelative(1)}
+        >
+          ›
+        </button>
+      </div>
+    </section>
+  );
 }

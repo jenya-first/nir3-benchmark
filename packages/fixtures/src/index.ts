@@ -4,4 +4,10 @@ import products from '../data/products.json' with { type: 'json' };
 import recommendations from '../data/recommendations.json' with { type: 'json' };
 import showcases from '../data/showcases.json' with { type: 'json' };
 
-export const fixtureData = Object.freeze({ catalogs, manifest, products, recommendations, showcases });
+export const fixtureData = Object.freeze({
+  catalogs,
+  manifest,
+  products,
+  recommendations,
+  showcases,
+});
