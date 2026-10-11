@@ -4,7 +4,7 @@
 
 The project compares frontend frameworks using a reconstructed oil-store interface, fixed local data and repeatable scenarios. It separates two experiments: framework-native implementations (A) and controlled rendering modes (B). Their results must be reported separately because they answer different questions.
 
-Astro is the current implementation. React + Vite and Next.js implementations are planned; their integration with the shared modules has not yet been tested.
+Astro 7.3.8 with the Node adapter and React integration is the current implementation; the runtime is pinned to Node.js 24.21.0. React + Vite and Next.js implementations are planned; their integration with the shared modules has not yet been tested.
 
 ## Experiment A: framework-native implementations
 

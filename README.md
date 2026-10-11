@@ -1,10 +1,10 @@
 # NIR3 Framework Benchmark
 
-Deterministic monorepo for comparing idiomatic frontend-framework implementations and controlled rendering modes. The current reference application uses Astro 5 with server-rendered HTML and small React islands.
+Deterministic monorepo for comparing idiomatic frontend-framework implementations and controlled rendering modes. The current reference application uses Astro 7 with server-rendered HTML and small React islands.
 
 ## Requirements
 
-- Node.js 22.14.0 and npm 11.5.2;
+- Node.js 24.21.0 and npm 11.5.2;
 - Docker with Compose for the production topology.
 - Playwright Chromium for browser and visual verification.
 
@@ -24,7 +24,7 @@ npm run e2e
 docker compose -f infra/compose.yaml down --volumes
 ```
 
-Run these commands from a clean checkout with Node.js 22.14.0, npm 11.5.2 and Docker Compose. On Windows PowerShell with script execution disabled, invoke `npm.cmd` instead of `npm`; for the two smoke commands, set `$env:ASTRO_ORIGIN='http://127.0.0.1:8080'` first. The Docker build runs before any host build and gets its own fixture artifacts. `--no-cache` is for clean-build acceptance; routine rebuilds can use the cache. Production Compose exposes the reverse proxy at `http://127.0.0.1:8080`. API JSON is available below `/api/`; `/assets/` and `/design/` are served by the asset service.
+Run these commands from a clean checkout with Node.js 24.21.0, npm 11.5.2 and Docker Compose. On Windows PowerShell with script execution disabled, invoke `npm.cmd` instead of `npm`; for the two smoke commands, set `$env:ASTRO_ORIGIN='http://127.0.0.1:8080'` first. The Docker build runs before any host build and gets its own fixture artifacts. `--no-cache` is for clean-build acceptance; routine rebuilds can use the cache. Production Compose exposes the reverse proxy at `http://127.0.0.1:8080`. API JSON is available below `/api/`; `/assets/` and `/design/` are served by the asset service.
 
 For cross-origin local development, first run `npm run build --workspace @nir3/fixtures`, then start the API with `npm run dev --workspace @nir3/benchmark-api` and Astro with `npm run dev --workspace @nir3/astro` in separate terminals. Astro defaults to `http://localhost:4321`. To use `http://127.0.0.1:4321`, start Astro with `npm run dev --workspace @nir3/astro -- --host 127.0.0.1`. The API listens on `http://127.0.0.1:4100`; both Astro origins were checked in Chromium. It exposes `X-Dataset-Version`, `X-Request-ID` and `Server-Timing` to them. Same-origin production requests go through `/api` on the reverse proxy.
 

@@ -1,4 +1,4 @@
-FROM node:22.14.0-alpine AS build
+FROM node:24.21.0-alpine AS build
 ARG PUBLIC_API_ORIGIN=http://127.0.0.1:8080/api
 ARG PUBLIC_ASSET_ORIGIN=http://127.0.0.1:8080
 ENV PUBLIC_API_ORIGIN=$PUBLIC_API_ORIGIN PUBLIC_ASSET_ORIGIN=$PUBLIC_ASSET_ORIGIN
@@ -22,7 +22,7 @@ COPY assets/generated assets/generated
 COPY assets/design assets/design
 RUN npm run build --workspace @nir3/fixtures && npm run build --workspace @nir3/astro
 
-FROM node:22.14.0-alpine AS runtime
+FROM node:24.21.0-alpine AS runtime
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321
 WORKDIR /workspace
 COPY --from=build /workspace/node_modules node_modules

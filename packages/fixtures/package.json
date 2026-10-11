@@ -17,8 +17,8 @@
     "@nir3/contracts": "0.1.0"
   },
   "devDependencies": {
-    "@types/node": "22.15.0",
-    "sharp": "0.34.3",
+    "@types/node": "24.19.2",
+    "sharp": "0.35.5",
     "typescript": "5.9.3"
   }
 }
