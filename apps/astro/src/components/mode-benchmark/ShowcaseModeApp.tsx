@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { createBrowserApiClient } from '../../lib/api/browser-client.js';
 import { BenchmarkApiError } from '@nir3/benchmark-shared/api/errors';
 import {
@@ -81,7 +81,7 @@ export default function ShowcaseModeApp({
     };
   }, [initialData]);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const query = new URLSearchParams(new FormData(event.currentTarget) as never);
     query.set('page', '1');

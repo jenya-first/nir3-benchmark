@@ -5,6 +5,8 @@ const interactiveProduct = routes.auxiliaryProduct;
 
 test.beforeEach(async ({ page }) => {
   await page.goto(interactiveProduct);
+  // CSR must finish its initial requests before this fixture reloads the page.
+  await waitForPurchase(page);
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'networkidle' });
   await waitForPurchase(page);

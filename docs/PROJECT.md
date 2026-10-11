@@ -4,7 +4,7 @@
 
 The project compares frontend frameworks using a reconstructed oil-store interface, fixed local data and repeatable scenarios. It separates two experiments: framework-native implementations (A) and controlled rendering modes (B). Their results must be reported separately because they answer different questions.
 
-Astro 7.3.8 with the Node adapter and React integration is the current implementation; the runtime is pinned to Node.js 24.21.0. React + Vite and Next.js implementations are planned; their integration with the shared modules has not yet been tested.
+Astro 7.3.8 with the Node adapter is the reference implementation; its islands and the React + Vite workspace use the shared React 19.3.0 baseline. The runtime is pinned to Node.js 24.21.0. React + Vite implements home, catalogs, auxiliary categories, showcase and product as CSR. Next.js is planned.
 
 ## Experiment A: framework-native implementations
 
@@ -19,6 +19,10 @@ Each implementation uses the same pages, content, visual design and user scenari
 
 The showcase supports filters, sorting and pagination through GET navigation without JavaScript. Product interactions include gallery navigation, variant selection and a cart persisted in browser storage.
 
+The React implementation uses Vite 8.3.4 and declarative React Router 8.4.0 with `createRoot`. Its production HTML is an empty application shell. Home renders shared static content in the browser with zero data API requests; catalogs initially displays a fixed loading UI and makes one browser API request before rendering the same six ordered cards. Auxiliary categories also use the browser API. Without JavaScript, the CSR shell has no business content. Fixtures remain server/build-only and are not bundled into this application.
+
+Showcase makes one initial browser request using the shared URL query parser and serializer. Filters, sort and pagination update browser history; obsolete requests are aborted and their results ignored. Product and recommendations are requested in parallel; the final page is rendered only after both responses succeed. These routes display explicit loading/error states and have no retries, polling or background refetch. UI components are local to each application and use shared styles and business logic. Gallery and purchase retain the reference `nir3:variant-image` event; cart state uses the shared reducer and `nir3-cart-v1` storage key. Local interactions do not request API data.
+
 ## Experiment B: controlled rendering modes
 
 The Astro routes below use one React component tree, the same styles, handlers and API endpoint. Initial rendering and the timing of the first data request differ.
@@ -31,9 +35,13 @@ The Astro routes below use one React component tree, the same styles, handlers a
 
 CSR here means a React application hosted by Astro. Astro components themselves do not run in the browser. After hydration, all three routes use the same client behavior for filtering, sorting, pagination and browser history navigation.
 
+React + Vite provides one additional CSR reference at `/benchmark/rendering/csr`. It ports the Astro B component locally, preserving business DOM, controls, canonical input, skeleton and actions; it does not add SSG/SSR configurations. Its initial HTML is the empty Vite shell, followed by the same React skeleton and one browser request for 24 products. Direct query entry is normalized; filtered deep links belong to A. This B component is separate from the idiomatic A showcase UI. The shared runner compares its ready DOM and canonical action sequence with Astro B, excluding only predefined diagnostic attributes.
+
+Acceptance targets save exact package/runtime/browser versions, source/lock/data/asset/CSS/visual hashes, production image identities, browser and server API counts, and correctness checks. Cold full navigations record Resource Timing `transferSize`, `encodedBodySize` and `decodedBodySize` through readiness and loading all visible/lazy images. Chromium HTTP cache is cleared before each navigation. These single-run measurements describe transferred resources; they are not statistical framework performance conclusions or speed acceptance thresholds. Generated evidence stays in ignored `artifacts/`.
+
 ## Shared implementation and topology
 
-Production Compose runs the Astro application, a Fastify API, local asset serving and an Nginx reverse proxy. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`.
+Production Compose runs the selected Astro or React + Vite application, a Fastify API, local asset serving and an Nginx reverse proxy. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`.
 
 - `packages/contracts`: OpenAPI schema and generated TypeScript types.
 - `packages/fixtures`: fixed dataset, validation and integrity metadata; server/build use only.

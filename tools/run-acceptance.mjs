@@ -7,7 +7,20 @@ import { collectBrowserEvidence } from './collect-acceptance-evidence.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
-const output = path.resolve(root, 'artifacts/acceptance/f05-f08');
+const appIndex = process.argv.indexOf('--app');
+const app = appIndex === -1 ? 'astro' : process.argv[appIndex + 1];
+if (!['astro', 'react-vite'].includes(app)) throw new Error('Use --app astro or --app react-vite.');
+const isReact = app === 'react-vite';
+if (isReact && process.argv.includes('--update-visual'))
+  throw new Error('React acceptance must use the shared Astro visual references.');
+const artifactPath = `artifacts/acceptance/${isReact ? 'react-vite' : 'f05-f08'}`;
+const output = path.resolve(root, artifactPath);
+const composeFiles = [
+  '-f',
+  'infra/compose.yaml',
+  ...(isReact ? ['-f', 'infra/compose.react-vite.yaml'] : []),
+];
+const runnerImage = `nir3-acceptance:${app}`;
 await mkdir(output, { recursive: true });
 await mkdir(path.join(root, 'test-results'), { recursive: true });
 await mkdir(path.join(root, 'tests/__snapshots__'), { recursive: true });
@@ -26,6 +39,8 @@ const optionalCapture = (command, args) => {
   }
 };
 const environment = {
+  app,
+  referenceRoute: isReact ? '/benchmark/rendering/csr' : '/benchmark/rendering/{ssg,ssr,csr}',
   testedCommit: capture('git', ['rev-parse', 'HEAD']).trim(),
   dirtyWorktree: capture('git', ['status', '--porcelain']).trim().length > 0,
   node: process.version,
@@ -39,6 +54,7 @@ const environment = {
   frameworkDependencies: {
     astro: JSON.parse(await readFile('apps/astro/package.json', 'utf8')).dependencies,
     api: JSON.parse(await readFile('apps/benchmark-api/package.json', 'utf8')).dependencies,
+    'react-vite': JSON.parse(await readFile('apps/react-vite/package.json', 'utf8')).dependencies,
   },
   docker: {
     engine: optionalCapture('docker', ['version', '--format', '{{.Server.Version}}']),
@@ -61,7 +77,11 @@ const environment = {
   },
   limitations: [
     'No OS-level egress enforcement; browser checks are passive origin/resource checks, and server API calls have an origin guard.',
-    'The tested HEAD has uncommitted changes; the source hash identifies the actual worktree, not a new immutable reference tag.',
+    ...(capture('git', ['status', '--porcelain']).trim()
+      ? [
+          'The tested HEAD has uncommitted changes; the source hash identifies the actual worktree, not a new immutable reference tag.',
+        ]
+      : []),
     'Canonical gallery/variant images are identical by the owner-approved F-04 exception.',
   ],
 };
@@ -112,8 +132,9 @@ const expectedChecks = [
   'unit-contract',
   'production-build',
   'compose',
-  'render-modes',
-  'performance-smoke',
+  ...(isReact
+    ? ['csr-http', 'client-boundary', 'astro-reference']
+    : ['render-modes', 'performance-smoke']),
   'linux-runner-build',
   'linux-host-network',
   'linux-browser',
@@ -130,17 +151,18 @@ try {
   await run('typecheck', 'npm', ['run', 'typecheck']);
   await run('unit-contract', 'npm', ['test']);
   await run('production-build', 'npm', ['run', 'build']);
-  await run('compose', 'docker', [
+  await run('stop-other-app', 'docker', [
     'compose',
     '-f',
     'infra/compose.yaml',
-    'up',
-    '-d',
-    '--build',
-    '--wait',
+    '-f',
+    'infra/compose.react-vite.yaml',
+    'stop',
+    isReact ? 'astro' : 'react-vite',
   ]);
+  await run('compose', 'docker', ['compose', ...composeFiles, 'up', '-d', '--build', '--wait']);
   const images = [
-    'nir3-benchmark-astro:latest',
+    `nir3-benchmark-${app}:latest`,
     'nir3-benchmark-benchmark-api:latest',
     'nir3-benchmark-asset-server:latest',
     'nginx:1.27.5-alpine',
@@ -154,19 +176,61 @@ try {
       platform: `${value.Os}/${value.Architecture}`,
     };
   });
-  await run('render-modes', 'npm', ['run', 'verify:render-modes'], {
-    ASTRO_ORIGIN: 'http://127.0.0.1:8080',
-    ACCEPTANCE_DIR: output,
-  });
-  await run('performance-smoke', 'npm', ['run', 'performance:smoke'], {
-    ASTRO_ORIGIN: 'http://127.0.0.1:8080',
-  });
+  if (isReact) {
+    await run('csr-http', 'node', ['tools/verify-react-csr.mjs'], { ACCEPTANCE_DIR: output });
+    await run('client-boundary', 'node', ['tools/verify-react-client.mjs'], {
+      ACCEPTANCE_DIR: output,
+    });
+    const reference = JSON.parse(
+      await readFile('artifacts/acceptance/f05-f08/business-dom-parity.json', 'utf8'),
+    );
+    const referenceEnvironment = JSON.parse(
+      await readFile('artifacts/acceptance/f05-f08/environment.json', 'utf8'),
+    );
+    const referenceChecks = JSON.parse(
+      await readFile('artifacts/acceptance/f05-f08/checks.json', 'utf8'),
+    );
+    if (
+      referenceEnvironment.failure ||
+      referenceChecks.some((check) => check.status !== 'passed') ||
+      referenceEnvironment.lockSha256 !== environment.lockSha256 ||
+      JSON.stringify(referenceEnvironment.baseline) !== JSON.stringify(environment.baseline) ||
+      referenceEnvironment.assetManifestSha256 !== environment.assetManifestSha256
+    )
+      throw new Error(
+        'Run a passing Astro acceptance with the same lockfile/data/assets before React acceptance.',
+      );
+    environment.astroReference = {
+      testedCommit: referenceEnvironment.testedCommit,
+      sourceSha256: referenceEnvironment.sourceSha256,
+      lockSha256: referenceEnvironment.lockSha256,
+    };
+    checks.push({
+      name: 'astro-reference',
+      status: 'passed',
+      command: ['npm', 'run', 'acceptance', '--', '--app', 'astro'],
+      exitCode: 0,
+    });
+    await persist();
+    await writeFile(
+      path.join(output, 'astro-business-dom-reference.json'),
+      JSON.stringify(reference, null, 2),
+    );
+  } else {
+    await run('render-modes', 'npm', ['run', 'verify:render-modes'], {
+      ASTRO_ORIGIN: 'http://127.0.0.1:8080',
+      ACCEPTANCE_DIR: output,
+    });
+    await run('performance-smoke', 'npm', ['run', 'performance:smoke'], {
+      ASTRO_ORIGIN: 'http://127.0.0.1:8080',
+    });
+  }
   await run('linux-runner-build', 'docker', [
     'build',
     '-f',
     'infra/acceptance.Dockerfile',
     '-t',
-    'nir3-acceptance:f05-f08',
+    runnerImage,
     '.',
   ]);
   await run('linux-host-network', 'docker', [
@@ -174,7 +238,7 @@ try {
     '--rm',
     '--network',
     'host',
-    'nir3-acceptance:f05-f08',
+    runnerImage,
     'node',
     '-e',
     "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1);console.log(r.status)}).catch(e=>{console.error(e.message);process.exit(1)})",
@@ -183,14 +247,14 @@ try {
     capture('docker', [
       'run',
       '--rm',
-      'nir3-acceptance:f05-f08',
+      runnerImage,
       'node',
       '-e',
       "console.log(JSON.stringify({platform:process.platform,arch:process.arch,node:process.version,os:require('node:fs').readFileSync('/etc/os-release','utf8')}))",
     ]),
   );
   environment.linuxRunner.imageId = JSON.parse(
-    capture('docker', ['image', 'inspect', 'nir3-acceptance:f05-f08']),
+    capture('docker', ['image', 'inspect', runnerImage]),
   )[0].Id;
   const container = [
     'run',
@@ -199,14 +263,20 @@ try {
     'host',
     '--ipc=host',
     '--mount',
-    `type=bind,source=${output},target=/workspace/artifacts/acceptance/f05-f08`,
+    `type=bind,source=${output},target=/workspace/${artifactPath}`,
     '--mount',
     `type=bind,source=${path.join(root, 'test-results')},target=/workspace/test-results`,
     '--mount',
     `type=bind,source=${path.join(root, 'tests/__snapshots__')},target=/workspace/tests/__snapshots__`,
     '-e',
-    'ACCEPTANCE_DIR=/workspace/artifacts/acceptance/f05-f08',
-    'nir3-acceptance:f05-f08',
+    `ACCEPTANCE_DIR=/workspace/${artifactPath}`,
+    ...(isReact
+      ? [
+          '-e',
+          `BENCHMARK_REFERENCE_DOM=/workspace/${artifactPath}/astro-business-dom-reference.json`,
+        ]
+      : []),
+    runnerImage,
   ];
   if (process.argv.includes('--update-visual'))
     await run('visual-generation', 'docker', [
@@ -217,7 +287,13 @@ try {
       'tests/visual',
       '--update-snapshots',
     ]);
-  await run('linux-browser', 'docker', [...container, 'npx', 'playwright', 'test']);
+  await run('linux-browser', 'docker', [
+    ...container,
+    'npx',
+    'playwright',
+    'test',
+    ...(isReact ? ['--config', 'apps/react-vite/playwright.config.ts'] : []),
+  ]);
   await run('diff-check', 'git', ['diff', '--check']);
 } catch (error) {
   environment.failure = error.message;
@@ -229,25 +305,11 @@ try {
   try {
     await writeFile(
       path.join(output, 'api-requests.log'),
-      capture('docker', [
-        'compose',
-        '-f',
-        'infra/compose.yaml',
-        'logs',
-        '--no-log-prefix',
-        'benchmark-api',
-      ]),
+      capture('docker', ['compose', ...composeFiles, 'logs', '--no-log-prefix', 'benchmark-api']),
     );
     await writeFile(
       path.join(output, 'server-requests.log'),
-      capture('docker', [
-        'compose',
-        '-f',
-        'infra/compose.yaml',
-        'logs',
-        '--no-log-prefix',
-        'astro',
-      ]),
+      capture('docker', ['compose', ...composeFiles, 'logs', '--no-log-prefix', app]),
     );
   } catch {
     /* Docker may be unavailable; corresponding gates remain not run. */
@@ -268,7 +330,7 @@ try {
   }
   environment.sourceSha256 = source.digest('hex');
   try {
-    const browserChecks = await collectBrowserEvidence(root, output);
+    const browserChecks = await collectBrowserEvidence(root, output, app);
     checks.push(...browserChecks);
     if (
       checks.some((check) => check.name === 'linux-browser' && check.status === 'passed') &&
@@ -293,7 +355,7 @@ try {
     .catch(() => null);
   const summary =
     [
-      `F-05–F-08 acceptance: ${process.exitCode ? 'FAIL / incomplete' : 'PASS'}`,
+      `${app} acceptance: ${process.exitCode ? 'FAIL / incomplete' : 'PASS'}`,
       `Tested HEAD: ${environment.testedCommit}; dirty worktree: ${environment.dirtyWorktree}`,
       `Source SHA-256: ${environment.sourceSha256}`,
       ...checks.map(

@@ -3,6 +3,7 @@ WORKDIR /workspace
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY apps/benchmark-api/package.json apps/benchmark-api/package.json
 COPY apps/astro/package.json apps/astro/package.json
+COPY apps/react-vite/package.json apps/react-vite/package.json
 COPY packages/contracts/package.json packages/contracts/package.json
 COPY packages/fixtures/package.json packages/fixtures/package.json
 COPY packages/styles/package.json packages/styles/package.json

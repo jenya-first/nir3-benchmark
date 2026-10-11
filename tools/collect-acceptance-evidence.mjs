@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export async function collectBrowserEvidence(root, output) {
+export async function collectBrowserEvidence(root, output, app = 'astro') {
   const report = await readFile(path.join(output, 'playwright-results.json'), 'utf8')
     .then(JSON.parse)
     .catch(() => null);
@@ -33,9 +33,12 @@ export async function collectBrowserEvidence(root, output) {
         const result = test.results.at(-1);
         for (const attachment of result?.attachments ?? []) {
           if (
-            !['browser-network', 'business-dom-parity', 'browser-environment'].includes(
-              attachment.name,
-            )
+            ![
+              'browser-network',
+              'business-dom-parity',
+              'browser-environment',
+              'resource-sizes',
+            ].includes(attachment.name)
           )
             continue;
           const content = attachment.body
@@ -46,6 +49,8 @@ export async function collectBrowserEvidence(root, output) {
               );
           const value = JSON.parse(content);
           if (attachment.name === 'browser-network') network.push({ test: name, ...value });
+          else if (attachment.name === 'resource-sizes')
+            (evidence[attachment.name] ??= []).push(value);
           else evidence[attachment.name] = value;
         }
       }
@@ -58,7 +63,7 @@ export async function collectBrowserEvidence(root, output) {
     await writeFile(path.join(output, `${name}.json`), JSON.stringify(value, null, 2));
   if (evidence['business-dom-parity']) {
     const countsPath = path.join(output, 'api-request-counts.json');
-    const counts = JSON.parse(await readFile(countsPath, 'utf8'));
+    const counts = JSON.parse(await readFile(countsPath, 'utf8').catch(() => '{}'));
     counts.initialBrowser = evidence['business-dom-parity'].initialBrowserRequests;
     await writeFile(countsPath, JSON.stringify(counts, null, 2));
   }
@@ -100,9 +105,14 @@ export async function collectBrowserEvidence(root, output) {
     caseCount: selected.length,
   });
   const completeSuite =
-    cases.some((item) => item.file.includes('no-js')) &&
-    cases.some((item) => item.file.includes('rendering-modes')) &&
-    cases.filter((item) => item.file.includes('visual')).length === 12;
+    app === 'react-vite'
+      ? cases.some((item) => item.name.includes('without JavaScript')) &&
+        cases.some((item) => item.file.includes('rendering-csr')) &&
+        cases.some((item) => item.file.includes('measurements')) &&
+        cases.filter((item) => item.file.includes('visual')).length === 12
+      : cases.some((item) => item.file.includes('no-js')) &&
+        cases.some((item) => item.file.includes('rendering-modes')) &&
+        cases.filter((item) => item.file.includes('visual')).length === 12;
   return [
     group(
       'browser-e2e',
@@ -110,7 +120,12 @@ export async function collectBrowserEvidence(root, output) {
     ),
     group(
       'browser-no-js',
-      cases.filter((item) => item.file.includes('no-js') || item.name.includes('JavaScript false')),
+      cases.filter(
+        (item) =>
+          item.file.includes('no-js') ||
+          item.name.includes('JavaScript false') ||
+          item.name.includes('without JavaScript'),
+      ),
     ),
     group(
       'browser-visual',

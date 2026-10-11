@@ -1,0 +1,15 @@
+.catalog-loading-card {
+  display: grid;
+  grid-template-rows: 200px 92px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d9d9d9;
+}
+.catalog-loading-card > span:first-child {
+  background: #333;
+}
+@media (max-width: 620px) {
+  .catalog-loading-card {
+    grid-template-rows: 100px 80px;
+  }
+}
