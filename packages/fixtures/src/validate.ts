@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import sharp from 'sharp';
+import { computeAssetManifest } from './asset-manifest.js';
+import { assertFixtureIntegrity } from './integrity.js';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const dataDir = path.join(root, 'packages/fixtures/data');
@@ -16,6 +17,11 @@ const [catalogs, showcases, products, recommendations, manifest, assets] = await
   readFile(path.join(root, 'assets/manifest.json'), 'utf8').then((value) => JSON.parse(value)),
 ]);
 const errors: string[] = [];
+try {
+  assertFixtureIntegrity({ catalogs, showcases, products, recommendations, manifest }, '1.0.1');
+} catch (error) {
+  errors.push(String(error));
+}
 const assert = (condition: unknown, message: string) => {
   if (!condition) errors.push(message);
 };
@@ -32,6 +38,10 @@ assert(
 );
 const measuredProduct = products.find((item) => item.card.slug === manifest.measuredProductSlug);
 assert(measuredProduct?.detail.gallery.length === 3, 'measured product needs three gallery images');
+assert(
+  measuredProduct?.detail.variants[1]?.stock >= 2,
+  'measured variant 2 needs stock for quantity 2',
+);
 for (const product of products) {
   assert(
     product.detail.attributes.length >= 6 && product.detail.attributes.length <= 8,
@@ -53,7 +63,7 @@ assert(
   createHash('sha256').update(stablePayload).digest('hex') === manifest.datasetSha256,
   'dataset SHA-256 mismatch',
 );
-assert(manifest.datasetVersion === '1.0.0', 'unexpected dataset version');
+assert(manifest.datasetVersion === '1.0.1', 'unexpected dataset version');
 const serialized = stablePayload;
 for (const forbidden of [
   'originalId',
@@ -69,16 +79,15 @@ for (const forbidden of [
 ]) {
   assert(!serialized.includes(forbidden), `forbidden value in fixtures: ${forbidden}`);
 }
-for (const entry of assets.assets) {
-  const file = path.join(root, entry.path.replace(/^\/assets\//, 'assets/generated/'));
-  try {
-    const info = await stat(file);
-    assert(info.size === entry.bytes, `${entry.path}: byte size mismatch`);
-    const metadata = await sharp(file).metadata();
-    assert(metadata.format === 'webp', `${entry.path}: expected WebP`);
-  } catch {
-    errors.push(`${entry.path}: asset missing or unreadable`);
-  }
+try {
+  const actualAssets = await computeAssetManifest(root);
+  assert(actualAssets.assetSha256 === assets.assetSha256, 'aggregate asset SHA-256 mismatch');
+  assert(
+    JSON.stringify(actualAssets.assets) === JSON.stringify(assets.assets),
+    'asset manifest mismatch',
+  );
+} catch (error) {
+  errors.push(`asset inventory failed: ${String(error)}`);
 }
 const referenced = new Set<string>();
 JSON.stringify({ catalogs, showcases, products }, (_key, value) => {

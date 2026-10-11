@@ -126,7 +126,7 @@
             "amountMinor": 260000,
             "currency": "RUB"
           },
-          "stock": 0,
+          "stock": 2,
           "image": {
             "id": "product-1-360x360",
             "src": "/assets/product-1-360x360.webp",

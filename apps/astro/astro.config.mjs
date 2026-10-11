@@ -3,6 +3,9 @@ import react from '@astrojs/react';
 import { defineConfig, envField } from 'astro/config';
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { assertFixtureIntegrity, fixtureData } from '@nir3/fixtures';
+
+assertFixtureIntegrity(fixtureData, process.env.BENCH_DATASET_VERSION ?? '1.0.1');
 
 const generatedAssetsDirectory = fileURLToPath(new URL('../../assets/generated/', import.meta.url));
 const designAssetsDirectory = fileURLToPath(new URL('../../assets/design/', import.meta.url));
@@ -108,7 +111,7 @@ export default defineConfig({
       BENCH_DATASET_VERSION: envField.string({
         context: 'server',
         access: 'secret',
-        default: '1.0.0',
+        default: '1.0.1',
       }),
       API_TIMEOUT_MS: envField.number({
         context: 'server',

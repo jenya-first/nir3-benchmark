@@ -1,20 +1,32 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BenchmarkApiError } from '../src/lib/api/errors.js';
-import { requestJson } from '../src/lib/api/request.js';
+import { BenchmarkApiError } from '@nir3/benchmark-shared/api/errors';
+import { requestJson, resolveApiUrl } from '@nir3/benchmark-shared/api/request';
 import {
   parseShowcaseQuery,
   serializeCanonicalShowcaseQuery,
   serializeShowcaseQuery,
   ShowcaseQueryError,
-} from '../src/lib/api/query.js';
+} from '@nir3/benchmark-shared/api/query';
 import { getBuildFixtureData } from '../src/lib/repository/build-repository.js';
 
 const baseOptions = {
   origin: 'http://api.benchmark.local',
-  expectedDatasetVersion: '1.0.0',
+  expectedDatasetVersion: '1.0.1',
   timeoutMs: 50,
 };
+
+test('preserves the API base path with and without a trailing slash', () => {
+  for (const base of ['http://127.0.0.1:8080/api', 'http://127.0.0.1:8080/api/'])
+    assert.equal(
+      resolveApiUrl(base, '/v1/showcases/motor-oils?page=2').href,
+      'http://127.0.0.1:8080/api/v1/showcases/motor-oils?page=2',
+    );
+  assert.equal(
+    resolveApiUrl('http://127.0.0.1:4100', '/v1/showcases/motor-oils').href,
+    'http://127.0.0.1:4100/v1/showcases/motor-oils',
+  );
+});
 
 test('serializes repeatable filters in stable order', () => {
   assert.equal(
@@ -60,7 +72,7 @@ test('returns JSON when status and dataset version are valid', async () => {
   const value = await requestJson<{ ok: boolean }>('/v1/test', {
     ...baseOptions,
     fetchImpl: async () =>
-      new Response('{"ok":true}', { headers: { 'X-Dataset-Version': '1.0.0' } }),
+      new Response('{"ok":true}', { headers: { 'X-Dataset-Version': '1.0.1' } }),
   });
   assert.deepEqual(value, { ok: true });
 });
@@ -89,7 +101,7 @@ test('maps an invalid JSON response', async () => {
     requestJson('/v1/test', {
       ...baseOptions,
       fetchImpl: async () =>
-        new Response('not-json', { headers: { 'X-Dataset-Version': '1.0.0' } }),
+        new Response('not-json', { headers: { 'X-Dataset-Version': '1.0.1' } }),
     }),
     (error: unknown) => error instanceof BenchmarkApiError && error.code === 'INVALID_RESPONSE',
   );
@@ -106,7 +118,42 @@ test('aborts and maps a timed out request', async () => {
   );
 });
 
+test('does not start fetch when the caller signal is already aborted', async () => {
+  const controller = new AbortController();
+  controller.abort();
+  let fetchCalls = 0;
+  await assert.rejects(
+    requestJson('/v1/test', {
+      ...baseOptions,
+      signal: controller.signal,
+      fetchImpl: async () => {
+        fetchCalls++;
+        throw new Error('fetch should not start');
+      },
+    }),
+    (error: unknown) => error instanceof BenchmarkApiError && error.code === 'ABORTED',
+  );
+  assert.equal(fetchCalls, 0);
+});
+
+test('maps cancellation during a request without treating it as a network error', async () => {
+  const controller = new AbortController();
+  const request = requestJson('/v1/test', {
+    ...baseOptions,
+    signal: controller.signal,
+    fetchImpl: async (_input, init) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(init.signal?.reason), { once: true });
+      }),
+  });
+  controller.abort();
+  await assert.rejects(
+    request,
+    (error: unknown) => error instanceof BenchmarkApiError && error.code === 'ABORTED',
+  );
+});
+
 test('build-time fixtures assert the expected dataset version', () => {
-  assert.equal(getBuildFixtureData('1.0.0').manifest.datasetVersion, '1.0.0');
+  assert.equal(getBuildFixtureData('1.0.1').manifest.datasetVersion, '1.0.1');
   assert.throws(() => getBuildFixtureData('2.0.0'), /Build dataset version mismatch/);
 });

@@ -31,9 +31,9 @@ export function clampCartToStock(
   items: CartItem[],
   stockByVariant: ReadonlyMap<string, number>,
 ): CartItem[] {
-  return items.flatMap((item) => {
+  return sanitizeCart(items).flatMap((item) => {
     const stock = stockByVariant.get(item.variantId);
-    if (stock === undefined) return [];
+    if (stock === undefined) return [item];
     const quantity = Math.min(item.quantity, Math.max(0, Math.trunc(stock)));
     return quantity > 0 ? [{ variantId: item.variantId, quantity }] : [];
   });

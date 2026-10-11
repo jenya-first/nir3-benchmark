@@ -1,11 +1,55 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../support/test.js';
+import { routes, selectors, waitForPurchase } from '@nir3/test-kit';
 
-const interactiveProduct = '/products/mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5';
+const interactiveProduct = routes.auxiliaryProduct;
 
 test.beforeEach(async ({ page }) => {
   await page.goto(interactiveProduct);
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'networkidle' });
+  await waitForPurchase(page);
+});
+
+test('two product positions survive navigation, clamp independently and remove independently', async ({
+  page,
+}) => {
+  await page.goto(routes.product);
+  await waitForPurchase(page);
+  await page.locator(selectors.variants).nth(1).click();
+  await page.locator(`${selectors.purchase} .purchase-panel__add`).click();
+  await page.locator(`${selectors.purchase} .purchase-panel__counter button`).last().click();
+  await expect(page.locator(selectors.quantity)).toHaveText('2');
+  const firstCart = await page.evaluate(() => JSON.parse(localStorage.getItem('nir3-cart-v1')!));
+  await page.goto(routes.auxiliaryProduct);
+  await waitForPurchase(page);
+  await page.locator(`${selectors.purchase} .purchase-panel__add`).click();
+  const twoItems = await page.evaluate(() => JSON.parse(localStorage.getItem('nir3-cart-v1')!));
+  expect(twoItems).toHaveLength(2);
+  expect(twoItems).toContainEqual(firstCart[0]);
+  await page.goto(routes.product);
+  await waitForPurchase(page);
+  await page.locator(selectors.variants).nth(1).click();
+  await expect(page.locator(selectors.quantity)).toHaveText('2');
+  await expect(
+    page.locator(`${selectors.purchase} .purchase-panel__counter button`).last(),
+  ).toBeDisabled();
+  await page.locator(`${selectors.purchase} .purchase-panel__counter button`).first().click();
+  await page.locator(`${selectors.purchase} .purchase-panel__counter button`).first().click();
+  await expect(page.locator(`${selectors.purchase} .purchase-panel__add`)).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('nir3-cart-v1')!)))
+    .toEqual([twoItems[1]]);
+  await page.goto(routes.auxiliaryProduct);
+  await waitForPurchase(page);
+  await expect(page.locator(selectors.quantity)).toHaveText('1');
+});
+
+test('malformed stored cart is replaced with a usable empty cart', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('nir3-cart-v1', '{broken'));
+  await page.reload();
+  await waitForPurchase(page);
+  await expect(page.locator(`${selectors.purchase} .purchase-panel__add`)).toBeEnabled();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('nir3-cart-v1'))).toBe('[]');
 });
 
 test('variant updates price, SKU, stock and gallery image', async ({ page }) => {
@@ -61,4 +105,20 @@ test('gallery supports thumbnails and keyboard navigation', async ({ page }) => 
   await gallery.focus();
   await gallery.press('Home');
   await expect(image).toHaveAttribute('src', initialSource ?? '');
+});
+
+test('canonical product second variant reaches quantity two and persists after reload', async ({
+  page,
+}) => {
+  await page.goto('/products/synthetic-oil-5w30', { waitUntil: 'networkidle' });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByTestId('variant-option').nth(1).click();
+  const panel = page.getByTestId('purchase-island');
+  await panel.locator('.purchase-panel__add').click();
+  await panel.locator('.purchase-panel__counter button').last().click();
+  await expect(page.getByTestId('cart-quantity')).toHaveText('2');
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByTestId('variant-option').nth(1).click();
+  await expect(page.getByTestId('cart-quantity')).toHaveText('2');
 });

@@ -10,15 +10,17 @@ COPY packages/contracts/package.json packages/contracts/package.json
 COPY packages/fixtures/package.json packages/fixtures/package.json
 COPY packages/styles/package.json packages/styles/package.json
 COPY packages/test-kit/package.json packages/test-kit/package.json
+COPY packages/benchmark-shared/package.json packages/benchmark-shared/package.json
 RUN npm install --global npm@11.5.2 \
     && npm ci --workspaces --include-workspace-root
 COPY apps/astro apps/astro
 COPY packages/contracts packages/contracts
 COPY packages/fixtures packages/fixtures
 COPY packages/styles packages/styles
+COPY packages/benchmark-shared packages/benchmark-shared
 COPY assets/generated assets/generated
 COPY assets/design assets/design
-RUN npm run build --workspace @nir3/astro
+RUN npm run build --workspace @nir3/fixtures && npm run build --workspace @nir3/astro
 
 FROM node:22.14.0-alpine AS runtime
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321

@@ -1,5 +1,5 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
-import type { ProductDetail } from '../../lib/api/types.js';
+import type { ProductDetail } from '@nir3/benchmark-shared/api/types';
 
 type Image = ProductDetail['gallery'][number];
 

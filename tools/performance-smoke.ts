@@ -9,13 +9,7 @@ for (const route of routes) {
   if (!response.ok) throw new Error(`${route} returned HTTP ${response.status}.`);
   if (elapsed > 5_000)
     throw new Error(`${route} exceeded the 5000 ms smoke threshold (${elapsed.toFixed(1)} ms).`);
-  if (
-    /https?:\/\/(?!127\.0\.0\.1|localhost|astro\.benchmark\.local|api\.benchmark\.local|assets\.benchmark\.local)/.test(
-      html,
-    )
-  ) {
-    throw new Error(`${route} contains an uncontrolled external URL.`);
-  }
+  // Actual origin/resource checks run in the passive Playwright network fixture.
   if (
     (route === '/' || route === '/catalogs') &&
     (html.includes('<astro-island') || /<script(?:\s|>)/.test(html))

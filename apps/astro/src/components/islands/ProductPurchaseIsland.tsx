@@ -1,12 +1,12 @@
 import { useEffect, useReducer, useState } from 'react';
-import type { ProductDetail } from '../../lib/api/types.js';
+import type { ProductDetail } from '@nir3/benchmark-shared/api/types';
 import {
   CART_STORAGE_KEY,
   cartReducer,
   clampCartToStock,
   parseStoredCart,
-} from '../../lib/cart.js';
-import { formatRubles } from '../../lib/formatting/money.js';
+} from '@nir3/benchmark-shared/cart';
+import { formatRubles } from '@nir3/benchmark-shared/money';
 
 type Variant = ProductDetail['variants'][number];
 interface Props {
@@ -44,7 +44,12 @@ export default function ProductPurchaseIsland({ variants, productType }: Props) 
   const unit = productType === 'piece' ? '/ шт' : '/ л';
 
   return (
-    <section className="purchase-panel" data-testid="purchase-island" aria-label="Покупка товара">
+    <section
+      className="purchase-panel"
+      data-testid="purchase-island"
+      data-ready={mounted}
+      aria-label="Покупка товара"
+    >
       <p className="purchase-panel__price" data-testid="variant-price">
         {formatRubles(variant.price.amountMinor)} <span>{unit}</span>
       </p>

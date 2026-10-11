@@ -18,20 +18,20 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
   }
   if (!Number.isInteger(fixedDelayMs) || fixedDelayMs < 0)
     throw new Error('BENCH_FIXED_DELAY_MS must be a non-negative integer');
-  if (!Number.isInteger(jitterMs) || jitterMs < 0)
-    throw new Error('BENCH_JITTER_MS must be a non-negative integer');
+  if (jitterMs !== 0) throw new Error('Only BENCH_JITTER_MS=0 is supported');
   if ((env.BENCH_CACHE_MODE ?? 'none') !== 'none')
     throw new Error('Only BENCH_CACHE_MODE=none is supported');
 
   return {
     host: env.HOST ?? '0.0.0.0',
     port,
-    datasetVersion: env.BENCH_DATASET_VERSION ?? '1.0.0',
+    datasetVersion: env.BENCH_DATASET_VERSION ?? '1.0.1',
     fixedDelayMs,
     jitterMs,
     cacheMode: 'none',
     allowedOrigins: (
-      env.BENCH_ALLOWED_ORIGINS ?? 'http://astro.benchmark.local,http://localhost:4321'
+      env.BENCH_ALLOWED_ORIGINS ??
+      'http://astro.benchmark.local,http://localhost:4321,http://127.0.0.1:4321'
     )
       .split(',')
       .map((value) => value.trim())

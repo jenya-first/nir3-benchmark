@@ -6,3 +6,5 @@ assets/
 packages/contracts/src/generated.ts
 packages/fixtures/data/
 package-lock.json
+.local/
+artifacts/

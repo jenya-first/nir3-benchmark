@@ -34,7 +34,11 @@ export function createApp(
     datasetVersion: config.datasetVersion,
     fixedDelayMs: config.fixedDelayMs,
   });
-  app.register(cors, { origin: config.allowedOrigins, methods: ['GET'] });
+  app.register(cors, {
+    origin: config.allowedOrigins,
+    methods: ['GET'],
+    exposedHeaders: ['X-Dataset-Version', 'X-Request-ID', 'Server-Timing'],
+  });
   app.register(healthRoute);
   app.register(metaRoute, {
     repository,

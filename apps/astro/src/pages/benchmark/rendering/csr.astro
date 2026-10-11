@@ -1,11 +1,10 @@
 ---
-import { PUBLIC_API_ORIGIN } from 'astro:env/client';
+import { BENCH_DATASET_VERSION } from 'astro:env/server';
 import ShowcaseModeApp from '../../../components/mode-benchmark/ShowcaseModeApp.js';
 import BenchmarkLayout from '../../../layouts/BenchmarkLayout.astro';
 import '@nir3/styles/mode-benchmark.css';
 
 export const prerender = true;
-const endpoint = `${PUBLIC_API_ORIGIN}/v1/showcases/motor-oils`;
 ---
 
 <BenchmarkLayout
@@ -14,7 +13,12 @@ const endpoint = `${PUBLIC_API_ORIGIN}/v1/showcases/motor-oils`;
   pageId="mode-benchmark"
   renderMode="csr"
 >
-  <ShowcaseModeApp initialData={null} endpoint={endpoint} mode="csr" client:only="react">
+  <ShowcaseModeApp
+    initialData={null}
+    expectedDatasetVersion={BENCH_DATASET_VERSION}
+    mode="csr"
+    client:only="react"
+  >
     <div
       slot="fallback"
       class="mode-skeleton"

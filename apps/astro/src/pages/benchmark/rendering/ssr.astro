@@ -1,9 +1,9 @@
 ---
-import { PUBLIC_API_ORIGIN } from 'astro:env/client';
+import { BENCH_DATASET_VERSION } from 'astro:env/server';
 import ShowcaseModeApp from '../../../components/mode-benchmark/ShowcaseModeApp.js';
 import BenchmarkLayout from '../../../layouts/BenchmarkLayout.astro';
 import { serverApi } from '../../../lib/api/server-client.js';
-import type { ShowcasePageResponse } from '../../../lib/api/types.js';
+import type { ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
 import '@nir3/styles/mode-benchmark.css';
 
 export const prerender = false;
@@ -21,7 +21,6 @@ try {
 } catch {
   Astro.response.status = 502;
 }
-const endpoint = `${PUBLIC_API_ORIGIN}/v1/showcases/motor-oils`;
 ---
 
 <BenchmarkLayout
@@ -32,7 +31,12 @@ const endpoint = `${PUBLIC_API_ORIGIN}/v1/showcases/motor-oils`;
 >
   {
     initialData ? (
-      <ShowcaseModeApp initialData={initialData} endpoint={endpoint} mode="ssr" client:load />
+      <ShowcaseModeApp
+        initialData={initialData}
+        expectedDatasetVersion={BENCH_DATASET_VERSION}
+        mode="ssr"
+        client:load
+      />
     ) : (
       <section class="mode-error">
         <>

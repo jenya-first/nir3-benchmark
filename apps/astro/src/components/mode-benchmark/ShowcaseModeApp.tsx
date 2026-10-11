@@ -1,50 +1,84 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import type { ProductCard, ShowcasePageResponse } from '../../lib/api/types.js';
-import { formatRubles } from '../../lib/formatting/money.js';
+import { createBrowserApiClient } from '../../lib/api/browser-client.js';
+import { BenchmarkApiError } from '@nir3/benchmark-shared/api/errors';
+import {
+  parseShowcaseQuery,
+  serializeCanonicalShowcaseQuery,
+} from '@nir3/benchmark-shared/api/query';
+import type { ProductCard, ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
+import { formatRubles } from '@nir3/benchmark-shared/money';
 
 interface ShowcaseModeAppProps {
   initialData: ShowcasePageResponse | null;
-  endpoint: string;
+  expectedDatasetVersion: string;
   mode: 'ssg' | 'ssr' | 'csr';
 }
 type FilterKey = 'quality' | 'viscosity' | 'brand';
 
-export default function ShowcaseModeApp({ initialData, endpoint, mode }: ShowcaseModeAppProps) {
+export default function ShowcaseModeApp({
+  initialData,
+  expectedDatasetVersion,
+  mode,
+}: ShowcaseModeAppProps) {
   const [data, setData] = useState(initialData);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(initialData === null);
+  const [hydrated, setHydrated] = useState(false);
   const initialRequestStarted = useRef(false);
   const controller = useRef<AbortController | null>(null);
+  const activeRequest = useRef(0);
 
   const load = async (query: URLSearchParams, updateUrl: boolean) => {
     controller.current?.abort();
-    controller.current = new AbortController();
+    const currentController = new AbortController();
+    controller.current = currentController;
+    const requestId = ++activeRequest.current;
     setLoading(true);
     setError(false);
     try {
-      const response = await fetch(`${endpoint}?${query}`, {
-        headers: { accept: 'application/json' },
-        credentials: 'omit',
-        signal: controller.current.signal,
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setData((await response.json()) as ShowcasePageResponse);
-      if (updateUrl) history.pushState(null, '', `${location.pathname}?${query}`);
+      const result = await createBrowserApiClient(
+        expectedDatasetVersion,
+        currentController.signal,
+      ).getShowcase('motor-oils', parseShowcaseQuery(query));
+      if (requestId !== activeRequest.current) return;
+      setData(result);
+      if (updateUrl)
+        history.pushState(
+          null,
+          '',
+          `${location.pathname}${serializeCanonicalShowcaseQuery(parseShowcaseQuery(query))}`,
+        );
     } catch (cause) {
-      if (!(cause instanceof DOMException && cause.name === 'AbortError')) setError(true);
+      if (
+        requestId === activeRequest.current &&
+        !(cause instanceof BenchmarkApiError && cause.code === 'ABORTED')
+      )
+        setError(true);
     } finally {
-      setLoading(false);
+      if (requestId === activeRequest.current) {
+        setLoading(false);
+        controller.current = null;
+      }
     }
   };
 
   useEffect(() => {
-    if (initialData !== null || initialRequestStarted.current) return;
-    initialRequestStarted.current = true;
-    const query = new URLSearchParams(location.search);
-    if (!query.has('page')) query.set('page', '1');
-    if (!query.has('sort')) query.set('sort', 'price-asc');
-    void load(query, false);
-    return () => controller.current?.abort();
+    setHydrated(true);
+    history.replaceState(null, '', `${location.pathname}${location.hash}`);
+    if (initialData === null && !initialRequestStarted.current) {
+      initialRequestStarted.current = true;
+      const query = new URLSearchParams('page=1&pageSize=24&sort=price-asc');
+      void load(query, false);
+    }
+    const onPopState = () => void load(new URLSearchParams(location.search), false);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      activeRequest.current++;
+      controller.current?.abort();
+      controller.current = null;
+      initialRequestStarted.current = false;
+    };
   }, [initialData]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -69,7 +103,12 @@ export default function ShowcaseModeApp({ initialData, endpoint, mode }: Showcas
       </section>
     );
   return (
-    <div className="mode-showcase" data-render-mode={mode} data-testid="mode-app">
+    <div
+      className="mode-showcase"
+      data-render-mode={mode}
+      data-testid="mode-app"
+      data-ready={hydrated && !loading}
+    >
       <header className="mode-showcase__header">
         <div>
           <h1>{data.showcase.name}</h1>
@@ -80,7 +119,11 @@ export default function ShowcaseModeApp({ initialData, endpoint, mode }: Showcas
         </p>
       </header>
       <div className="mode-showcase__layout">
-        <form className="mode-filters" onSubmit={submit}>
+        <form
+          className="mode-filters"
+          onSubmit={submit}
+          key={serializeCanonicalShowcaseQuery({ sort: data.sort, ...data.appliedFilters })}
+        >
           <label>
             Сортировка
             <select name="sort" defaultValue={data.sort}>

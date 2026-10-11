@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { formatRubles } from '../src/lib/formatting/money.js';
+import { formatRubles } from '@nir3/benchmark-shared/money';
 
 test('formats integer minor units as Russian rubles', () => {
   const formatted = formatRubles(75000).replaceAll('\u00a0', ' ');

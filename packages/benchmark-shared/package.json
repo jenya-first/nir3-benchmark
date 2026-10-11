@@ -1,0 +1,28 @@
+{
+  "name": "@nir3/benchmark-shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./api/request": "./src/api/request.ts",
+    "./api/errors": "./src/api/errors.ts",
+    "./api/types": "./src/api/types.ts",
+    "./api/query": "./src/api/query.ts",
+    "./api/client": "./src/api/client.ts",
+    "./cart": "./src/cart.ts",
+    "./money": "./src/money.ts",
+    "./home": "./src/home.ts"
+  },
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@nir3/contracts": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

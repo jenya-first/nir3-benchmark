@@ -7,30 +7,23 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - run: npm install --global npm@11.5.2
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run contracts:generate
-      - run: git diff --exit-code -- packages/contracts/src/generated.ts
-      - run: npm run fixtures:validate
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: git diff --check
-      - run: docker compose -f infra/compose.yaml up --build --wait
-      - run: ASTRO_ORIGIN=http://127.0.0.1:8080 npm run verify:render-modes
-      - run: ASTRO_ORIGIN=http://127.0.0.1:8080 npm run performance:smoke
-      - run: npm run e2e
-        env:
-          PLAYWRIGHT_BASE_URL: http://127.0.0.1:8080
-      - run: npm run visual
-        env:
-          PLAYWRIGHT_BASE_URL: http://127.0.0.1:8080
+      - run: npm run acceptance
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-acceptance
+          path: |
+            artifacts/acceptance/f05-f08/
+            test-results/
+          if-no-files-found: warn
       - if: always()
         run: docker compose -f infra/compose.yaml down --volumes

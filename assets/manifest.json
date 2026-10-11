@@ -1,576 +1,1340 @@
 {
+  "assetSha256": "f5e0a834bc000fa9479f14a431c9e4fde56351114fbcfba1cacfc35bf6110efe",
   "assets": [
     {
+      "path": "/design/icons/check.svg",
+      "sha256": "fbe3ed443c944785f75b324df223a689f540cdcc3821289080f8e5209adf94a8",
+      "bytes": 1775,
+      "mime": "image/svg+xml",
+      "width": 69,
+      "height": 52,
+      "viewBox": "0 0 69 52"
+    },
+    {
+      "path": "/design/icons/kixx.svg",
+      "sha256": "2589f4bbf523cd5966161523c028e836872c672a9cd628921d0ff8b631e55a7d",
+      "bytes": 1158,
+      "mime": "image/svg+xml",
+      "width": 156,
+      "height": 37,
+      "viewBox": "0 0 156 37"
+    },
+    {
+      "path": "/design/icons/logoYellow.svg",
+      "sha256": "f76619f74fcb8e79feae621a00996bfc5230bdb2c9a9fa8a670d870fc14255bd",
+      "bytes": 4764,
+      "mime": "image/svg+xml",
+      "width": 90,
+      "height": 90,
+      "viewBox": "0 0 90 90"
+    },
+    {
+      "path": "/design/icons/price.svg",
+      "sha256": "17a97785cf3ed7808b06e23d359cfba0e32b302aec54624e6fe52dd68019ab56",
+      "bytes": 4681,
+      "mime": "image/svg+xml",
+      "width": 69,
+      "height": 52,
+      "viewBox": "0 0 69 52"
+    },
+    {
+      "path": "/design/icons/protection.svg",
+      "sha256": "d746b458ad0f7a4177ec0b32e9796bcfe796a82ee9e2238b3f1eaf5abf475ec6",
+      "bytes": 8529,
+      "mime": "image/svg+xml",
+      "width": 61,
+      "height": 63,
+      "viewBox": "0 0 61 63"
+    },
+    {
+      "path": "/design/icons/rolf.svg",
+      "sha256": "de4e134e40003c34c77827d4185b0e6920a7305b5da9a3e3b993e9ea706c772e",
+      "bytes": 517,
+      "mime": "image/svg+xml",
+      "width": 97,
+      "height": 110,
+      "viewBox": "0 0 97 110"
+    },
+    {
+      "path": "/design/icons/spbow.svg",
+      "sha256": "203398cc0f5acf196fc68c1fbad4d07a36e8491635c623f25f239ffb49cd352d",
+      "bytes": 9144,
+      "mime": "image/svg+xml",
+      "width": 352,
+      "height": 88,
+      "viewBox": "0 0 352 88"
+    },
+    {
+      "path": "/design/icons/takayama.svg",
+      "sha256": "eb6456d6d50f1457bf50f385733bda4ee7f6562316d22b37f0d02dca01777da0",
+      "bytes": 8384,
+      "mime": "image/svg+xml",
+      "width": 135,
+      "height": 136,
+      "viewBox": "0 0 135 136"
+    },
+    {
+      "path": "/design/icons/tesma.svg",
+      "sha256": "e4f7d9ee8d94f9c5cc43c450d4d41cb7c576aab4fa62626a00e1fef2637c0ca6",
+      "bytes": 6038,
+      "mime": "image/svg+xml",
+      "width": 148,
+      "height": 68,
+      "viewBox": "0 0 148 68"
+    },
+    {
+      "path": "/design/icons/zic.svg",
+      "sha256": "7d7b06642e9753f843ccb16dc2af8d369dead8e4a8234182e83f79a64f7925d9",
+      "bytes": 2993,
+      "mime": "image/svg+xml",
+      "width": 129,
+      "height": 101,
+      "viewBox": "0 0 129 101"
+    },
+    {
+      "path": "/design/images/about/barrel.webp",
+      "sha256": "21afb320b3c384509228804eb2a645c2e3d291a29398c5c8e8ef4307d88e0d21",
+      "bytes": 250248,
+      "mime": "image/webp",
+      "width": 772,
+      "height": 674
+    },
+    {
+      "path": "/design/images/banners/carBanner.svg",
+      "sha256": "374ef15a70db23e99e71532179fd4710d0c6d95a46093588b44a882b990b9bf1",
+      "bytes": 1026689,
+      "mime": "image/svg+xml",
+      "width": 870,
+      "height": 480,
+      "viewBox": "0 0 870 480"
+    },
+    {
+      "path": "/design/images/banners/fullCarBanner.webp",
+      "sha256": "ca494208c3b5d3d1cd971940c0fd0920953550f910f6136a0cfd7bb68b3d33ce",
+      "bytes": 715982,
+      "mime": "image/webp",
+      "width": 1820,
+      "height": 1024
+    },
+    {
+      "path": "/design/images/banners/fullMotorOilBanner.webp",
+      "sha256": "c5110e476166871e2dfed3db39019594d39f20861b974f2f45b9b965282e3bab",
+      "bytes": 59344,
+      "mime": "image/webp",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "path": "/design/images/banners/motorOilBanner.svg",
+      "sha256": "e5502a9c5399fb177e5b624ea856c6e085d52a96b84f915a3956a2f04f1df36d",
+      "bytes": 179802,
+      "mime": "image/svg+xml",
+      "width": 870,
+      "height": 480,
+      "viewBox": "0 0 870 480"
+    },
+    {
+      "path": "/design/images/engineOils/caPartsForMaintenanceCloseUp.webp",
+      "sha256": "34dff1eea2a540d4acaa658f29f5c6811393d38bc731ee0400d5c5397708f3ff",
+      "bytes": 740480,
+      "mime": "image/webp",
+      "width": 1820,
+      "height": 1024
+    },
+    {
+      "path": "/design/images/engineOils/canister.webp",
+      "sha256": "84b0888c066a94ed22ee10780918781cf3c0c53ab32f26d148c9d30a6fd43774",
+      "bytes": 595166,
+      "mime": "image/webp",
+      "width": 1820,
+      "height": 1024
+    },
+    {
+      "path": "/design/images/engineOils/carPartsCloseUp.webp",
+      "sha256": "8e913632d482f955c5e12cce0442690e32c6b9016da634a5a6cf09ede8088fb9",
+      "bytes": 849448,
+      "mime": "image/webp",
+      "width": 1820,
+      "height": 1024
+    },
+    {
+      "path": "/design/images/tonus/checkRound.svg",
+      "sha256": "6e6900606f2b2c3a55b5e147d3aa9121e25f114297c20f8265e77e00f38f7458",
+      "bytes": 2940,
+      "mime": "image/svg+xml",
+      "width": 311,
+      "height": 323,
+      "viewBox": "0 0 311 323"
+    },
+    {
+      "path": "/design/images/tonus/cloudData.svg",
+      "sha256": "f9a76f6ad59179cb246eb3db71b262d9083b758aaf17cea77cce778626611946",
+      "bytes": 24343,
+      "mime": "image/svg+xml",
+      "width": 513,
+      "height": 354,
+      "viewBox": "0 0 513 354"
+    },
+    {
+      "path": "/design/images/tonus/expert.svg",
+      "sha256": "89f577d05917f3a5cf0573064485181f3793320a0669984de1198aca29a94d6a",
+      "bytes": 42190,
+      "mime": "image/svg+xml",
+      "width": 590,
+      "height": 429,
+      "viewBox": "0 0 590 429"
+    },
+    {
+      "path": "/design/images/tonus/puzzle.webp",
+      "sha256": "064dccc6c6ffe468554cc8a6ff0a78e9b7c85296829d6c6c68d26ed338174a72",
+      "bytes": 117186,
+      "mime": "image/webp",
+      "width": 2184,
+      "height": 2189
+    },
+    {
       "path": "/assets/catalog-1-480x320.webp",
-      "bytes": 2582
+      "sha256": "e69283368c1df491d3538c779bfd32d18f18bdaa899eeed00abd50f04edce986",
+      "bytes": 2582,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/catalog-2-480x320.webp",
-      "bytes": 2746
+      "sha256": "6c5c80b032d483f17654c931d1c7bb62235a33aa30a3987eaa032c40387eef28",
+      "bytes": 2746,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/catalog-3-480x320.webp",
-      "bytes": 3490
+      "sha256": "e7838df2d261fc0ed1c36d9e4346848aa9ba33e71ec09ce8e481f498789e75ee",
+      "bytes": 3490,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/catalog-4-480x320.webp",
-      "bytes": 2656
+      "sha256": "89018fa8b2343c666cff5a0e60ca968b8725fbc35bf18cd9d07a70984632f52c",
+      "bytes": 2656,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/catalog-5-480x320.webp",
-      "bytes": 2658
+      "sha256": "16a23bfbd380bc088b1ad0b7b46a090ba925e159302ff6a9ff44b7f9e7f5b2eb",
+      "bytes": 2658,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/catalog-6-480x320.webp",
-      "bytes": 3154
+      "sha256": "2aa0f978c4d6a1d8fb08ab9a80683547151468377a1542a3017086e2f7151911",
+      "bytes": 3154,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/hero-1280x720.webp",
-      "bytes": 10092
+      "sha256": "c2224504c2c1c37289c787933f01b72010cdabe168cf4d2fcd104dbcb1bd4c79",
+      "bytes": 10092,
+      "mime": "image/webp",
+      "width": 1280,
+      "height": 720
     },
     {
       "path": "/assets/hero-1920x1080.webp",
-      "bytes": 15990
+      "sha256": "0b4884f09af4ff1c3182e2227061dfadc7a7c91859fe043cde83924f98bdd3ea",
+      "bytes": 15990,
+      "mime": "image/webp",
+      "width": 1920,
+      "height": 1080
     },
     {
       "path": "/assets/product-1-360x360.webp",
-      "bytes": 6160
+      "sha256": "cfd6b91aad2a4d7724b35d96d8f7f65aedf24051a1c8a08632bd3403cbcf476e",
+      "bytes": 6160,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-1-gallery-2-800x800.webp",
-      "bytes": 16476
+      "sha256": "dc6d3689ff6e9db426e256a2ddd790709737f24142fb75f7fbd468f85df4b2c7",
+      "bytes": 16476,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-1-gallery-3-800x800.webp",
-      "bytes": 16476
+      "sha256": "dc6d3689ff6e9db426e256a2ddd790709737f24142fb75f7fbd468f85df4b2c7",
+      "bytes": 16476,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-1-gallery-800x800.webp",
-      "bytes": 16476
+      "sha256": "dc6d3689ff6e9db426e256a2ddd790709737f24142fb75f7fbd468f85df4b2c7",
+      "bytes": 16476,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-10-360x360.webp",
-      "bytes": 3892
+      "sha256": "cd63a65bb730d635104c8f2fa8bc5ff54764fcbdf396794fa971b8379b63d949",
+      "bytes": 3892,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-10-gallery-800x800.webp",
-      "bytes": 9532
+      "sha256": "d28972b86c76559fa03215085962aa953b2d6165c3305e0a3a2d6d5bea3bba64",
+      "bytes": 9532,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-11-360x360.webp",
-      "bytes": 3666
+      "sha256": "a189ed0518447db3cd6fd9d044ea5a37948c39af25cd79efade85317a9361254",
+      "bytes": 3666,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-11-gallery-800x800.webp",
-      "bytes": 9004
+      "sha256": "1b8e18bd7929f3e1ec6da0bcb6d95fcaf03454d1b49173f1d1aee3745a8a70fe",
+      "bytes": 9004,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-12-360x360.webp",
-      "bytes": 3308
+      "sha256": "3f65cdf7b00e5a751b513304fb362168a709642494e5442dce7516cf63d4df65",
+      "bytes": 3308,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-12-gallery-800x800.webp",
-      "bytes": 8174
+      "sha256": "603379f0892717df99ae21c853ca203d11896a1c75788d11aa87cb1ba6228b75",
+      "bytes": 8174,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-13-360x360.webp",
-      "bytes": 3680
+      "sha256": "579c6e5194e8b33366958d27f431d398cc49522a95587d2c4e21e010a7ca507f",
+      "bytes": 3680,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-13-gallery-800x800.webp",
-      "bytes": 9022
+      "sha256": "54e72b88c0ba9bcfaf36da514727bb9b6111505a8f900e1aef0b9df54ee05cf8",
+      "bytes": 9022,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-14-360x360.webp",
-      "bytes": 4000
+      "sha256": "12c5a244d122e4b60032c2956aecd5ccda83a40125ba493102a8cfad75449995",
+      "bytes": 4000,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-14-gallery-800x800.webp",
-      "bytes": 9716
+      "sha256": "c71eda94c9dbef560179c0ee5c2ace2706dbe85298474900f020ec70f4804827",
+      "bytes": 9716,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-15-360x360.webp",
-      "bytes": 3386
+      "sha256": "9d06c7be377d4b1d64c71e5d6ae8b767f26e1e92716741972db14ebf1e6622e5",
+      "bytes": 3386,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-15-gallery-800x800.webp",
-      "bytes": 8444
+      "sha256": "7cbbe96f1dc73e2b168af34637013796c34abf97254b9aedb47cd784f0bc9018",
+      "bytes": 8444,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-16-360x360.webp",
-      "bytes": 3820
+      "sha256": "c7c3e8b7c0fe7d56c8f265c4db7efce2bc25483da931c84b9ad7548465a9f5ee",
+      "bytes": 3820,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-16-gallery-800x800.webp",
-      "bytes": 9674
+      "sha256": "a6f7504d1300732e8dbc41290afac82ef026ed8e5fe2a3b5858ce0c3f364f71e",
+      "bytes": 9674,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-17-360x360.webp",
-      "bytes": 3536
+      "sha256": "2db798ef03fcbaeeefbe62547a9a69b97c3468f093d92eacfb0c0fbed7cd9dcd",
+      "bytes": 3536,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-17-gallery-800x800.webp",
-      "bytes": 8774
+      "sha256": "3c7226d77cbf612d6d53d98fb74414031135d6880f1660f2ba1ba5e4126a0e01",
+      "bytes": 8774,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-18-360x360.webp",
-      "bytes": 3632
+      "sha256": "b25a3d5b2d3fdba18f1a6207709318e1c32686202e22e8bbb9baf855a0d05b2c",
+      "bytes": 3632,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-18-gallery-800x800.webp",
-      "bytes": 9182
+      "sha256": "1666cac96b2ea4c2d0b3475f059678a3a7a809d2ebda5754c7c8fd31be0bc5d0",
+      "bytes": 9182,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-19-360x360.webp",
-      "bytes": 6160
+      "sha256": "cfd6b91aad2a4d7724b35d96d8f7f65aedf24051a1c8a08632bd3403cbcf476e",
+      "bytes": 6160,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-19-gallery-800x800.webp",
-      "bytes": 16476
+      "sha256": "dc6d3689ff6e9db426e256a2ddd790709737f24142fb75f7fbd468f85df4b2c7",
+      "bytes": 16476,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-2-360x360.webp",
-      "bytes": 13590
+      "sha256": "371776bd4dbdae43f733bb8db630440ab5b01ec04e69f6fc72aee10add6d6c84",
+      "bytes": 13590,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-2-gallery-800x800.webp",
-      "bytes": 26256
+      "sha256": "100c712321f58bf9b267786447f474b145a8a7173a6cd370c4d176ba4f388667",
+      "bytes": 26256,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-20-360x360.webp",
-      "bytes": 13590
+      "sha256": "371776bd4dbdae43f733bb8db630440ab5b01ec04e69f6fc72aee10add6d6c84",
+      "bytes": 13590,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-20-gallery-800x800.webp",
-      "bytes": 26256
+      "sha256": "100c712321f58bf9b267786447f474b145a8a7173a6cd370c4d176ba4f388667",
+      "bytes": 26256,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-21-360x360.webp",
-      "bytes": 3876
+      "sha256": "3c924d281966fd2941ae4bcc081927e76097eb6ce458ba2ac9b1f9eaeaea52ef",
+      "bytes": 3876,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-21-gallery-800x800.webp",
-      "bytes": 9486
+      "sha256": "4506e9aa7ee605cf7ae353ccfe19e053e1b28e27aa50dfc22b0007bd2d708b4a",
+      "bytes": 9486,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-22-360x360.webp",
-      "bytes": 3704
+      "sha256": "aa9b35d67c3baed8e0d9d0518373f96f6ef79b22d262afb739cc1ecf76502074",
+      "bytes": 3704,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-22-gallery-800x800.webp",
-      "bytes": 9120
+      "sha256": "5932a2a44f417f9221c6d93e88e7f1f458822166cfeebe573dafde20bc54f69d",
+      "bytes": 9120,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-23-360x360.webp",
-      "bytes": 3908
+      "sha256": "18276588b24bc0d4d925ed52ca504d10df98a01420db2ef739f4349b3b94fb39",
+      "bytes": 3908,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-23-gallery-800x800.webp",
-      "bytes": 9524
+      "sha256": "45b1b5a3d76fc4b83cfe87eac3d9c97b7d44e619ac8cecc1c36eff064675b696",
+      "bytes": 9524,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-24-360x360.webp",
-      "bytes": 3972
+      "sha256": "9ce62b8cb10e7a76b5012387a7a64ac49d21a0e418694ddb906598a22741da63",
+      "bytes": 3972,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-24-gallery-800x800.webp",
-      "bytes": 9830
+      "sha256": "a08eef8e315f0d3fb86adc7271a1f7a185180f0eac9c5008f28878e15928c089",
+      "bytes": 9830,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-25-360x360.webp",
-      "bytes": 3986
+      "sha256": "4087ce25eb2853afd47017683cbd907aa315c936432626a5e99cf22831d932f3",
+      "bytes": 3986,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-25-gallery-800x800.webp",
-      "bytes": 9760
+      "sha256": "80724d2e9a735ebc154a0682232d9f3290729f9283c5d7bc233bcc0da62a2e16",
+      "bytes": 9760,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-26-360x360.webp",
-      "bytes": 3992
+      "sha256": "6f0e8922f4d639a16c734710a2961c9041afb2e137e795bedb5555f376a1b22c",
+      "bytes": 3992,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-26-gallery-800x800.webp",
-      "bytes": 10116
+      "sha256": "695eab533ac2f59b3d96f47586c5dababdb1595728aa66e04e2aad4f84d448e9",
+      "bytes": 10116,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-27-360x360.webp",
-      "bytes": 4002
+      "sha256": "aa76f30de21c2109798f74698abb6aa4fc6e30e0d51bbaffed97a4c421ab346f",
+      "bytes": 4002,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-27-gallery-800x800.webp",
-      "bytes": 10020
+      "sha256": "f0ff4f1d948840ab2107351faf4fdb332e96f9fccf1fe3239375e63703712c93",
+      "bytes": 10020,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-28-360x360.webp",
-      "bytes": 3892
+      "sha256": "cd63a65bb730d635104c8f2fa8bc5ff54764fcbdf396794fa971b8379b63d949",
+      "bytes": 3892,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-28-gallery-800x800.webp",
-      "bytes": 9532
+      "sha256": "d28972b86c76559fa03215085962aa953b2d6165c3305e0a3a2d6d5bea3bba64",
+      "bytes": 9532,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-29-360x360.webp",
-      "bytes": 3906
+      "sha256": "8456ae269ae22974b449596cdd7299bd3729cce75c4b50b3f24dd9939cf58a7f",
+      "bytes": 3906,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-29-gallery-800x800.webp",
-      "bytes": 9668
+      "sha256": "821150cc4daf8570ca2cd120a51f6bd4972b2b129f70fcf30b032f949bbcb2e6",
+      "bytes": 9668,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-3-360x360.webp",
-      "bytes": 3982
+      "sha256": "9f7c2767c0bb4b7a9fc733314b892870c1529f99fafe60ed857ef41f8add341a",
+      "bytes": 3982,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-3-gallery-800x800.webp",
-      "bytes": 9802
+      "sha256": "2249910be5bec581b3e77dd3a62f1e2c5b4d095116ce76170b314c6a42092af1",
+      "bytes": 9802,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-30-360x360.webp",
-      "bytes": 3718
+      "sha256": "ae0c9e90277d5c1a3307348b3727b8803466847a5627344c824e7538c70256bf",
+      "bytes": 3718,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-30-gallery-800x800.webp",
-      "bytes": 9154
+      "sha256": "332af104300192a4e66728636d24d69c32f393e0acfe93fe8d65932babf17ac7",
+      "bytes": 9154,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-31-360x360.webp",
-      "bytes": 3916
+      "sha256": "9f7eb98b3e15264f7ce3c138227ae4131d3b868c9409c524750022bc7612650d",
+      "bytes": 3916,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-31-gallery-800x800.webp",
-      "bytes": 9672
+      "sha256": "927b5f6852991c0843e79a6d0d9adc8908862b3c2ccc15c63501ae537f257720",
+      "bytes": 9672,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-32-360x360.webp",
-      "bytes": 4000
+      "sha256": "12c5a244d122e4b60032c2956aecd5ccda83a40125ba493102a8cfad75449995",
+      "bytes": 4000,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-32-gallery-800x800.webp",
-      "bytes": 9716
+      "sha256": "c71eda94c9dbef560179c0ee5c2ace2706dbe85298474900f020ec70f4804827",
+      "bytes": 9716,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-33-360x360.webp",
-      "bytes": 3904
+      "sha256": "4119cf90a1153b3b77a17d46eaa67f9770c50930158512756936b09df04bbcb9",
+      "bytes": 3904,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-33-gallery-800x800.webp",
-      "bytes": 9670
+      "sha256": "f1d396c6392c09a7e186fd86ca0ff2a650cb5802422eb5e92f4f086a473d77ac",
+      "bytes": 9670,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-34-360x360.webp",
-      "bytes": 4000
+      "sha256": "1e681779c38ed633e9251aa4c693c6d426acaea24b8afc158a66268c322fec99",
+      "bytes": 4000,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-34-gallery-800x800.webp",
-      "bytes": 10078
+      "sha256": "ff1a9c790c323d37e0e16015dcffad149dbd76dd437d4e54e548cdd79d22fb1f",
+      "bytes": 10078,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-35-360x360.webp",
-      "bytes": 3998
+      "sha256": "9d82614183bfc8d33a491b04ac73cfd42a3f14abd12d93d1db2d19b78557c985",
+      "bytes": 3998,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-35-gallery-800x800.webp",
-      "bytes": 9568
+      "sha256": "9985a58b7df54883acbb2d172ab9c05ec6bfd95faebb9eb1a119776c48293457",
+      "bytes": 9568,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-36-360x360.webp",
-      "bytes": 3922
+      "sha256": "e9fa9e374d398ef2de4d501fe8a24b3b0b680f00214f56820e86207b3c87d5a2",
+      "bytes": 3922,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-36-gallery-800x800.webp",
-      "bytes": 9996
+      "sha256": "1889defb6ae667106d179ef5fc79d631ec70d7830a444467fd4b15ba5163d8eb",
+      "bytes": 9996,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-37-360x360.webp",
-      "bytes": 6160
+      "sha256": "cfd6b91aad2a4d7724b35d96d8f7f65aedf24051a1c8a08632bd3403cbcf476e",
+      "bytes": 6160,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-37-gallery-800x800.webp",
-      "bytes": 16476
+      "sha256": "dc6d3689ff6e9db426e256a2ddd790709737f24142fb75f7fbd468f85df4b2c7",
+      "bytes": 16476,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-38-360x360.webp",
-      "bytes": 13590
+      "sha256": "371776bd4dbdae43f733bb8db630440ab5b01ec04e69f6fc72aee10add6d6c84",
+      "bytes": 13590,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-38-gallery-800x800.webp",
-      "bytes": 26256
+      "sha256": "100c712321f58bf9b267786447f474b145a8a7173a6cd370c4d176ba4f388667",
+      "bytes": 26256,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-39-360x360.webp",
-      "bytes": 3876
+      "sha256": "3c924d281966fd2941ae4bcc081927e76097eb6ce458ba2ac9b1f9eaeaea52ef",
+      "bytes": 3876,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-39-gallery-800x800.webp",
-      "bytes": 9486
+      "sha256": "4506e9aa7ee605cf7ae353ccfe19e053e1b28e27aa50dfc22b0007bd2d708b4a",
+      "bytes": 9486,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-4-360x360.webp",
-      "bytes": 3298
+      "sha256": "4194a80f7c2f25b26fac45407f7cc0d8a67e41e7ab089cc550422a183466be65",
+      "bytes": 3298,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-4-gallery-800x800.webp",
-      "bytes": 8150
+      "sha256": "60f6f04b6afc163d580eb8c24b16abeb8473be53eb85a3e9c4154ca5909f5408",
+      "bytes": 8150,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-40-360x360.webp",
-      "bytes": 3704
+      "sha256": "aa9b35d67c3baed8e0d9d0518373f96f6ef79b22d262afb739cc1ecf76502074",
+      "bytes": 3704,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-40-gallery-800x800.webp",
-      "bytes": 9120
+      "sha256": "5932a2a44f417f9221c6d93e88e7f1f458822166cfeebe573dafde20bc54f69d",
+      "bytes": 9120,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-41-360x360.webp",
-      "bytes": 3908
+      "sha256": "18276588b24bc0d4d925ed52ca504d10df98a01420db2ef739f4349b3b94fb39",
+      "bytes": 3908,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-41-gallery-800x800.webp",
-      "bytes": 9524
+      "sha256": "45b1b5a3d76fc4b83cfe87eac3d9c97b7d44e619ac8cecc1c36eff064675b696",
+      "bytes": 9524,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-42-360x360.webp",
-      "bytes": 3972
+      "sha256": "9ce62b8cb10e7a76b5012387a7a64ac49d21a0e418694ddb906598a22741da63",
+      "bytes": 3972,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-42-gallery-800x800.webp",
-      "bytes": 9830
+      "sha256": "a08eef8e315f0d3fb86adc7271a1f7a185180f0eac9c5008f28878e15928c089",
+      "bytes": 9830,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-43-360x360.webp",
-      "bytes": 3986
+      "sha256": "4087ce25eb2853afd47017683cbd907aa315c936432626a5e99cf22831d932f3",
+      "bytes": 3986,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-43-gallery-800x800.webp",
-      "bytes": 9760
+      "sha256": "80724d2e9a735ebc154a0682232d9f3290729f9283c5d7bc233bcc0da62a2e16",
+      "bytes": 9760,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-44-360x360.webp",
-      "bytes": 3992
+      "sha256": "6f0e8922f4d639a16c734710a2961c9041afb2e137e795bedb5555f376a1b22c",
+      "bytes": 3992,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-44-gallery-800x800.webp",
-      "bytes": 10116
+      "sha256": "695eab533ac2f59b3d96f47586c5dababdb1595728aa66e04e2aad4f84d448e9",
+      "bytes": 10116,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-45-360x360.webp",
-      "bytes": 4002
+      "sha256": "aa76f30de21c2109798f74698abb6aa4fc6e30e0d51bbaffed97a4c421ab346f",
+      "bytes": 4002,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-45-gallery-800x800.webp",
-      "bytes": 10020
+      "sha256": "f0ff4f1d948840ab2107351faf4fdb332e96f9fccf1fe3239375e63703712c93",
+      "bytes": 10020,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-46-360x360.webp",
-      "bytes": 3892
+      "sha256": "cd63a65bb730d635104c8f2fa8bc5ff54764fcbdf396794fa971b8379b63d949",
+      "bytes": 3892,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-46-gallery-800x800.webp",
-      "bytes": 9532
+      "sha256": "d28972b86c76559fa03215085962aa953b2d6165c3305e0a3a2d6d5bea3bba64",
+      "bytes": 9532,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-47-360x360.webp",
-      "bytes": 3906
+      "sha256": "8456ae269ae22974b449596cdd7299bd3729cce75c4b50b3f24dd9939cf58a7f",
+      "bytes": 3906,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-47-gallery-800x800.webp",
-      "bytes": 9668
+      "sha256": "821150cc4daf8570ca2cd120a51f6bd4972b2b129f70fcf30b032f949bbcb2e6",
+      "bytes": 9668,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-48-360x360.webp",
-      "bytes": 3718
+      "sha256": "ae0c9e90277d5c1a3307348b3727b8803466847a5627344c824e7538c70256bf",
+      "bytes": 3718,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-48-gallery-800x800.webp",
-      "bytes": 9154
+      "sha256": "332af104300192a4e66728636d24d69c32f393e0acfe93fe8d65932babf17ac7",
+      "bytes": 9154,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-49-360x360.webp",
-      "bytes": 3680
+      "sha256": "579c6e5194e8b33366958d27f431d398cc49522a95587d2c4e21e010a7ca507f",
+      "bytes": 3680,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-49-gallery-800x800.webp",
-      "bytes": 9022
+      "sha256": "54e72b88c0ba9bcfaf36da514727bb9b6111505a8f900e1aef0b9df54ee05cf8",
+      "bytes": 9022,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-5-360x360.webp",
-      "bytes": 3908
+      "sha256": "18276588b24bc0d4d925ed52ca504d10df98a01420db2ef739f4349b3b94fb39",
+      "bytes": 3908,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-5-gallery-800x800.webp",
-      "bytes": 9524
+      "sha256": "45b1b5a3d76fc4b83cfe87eac3d9c97b7d44e619ac8cecc1c36eff064675b696",
+      "bytes": 9524,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-50-360x360.webp",
-      "bytes": 3046
+      "sha256": "a2a79917a36394530f7fc0a2c1091a03921596e39225be4cb226256867dc6cfc",
+      "bytes": 3046,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-50-gallery-800x800.webp",
-      "bytes": 7446
+      "sha256": "e62d701e9c61d60c918d1bc8e488425ac4656a69bd97d63857f557812db62d6d",
+      "bytes": 7446,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-51-360x360.webp",
-      "bytes": 4000
+      "sha256": "12c5a244d122e4b60032c2956aecd5ccda83a40125ba493102a8cfad75449995",
+      "bytes": 4000,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-51-gallery-800x800.webp",
-      "bytes": 9716
+      "sha256": "c71eda94c9dbef560179c0ee5c2ace2706dbe85298474900f020ec70f4804827",
+      "bytes": 9716,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-52-360x360.webp",
-      "bytes": 3386
+      "sha256": "9d06c7be377d4b1d64c71e5d6ae8b767f26e1e92716741972db14ebf1e6622e5",
+      "bytes": 3386,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-52-gallery-800x800.webp",
-      "bytes": 8444
+      "sha256": "7cbbe96f1dc73e2b168af34637013796c34abf97254b9aedb47cd784f0bc9018",
+      "bytes": 8444,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-53-360x360.webp",
-      "bytes": 3820
+      "sha256": "c7c3e8b7c0fe7d56c8f265c4db7efce2bc25483da931c84b9ad7548465a9f5ee",
+      "bytes": 3820,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-53-gallery-800x800.webp",
-      "bytes": 9674
+      "sha256": "a6f7504d1300732e8dbc41290afac82ef026ed8e5fe2a3b5858ce0c3f364f71e",
+      "bytes": 9674,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-54-360x360.webp",
-      "bytes": 3536
+      "sha256": "2db798ef03fcbaeeefbe62547a9a69b97c3468f093d92eacfb0c0fbed7cd9dcd",
+      "bytes": 3536,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-54-gallery-800x800.webp",
-      "bytes": 8774
+      "sha256": "3c7226d77cbf612d6d53d98fb74414031135d6880f1660f2ba1ba5e4126a0e01",
+      "bytes": 8774,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-55-360x360.webp",
-      "bytes": 3632
+      "sha256": "b25a3d5b2d3fdba18f1a6207709318e1c32686202e22e8bbb9baf855a0d05b2c",
+      "bytes": 3632,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-55-gallery-800x800.webp",
-      "bytes": 9182
+      "sha256": "1666cac96b2ea4c2d0b3475f059678a3a7a809d2ebda5754c7c8fd31be0bc5d0",
+      "bytes": 9182,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-56-360x360.webp",
-      "bytes": 3046
+      "sha256": "a2a79917a36394530f7fc0a2c1091a03921596e39225be4cb226256867dc6cfc",
+      "bytes": 3046,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-56-gallery-800x800.webp",
-      "bytes": 7446
+      "sha256": "e62d701e9c61d60c918d1bc8e488425ac4656a69bd97d63857f557812db62d6d",
+      "bytes": 7446,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-57-360x360.webp",
-      "bytes": 3046
+      "sha256": "a2a79917a36394530f7fc0a2c1091a03921596e39225be4cb226256867dc6cfc",
+      "bytes": 3046,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-57-gallery-800x800.webp",
-      "bytes": 7446
+      "sha256": "e62d701e9c61d60c918d1bc8e488425ac4656a69bd97d63857f557812db62d6d",
+      "bytes": 7446,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-58-360x360.webp",
-      "bytes": 3210
+      "sha256": "98171d7f8b634a757fb191162b9bef47d0e8dc3f3d21476fb4c079b06724f1b3",
+      "bytes": 3210,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-58-gallery-800x800.webp",
-      "bytes": 7564
+      "sha256": "e9b695dee1ff39048ca6c45de191dc3a62e63a8b0ecea4329794860d601fd8ac",
+      "bytes": 7564,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-59-360x360.webp",
-      "bytes": 3388
+      "sha256": "30101865a8886fe9a37d685790ffb29743570eb213a59145fe37b5e83c1fb5eb",
+      "bytes": 3388,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-59-gallery-800x800.webp",
-      "bytes": 7928
+      "sha256": "2e1cd8db7081cd6d17c42bd71cfa3d7132b9387eac2f8feb8d6e2687bc7370a4",
+      "bytes": 7928,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-6-360x360.webp",
-      "bytes": 3972
+      "sha256": "9ce62b8cb10e7a76b5012387a7a64ac49d21a0e418694ddb906598a22741da63",
+      "bytes": 3972,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-6-gallery-800x800.webp",
-      "bytes": 9830
+      "sha256": "a08eef8e315f0d3fb86adc7271a1f7a185180f0eac9c5008f28878e15928c089",
+      "bytes": 9830,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-60-360x360.webp",
-      "bytes": 3046
+      "sha256": "a2a79917a36394530f7fc0a2c1091a03921596e39225be4cb226256867dc6cfc",
+      "bytes": 3046,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-60-gallery-800x800.webp",
-      "bytes": 7446
+      "sha256": "e62d701e9c61d60c918d1bc8e488425ac4656a69bd97d63857f557812db62d6d",
+      "bytes": 7446,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-61-360x360.webp",
-      "bytes": 3290
+      "sha256": "5edeca23d50c1879d420dfb16cf9ad0f8ea43aecf73d8911ee537389a7198560",
+      "bytes": 3290,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-61-gallery-800x800.webp",
-      "bytes": 7900
+      "sha256": "1e01ecc2d949ba35eb8348150b7ab65d611295da9a7c0e8eb5fef04d9343785d",
+      "bytes": 7900,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-62-360x360.webp",
-      "bytes": 3046
+      "sha256": "a2a79917a36394530f7fc0a2c1091a03921596e39225be4cb226256867dc6cfc",
+      "bytes": 3046,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-62-gallery-800x800.webp",
-      "bytes": 7446
+      "sha256": "e62d701e9c61d60c918d1bc8e488425ac4656a69bd97d63857f557812db62d6d",
+      "bytes": 7446,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-63-360x360.webp",
-      "bytes": 3046
+      "sha256": "a2a79917a36394530f7fc0a2c1091a03921596e39225be4cb226256867dc6cfc",
+      "bytes": 3046,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-63-gallery-800x800.webp",
-      "bytes": 7446
+      "sha256": "e62d701e9c61d60c918d1bc8e488425ac4656a69bd97d63857f557812db62d6d",
+      "bytes": 7446,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-64-360x360.webp",
-      "bytes": 3210
+      "sha256": "98171d7f8b634a757fb191162b9bef47d0e8dc3f3d21476fb4c079b06724f1b3",
+      "bytes": 3210,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-64-gallery-800x800.webp",
-      "bytes": 7564
+      "sha256": "e9b695dee1ff39048ca6c45de191dc3a62e63a8b0ecea4329794860d601fd8ac",
+      "bytes": 7564,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-7-360x360.webp",
-      "bytes": 3986
+      "sha256": "4087ce25eb2853afd47017683cbd907aa315c936432626a5e99cf22831d932f3",
+      "bytes": 3986,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-7-gallery-800x800.webp",
-      "bytes": 9760
+      "sha256": "80724d2e9a735ebc154a0682232d9f3290729f9283c5d7bc233bcc0da62a2e16",
+      "bytes": 9760,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-8-360x360.webp",
-      "bytes": 3808
+      "sha256": "f8b1fe94dd920267e7532447a73c93621cc90f15e3b82687aeaef906fc6c87f5",
+      "bytes": 3808,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-8-gallery-800x800.webp",
-      "bytes": 9670
+      "sha256": "cdb4d5b0308d3226862cb47fba4f4ecc187db6f6501511f7a41635240cfee51a",
+      "bytes": 9670,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/product-9-360x360.webp",
-      "bytes": 3614
+      "sha256": "31a5eefda9649c6500cc2196a2714a31aa9baf22eb69365943a32fc417358983",
+      "bytes": 3614,
+      "mime": "image/webp",
+      "width": 360,
+      "height": 360
     },
     {
       "path": "/assets/product-9-gallery-800x800.webp",
-      "bytes": 9242
+      "sha256": "810d3134332bf8acac8028b583083103c59fb8cdfddd0030d43758f5afb4f3d0",
+      "bytes": 9242,
+      "mime": "image/webp",
+      "width": 800,
+      "height": 800
     },
     {
       "path": "/assets/showcase-1-480x320.webp",
-      "bytes": 3154
+      "sha256": "2aa0f978c4d6a1d8fb08ab9a80683547151468377a1542a3017086e2f7151911",
+      "bytes": 3154,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/showcase-2-480x320.webp",
-      "bytes": 3686
+      "sha256": "9588f17d609412a0c5152392c14bdeb8ae0fae368b7d31e903df0564f1572d15",
+      "bytes": 3686,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/showcase-3-480x320.webp",
-      "bytes": 3282
+      "sha256": "b91d377535a3ceb139d27363683e4231ffff4318efd6a525ca9c9087ae673e08",
+      "bytes": 3282,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/showcase-4-480x320.webp",
-      "bytes": 3344
+      "sha256": "1ab0ff8f0fea317a02a2b71002d4a185ec76f33d6d837f6f547244e9f89a5868",
+      "bytes": 3344,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     },
     {
       "path": "/assets/showcase-5-480x320.webp",
-      "bytes": 3498
+      "sha256": "e264a70d71d835c3aa06e1a8b46345c07c455e75830093a193ca34cce760eaf1",
+      "bytes": 3498,
+      "mime": "image/webp",
+      "width": 480,
+      "height": 320
     }
   ]
 }

@@ -1,12 +1,12 @@
 ---
-import { BenchmarkApiError } from '../../lib/api/errors.js';
+import { BenchmarkApiError } from '@nir3/benchmark-shared/api/errors';
 import {
   parseShowcaseQuery,
   serializeCanonicalShowcaseQuery,
   ShowcaseQueryError,
-} from '../../lib/api/query.js';
+} from '@nir3/benchmark-shared/api/query';
 import { serverApi } from '../../lib/api/server-client.js';
-import type { ShowcasePageResponse } from '../../lib/api/types.js';
+import type { ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
 import ProductCard from '../../components/showcase/ProductCard.astro';
 import ShowcaseFilters from '../../components/showcase/ShowcaseFilters.astro';
 import Pagination from '../../components/showcase/Pagination.astro';

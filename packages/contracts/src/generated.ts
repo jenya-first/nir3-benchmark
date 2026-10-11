@@ -287,6 +287,15 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description Invalid query parameters or unknown filter values */
+        InvalidQuery: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
     };
     parameters: {
         Slug: string;
@@ -378,8 +387,11 @@ export interface operations {
                 page?: number;
                 pageSize?: number;
                 sort?: components["schemas"]["Sort"];
+                /** @description Unknown values return HTTP 400. */
                 quality?: string[];
+                /** @description Unknown values return HTTP 400. */
                 viscosity?: string[];
+                /** @description Unknown values return HTTP 400. */
                 brand?: string[];
                 priceMin?: number;
                 priceMax?: number;
@@ -401,6 +413,7 @@ export interface operations {
                     "application/json": components["schemas"]["ShowcasePageResponse"];
                 };
             };
+            400: components["responses"]["InvalidQuery"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -449,6 +462,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProductCard"][];
                 };
             };
+            400: components["responses"]["InvalidQuery"];
             404: components["responses"]["NotFound"];
         };
     };

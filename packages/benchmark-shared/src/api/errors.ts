@@ -2,6 +2,7 @@ export type BenchmarkApiErrorCode =
   | 'HTTP_ERROR'
   | 'INVALID_RESPONSE'
   | 'NETWORK_ERROR'
+  | 'ABORTED'
   | 'TIMEOUT'
   | 'DATASET_VERSION_MISMATCH';
 

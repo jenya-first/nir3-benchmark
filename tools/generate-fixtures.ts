@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { computeAssetManifest } from '../packages/fixtures/src/asset-manifest.js';
 
 const rawDir = path.resolve('assets/original/export-2026-08-29');
 const dataDir = path.resolve('packages/fixtures/data');
@@ -209,7 +210,10 @@ for (let index = 0; index < 64; index++) {
     sku: String(variant.articleNumber ?? `NIR3-${id}-${variantIndex + 1}`),
     label: String(variant.modifications?.[0]?.value ?? `${variantIndex + 1} л`),
     price: money(Number(variant.price ?? 1000 + id * 25)),
-    stock: Math.max(0, Number(variant.quantity ?? 10) - Number(variant.reserved ?? 0)),
+    stock:
+      canonical && variantIndex === 1
+        ? 2
+        : Math.max(0, Number(variant.quantity ?? 10) - Number(variant.reserved ?? 0)),
     image: cardImage,
   }));
   products.push({
@@ -281,7 +285,7 @@ const recommendations = Object.fromEntries(
 const stablePayload = JSON.stringify({ catalogs, showcases, products, recommendations });
 const datasetSha256 = createHash('sha256').update(stablePayload).digest('hex');
 const manifest = {
-  datasetVersion: '1.0.0',
+  datasetVersion: '1.0.1',
   datasetSha256,
   seed: 20260822,
   generatedAt,
@@ -301,15 +305,7 @@ await Promise.all([
   ),
   writeFile(path.join(dataDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`),
 ]);
-const assetFiles = (await readdir(assetDir)).sort();
-const assetManifest = {
-  assets: await Promise.all(
-    assetFiles.map(async (file) => ({
-      path: `/assets/${file}`,
-      bytes: (await readFile(path.join(assetDir, file))).byteLength,
-    })),
-  ),
-};
+const assetManifest = await computeAssetManifest(path.resolve('.'), true);
 await writeFile(
   path.resolve('assets/manifest.json'),
   `${JSON.stringify(assetManifest, null, 2)}\n`,

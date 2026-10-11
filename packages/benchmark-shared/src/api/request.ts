@@ -11,20 +11,21 @@ export interface ApiRequestOptions {
 export async function requestJson<T>(path: string, options: ApiRequestOptions): Promise<T> {
   const controller = new AbortController();
   const onAbort = () => controller.abort(options.signal?.reason);
-  options.signal?.addEventListener('abort', onAbort, { once: true });
+  if (options.signal?.aborted) onAbort();
+  else options.signal?.addEventListener('abort', onAbort, { once: true });
   const timer = setTimeout(
     () => controller.abort(new DOMException('Request timed out', 'TimeoutError')),
     options.timeoutMs,
   );
   try {
-    const response = await (options.fetchImpl ?? fetch)(
-      new URL(path, withTrailingSlash(options.origin)),
-      {
-        headers: { accept: 'application/json' },
-        credentials: 'omit',
-        signal: controller.signal,
-      },
-    );
+    if (controller.signal.aborted) throw controller.signal.reason;
+    const response = await (options.fetchImpl ?? fetch)(resolveApiUrl(options.origin, path), {
+      headers: { accept: 'application/json' },
+      credentials: 'omit',
+      redirect: 'error',
+      signal: controller.signal,
+    });
+    if (controller.signal.aborted) throw controller.signal.reason;
     if (!response.ok)
       throw new BenchmarkApiError(
         'HTTP_ERROR',
@@ -38,9 +39,11 @@ export async function requestJson<T>(path: string, options: ApiRequestOptions): 
         `Expected dataset ${options.expectedDatasetVersion}, received ${actualVersion ?? 'missing'}.`,
       );
     }
+    let result: T;
     try {
-      return (await response.json()) as T;
+      result = (await response.json()) as T;
     } catch (cause) {
+      if (controller.signal.aborted) throw cause;
       throw new BenchmarkApiError(
         'INVALID_RESPONSE',
         'Benchmark API returned invalid JSON.',
@@ -48,8 +51,14 @@ export async function requestJson<T>(path: string, options: ApiRequestOptions): 
         { cause },
       );
     }
+    if (controller.signal.aborted) throw controller.signal.reason;
+    return result;
   } catch (cause) {
     if (cause instanceof BenchmarkApiError) throw cause;
+    if (options.signal?.aborted)
+      throw new BenchmarkApiError('ABORTED', 'Benchmark API request was cancelled.', undefined, {
+        cause,
+      });
     if (controller.signal.aborted && !options.signal?.aborted)
       throw new BenchmarkApiError(
         'TIMEOUT',
@@ -66,6 +75,11 @@ export async function requestJson<T>(path: string, options: ApiRequestOptions): 
   }
 }
 
-function withTrailingSlash(origin: string): string {
-  return origin.endsWith('/') ? origin : `${origin}/`;
+export function resolveApiUrl(base: string, path: string): URL {
+  const url = new URL(base);
+  const normalizedBasePath = url.pathname.replace(/\/+$/, '');
+  const relativePath = path.replace(/^\/+/, '');
+  url.pathname = `${normalizedBasePath}/${relativePath.split('?')[0]}`;
+  url.search = path.includes('?') ? path.slice(path.indexOf('?')) : '';
+  return url;
 }

@@ -1,5 +1,5 @@
 ---
-import type { ShowcasePageResponse, ShowcaseQuery } from '../../lib/api/types.js';
+import type { ShowcasePageResponse, ShowcaseQuery } from '@nir3/benchmark-shared/api/types';
 
 interface Props {
   filters: ShowcasePageResponse['filters'];
@@ -12,7 +12,7 @@ const selected = (key: 'quality' | 'viscosity' | 'brand', value: string) =>
 ---
 
 <form class="showcase-filters" method="get" data-showcase-filters>
-  <input type="hidden" name="page" value={query.page ?? 1} data-page-input />
+  <input type="hidden" name="page" value="1" data-page-input />
   {
     query.pageSize !== undefined && query.pageSize !== 24 && (
       <input type="hidden" name="pageSize" value={query.pageSize} />

@@ -1,5 +1,5 @@
 import { fixtureData } from '@nir3/fixtures';
-import type { ProductCard, ShowcasePageResponse } from '../api/types.js';
+import type { ProductCard, ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
 
 export function getBuildFixtureData(expectedDatasetVersion: string) {
   if (fixtureData.manifest.datasetVersion !== expectedDatasetVersion) {

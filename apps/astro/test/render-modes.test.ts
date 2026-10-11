@@ -4,7 +4,7 @@ import test from 'node:test';
 import { getBuildShowcasePage } from '../src/lib/repository/build-repository.js';
 
 test('build showcase creates the canonical 24-card first page', () => {
-  const data = getBuildShowcasePage('1.0.0');
+  const data = getBuildShowcasePage('1.0.1');
   assert.equal(data.showcase.slug, 'motor-oils');
   assert.equal(data.products.items.length, 24);
   assert.equal(data.products.total, 48);
@@ -32,7 +32,8 @@ test('common mode app skips initial fetch when initial data exists', async () =>
     new URL('../src/components/mode-benchmark/ShowcaseModeApp.tsx', import.meta.url),
     'utf8',
   );
-  assert.match(source, /if \(initialData !== null \|\| initialRequestStarted\.current\) return/);
+  assert.match(source, /if \(initialData === null && !initialRequestStarted\.current\)/);
+  assert.match(source, /createBrowserApiClient\(/);
   assert.equal(source.match(/function ShowcaseModeApp/g)?.length, 1);
   assert.match(source, /data-testid="mode-skeleton"/);
 });

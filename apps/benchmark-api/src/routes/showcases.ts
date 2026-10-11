@@ -64,6 +64,21 @@ export const showcasesRoute: FastifyPluginAsync<{ repository: FixtureRepository 
         ...(query.priceMin === undefined ? {} : { priceMin: query.priceMin }),
         ...(query.priceMax === undefined ? {} : { priceMax: query.priceMax }),
       });
+      if (result) {
+        for (const key of ['quality', 'viscosity', 'brand'] as const) {
+          const allowed = new Set(
+            result.filters
+              .find((filter) => filter.key === key)
+              ?.options.map((option) => option.value),
+          );
+          const unknown = values(query[key]).find((value) => !allowed.has(value));
+          if (unknown !== undefined)
+            return reply.code(400).send({
+              code: 'INVALID_QUERY',
+              message: `Unknown ${key} filter value: ${unknown}`,
+            });
+        }
+      }
       return (
         result ??
         reply

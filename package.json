@@ -9,16 +9,19 @@
     "packages/*"
   ],
   "scripts": {
-    "lint": "npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present",
+    "acceptance": "node tools/run-acceptance.mjs",
+    "acceptance:update-visual": "node tools/run-acceptance.mjs --update-visual",
+    "lint": "npm run build --workspace @nir3/fixtures && npm run lint --workspaces --if-present",
+    "typecheck": "npm run build --workspace @nir3/fixtures && npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace @nir3/fixtures && npm run test --workspaces --if-present",
+    "build": "npm run build --workspace @nir3/contracts && npm run build --workspace @nir3/fixtures && npm run build --workspace @nir3/benchmark-shared && npm run build --workspace @nir3/styles && npm run build --workspace @nir3/test-kit && npm run build --workspace @nir3/benchmark-api && npm run build --workspace @nir3/astro",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "contracts:generate": "openapi-typescript packages/contracts/openapi.yaml -o packages/contracts/src/generated.ts",
     "fixtures:export": "tsx tools/export-legacy-data.ts",
     "fixtures:generate": "tsx tools/generate-fixtures.ts",
     "fixtures:validate": "tsx packages/fixtures/src/validate.ts",
+    "assets:manifest": "tsx tools/generate-asset-manifest.ts",
     "verify:render-modes": "tsx tools/verify-render-modes.ts",
     "performance:smoke": "tsx tools/performance-smoke.ts",
     "e2e": "playwright test tests/e2e",
@@ -34,14 +37,13 @@
     "unifont": "0.7.1"
   },
   "devDependencies": {
-    "@playwright/test": "1.55.0",
-    "@playwright/test": "^1.55.0",
+    "@playwright/test": "1.55.1",
     "openapi-typescript": "7.10.1",
     "prettier": "3.6.2",
     "prettier-plugin-astro": "0.14.1",
     "sharp": "0.34.3",
     "tsx": "4.20.0",
     "unifont": "0.7.1",
-    "yaml": "2.8.1"
+    "yaml": "2.9.1"
   }
 }

@@ -6,7 +6,7 @@ import {
   cartReducer,
   clampCartToStock,
   parseStoredCart,
-} from '../src/lib/cart.js';
+} from '@nir3/benchmark-shared/cart';
 
 test('cart reducer adds, clamps and removes a local cart item', () => {
   let cart = cartReducer([], { type: 'set', variantId: 'variant-a', quantity: 1, stock: 2 });
@@ -28,7 +28,7 @@ test('cart parser accepts only the documented persisted shape', () => {
   assert.deepEqual(parseStoredCart('invalid'), []);
 });
 
-test('persisted cart is bounded by current stock and unknown variants are removed', () => {
+test('persisted cart bounds known variants and preserves other products', () => {
   const cart = clampCartToStock(
     [
       { variantId: 'known', quantity: 8 },
@@ -40,7 +40,10 @@ test('persisted cart is bounded by current stock and unknown variants are remove
       ['empty', 0],
     ]),
   );
-  assert.deepEqual(cart, [{ variantId: 'known', quantity: 3 }]);
+  assert.deepEqual(cart, [
+    { variantId: 'known', quantity: 3 },
+    { variantId: 'missing', quantity: 1 },
+  ]);
 });
 
 test('product route is SSR with two server requests and small islands only', async () => {

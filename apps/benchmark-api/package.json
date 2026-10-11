@@ -20,10 +20,10 @@
   },
   "devDependencies": {
     "@types/node": "22.15.0",
-    "ajv": "8.17.1",
+    "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "tsx": "4.20.0",
     "typescript": "5.9.3",
-    "yaml": "2.8.1"
+    "yaml": "2.9.1"
   }
 }

@@ -11,3 +11,4 @@ export const fixtureData = Object.freeze({
   recommendations,
   showcases,
 });
+export { assertFixtureIntegrity, computeDatasetSha256 } from './integrity.js';

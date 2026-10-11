@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: NIR3 Benchmark API
-  version: 1.0.0
+  version: 1.0.1
 servers:
   - url: http://api.benchmark.local
 paths:
@@ -56,6 +56,7 @@ paths:
         - {
             name: quality,
             in: query,
+            description: Unknown values return HTTP 400.,
             schema: { type: array, items: { type: string } },
             style: form,
             explode: true,
@@ -63,6 +64,7 @@ paths:
         - {
             name: viscosity,
             in: query,
+            description: Unknown values return HTTP 400.,
             schema: { type: array, items: { type: string } },
             style: form,
             explode: true,
@@ -70,6 +72,7 @@ paths:
         - {
             name: brand,
             in: query,
+            description: Unknown values return HTTP 400.,
             schema: { type: array, items: { type: string } },
             style: form,
             explode: true,
@@ -82,6 +85,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ShowcasePageResponse' }
+        '400': { $ref: '#/components/responses/InvalidQuery' }
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/products/{slug}:
     get:
@@ -108,6 +112,7 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/ProductCard' }
+        '400': { $ref: '#/components/responses/InvalidQuery' }
         '404': { $ref: '#/components/responses/NotFound' }
 components:
   parameters:
@@ -126,6 +131,11 @@ components:
           schema: { $ref: '#/components/schemas/DatasetMeta' }
     NotFound:
       description: Resource not found
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    InvalidQuery:
+      description: Invalid query parameters or unknown filter values
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }

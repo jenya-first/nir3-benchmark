@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { homeContent } from '../src/content/home.js';
+import { homeContent } from '@nir3/benchmark-shared/home';
 
 test('home has the canonical five-section content hierarchy', () => {
   assert.ok(homeContent.hero.title);

@@ -58,11 +58,11 @@ export function serializeCanonicalShowcaseQuery(query: ShowcaseQuery): string {
     page: query.page ?? 1,
     ...(query.pageSize !== undefined && query.pageSize !== 24 ? { pageSize: query.pageSize } : {}),
     sort: query.sort ?? 'price-asc',
-    quality: query.quality,
-    viscosity: query.viscosity,
-    brand: query.brand,
-    priceMin: query.priceMin,
-    priceMax: query.priceMax,
+    quality: query.quality ?? [],
+    viscosity: query.viscosity ?? [],
+    brand: query.brand ?? [],
+    ...(query.priceMin === undefined ? {} : { priceMin: query.priceMin }),
+    ...(query.priceMax === undefined ? {} : { priceMax: query.priceMax }),
   });
 }
 

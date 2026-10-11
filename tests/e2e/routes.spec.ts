@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../support/test.js';
 
 const canonicalRoutes = ['/', '/catalogs', '/showcases/motor-oils', '/products/synthetic-oil-5w30'];
 
@@ -31,7 +31,8 @@ test('shared oil-filter navigation points to a reachable showcase', async ({ pag
   expect(response.status()).toBe(200);
 });
 
-test('static routes ship no application JavaScript', async ({ request }) => {
+test('static routes ship no application JavaScript', async ({ request }, testInfo) => {
+  testInfo.annotations.push({ type: 'network-scope', description: 'http-only' });
   for (const route of ['/', '/catalogs']) {
     const response = await request.get(route);
     const html = await response.text();
