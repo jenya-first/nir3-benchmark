@@ -2,10 +2,10 @@
 
 ## Documentation
 
-- Keep reader documentation in `README.md` (setup, commands and repository structure) and `docs/PROJECT.md` (research idea, experiment design, dataset and limitations).
-- Do not create reports, acceptance documents, ADRs, migration logs, audits or handoff files unless the user explicitly requests them. Report completed work, checks and problems in the conversation.
-- Store temporary task specifications and working notes only in the gitignored `.local/docs/` directory. Store generated logs, measurements and test evidence in the gitignored `artifacts/` directory.
-- Update public documentation when setup, project structure or experiment conditions change. Describe the current project with factual language; omit task histories and assistant conclusions.
+- Reader documentation consists of `README.md` (setup, shared commands and repository structure), `docs/PROJECT.md` (research idea, experiments, dataset and limitations) and `docs/frameworks/<app>.md` (one document per implementation).
+- Documents describe the current state of the project. Do not record task histories, decision rationales, superseded variants or acceptance reports; report completed work and checks in the conversation.
+- Specifications in `.local/docs/` are the owner's working material, not a normative reference. Temporary notes go in `.local/docs/`; generated logs, measurements and test evidence go in `artifacts/`.
+- Update the affected documents when setup, structure or experiment conditions change.
 - Keep source tests, visual references, API contracts and reproducible infrastructure versioned. Do not treat them as disposable documentation.
 
 ## Changes and verification
