@@ -23,12 +23,13 @@ export const test = base.extend({
       const url = new URL(request.url());
       const item = requests.findLast((item) => item.url === request.url());
       const answered = typeof item?.status === 'number' && item.status < 400;
-      // Superseded showcase queries, and Next router payloads it stops reading after a successful response.
+      // Superseded showcase queries, and router payloads (Next RSC, SvelteKit route data) that the
+      // client stops reading after a successful response.
+      const routerPayload = url.searchParams.has('_rsc') || url.pathname.endsWith('/__data.json');
       const cancelledDataRequest =
         failure === 'net::ERR_ABORTED' &&
         url.origin === allowedOrigin &&
-        (url.pathname.startsWith('/api/v1/showcases/') ||
-          (url.searchParams.has('_rsc') && answered));
+        (url.pathname.startsWith('/api/v1/showcases/') || (routerPayload && answered));
       // With JavaScript disabled Chromium refuses script preloads instead of downloading them.
       const blockedScript =
         !javaScriptEnabled && failure === 'csp' && request.resourceType() === 'script';

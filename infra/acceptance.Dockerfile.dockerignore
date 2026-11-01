@@ -9,6 +9,9 @@ dist
 **/.astro
 .next
 **/.next
+.svelte-kit
+**/.svelte-kit
+apps/sveltekit/build
 coverage
 **/coverage
 test-results

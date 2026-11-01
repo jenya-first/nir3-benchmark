@@ -55,7 +55,7 @@ HTTP compression is off, frontend proxy buffering uses the Nginx default, API bu
 Start the production stack with React instead of the current frontend:
 
 ```bash
-docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml stop astro next
+docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml -f infra/compose.sveltekit.yaml stop astro next sveltekit
 docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml up -d --build --wait
 ```
 

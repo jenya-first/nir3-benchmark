@@ -15,7 +15,7 @@ server {
         proxy_buffering off;
     }
     location / {
-        proxy_pass http://react-vite:80;
+        proxy_pass http://${FRONTEND_UPSTREAM};
         proxy_set_header Host $host;
         proxy_set_header X-Request-Id $benchmark_request_id;
     }

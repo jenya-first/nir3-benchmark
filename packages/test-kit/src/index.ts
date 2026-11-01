@@ -90,6 +90,17 @@ export async function businessDom(page: Page) {
   return page.locator(selectors.modeApp).evaluate((root) => {
     // Only diagnostics are excluded; cards, prices, filters, classes and content stay.
     const excluded = new Set(['data-testid', 'data-render-mode', 'data-ready', 'elementtiming']);
+    // Adjacent text nodes form one text run: how a framework splits text is not business DOM.
+    const textRuns = (nodes: Node[]) =>
+      nodes.reduce<Node[]>((runs, node) => {
+        const previous = runs.at(-1);
+        if (node.nodeType === Node.TEXT_NODE && previous?.nodeType === Node.TEXT_NODE)
+          runs[runs.length - 1] = document.createTextNode(
+            (previous.textContent ?? '') + (node.textContent ?? ''),
+          );
+        else if (node.nodeType === Node.TEXT_NODE || node instanceof Element) runs.push(node);
+        return runs;
+      }, []);
     function visit(node: Node): unknown {
       if (node.nodeType === Node.TEXT_NODE)
         return node.textContent?.replace(/\s+/g, ' ').trim() || null;
@@ -104,7 +115,9 @@ export async function businessDom(page: Page) {
         ),
         ...(node instanceof HTMLInputElement ? { checked: node.checked, value: node.value } : {}),
         ...(node instanceof HTMLSelectElement ? { value: node.value } : {}),
-        children: [...node.childNodes].map(visit).filter((child) => child !== null),
+        children: textRuns([...node.childNodes])
+          .map(visit)
+          .filter((child) => child !== null),
       };
     }
     return visit(root);

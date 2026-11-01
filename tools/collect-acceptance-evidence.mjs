@@ -112,7 +112,7 @@ export async function collectBrowserEvidence(root, output, app = 'astro') {
         cases.filter((item) => item.file.includes('visual')).length === 12
       : cases.some((item) => item.file.includes('no-js')) &&
         cases.some((item) => item.file.includes('rendering-modes')) &&
-        (app !== 'next' || cases.some((item) => item.file.includes('measurements'))) &&
+        (app === 'astro' || cases.some((item) => item.file.includes('measurements'))) &&
         cases.filter((item) => item.file.includes('visual')).length === 12;
   return [
     group(

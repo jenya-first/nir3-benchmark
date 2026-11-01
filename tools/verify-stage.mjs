@@ -44,7 +44,14 @@ const targets = {
     referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
     playwrightConfig: 'apps/next/playwright.config.ts',
     comparesWithAstro: true,
-    checks: [['next-http', 'node', ['tools/verify-next.mjs']]],
+    checks: [['next-http', 'node', ['tools/verify-server-http.mjs', '--target', 'next']]],
+  },
+  sveltekit: {
+    composeFile: 'infra/compose.sveltekit.yaml',
+    referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
+    playwrightConfig: 'apps/sveltekit/playwright.config.ts',
+    comparesWithAstro: true,
+    checks: [['sveltekit-http', 'node', ['tools/verify-server-http.mjs', '--target', 'sveltekit']]],
   },
 };
 const targetIndex = process.argv.indexOf('--target');
@@ -102,6 +109,8 @@ const environment = {
     api: JSON.parse(await readFile('apps/benchmark-api/package.json', 'utf8')).dependencies,
     'react-vite': JSON.parse(await readFile('apps/react-vite/package.json', 'utf8')).dependencies,
     next: JSON.parse(await readFile('apps/next/package.json', 'utf8')).dependencies,
+    // The SvelteKit build bundles all of its packages, so they are development dependencies.
+    sveltekit: JSON.parse(await readFile('apps/sveltekit/package.json', 'utf8')).devDependencies,
   },
   docker: {
     engine: optionalCapture('docker', ['version', '--format', '{{.Server.Version}}']),

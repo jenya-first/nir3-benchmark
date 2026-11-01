@@ -4,31 +4,31 @@
 
 The project compares frontend frameworks using a reconstructed oil-store interface, fixed local data and repeatable scenarios. It separates two experiments: framework-native implementations (A) and controlled rendering modes (B). Their results must be reported separately because they answer different questions.
 
-Implemented applications are Astro 7.3.8, React + Vite 8.3.4 and Next.js 16.4.3. All of them use React 19.3.0 and Node.js 24.21.0. SvelteKit and Nuxt are the remaining participants. Each implementation is described in `docs/frameworks/`.
+Implemented applications are Astro 7.3.8, React + Vite 8.3.4 and Next.js 16.4.3, all with React 19.3.0, and SvelteKit 3.1.1 with Svelte 5.57.3. All of them run on Node.js 24.21.0. Nuxt is the remaining participant. Each implementation is described in `docs/frameworks/`.
 
 ## Experiment A: framework-native implementations
 
 Each implementation uses the same pages, content, visual design and user scenarios, with rendering approaches appropriate to its framework.
 
-| Scenario | Canonical route                | Astro                                 | React + Vite | Next.js                                     |
-| -------- | ------------------------------ | ------------------------------------- | ------------ | ------------------------------------------- |
-| Home     | `/`                            | SSG, no application JavaScript        | CSR          | SSG, Server Components                      |
-| Catalogs | `/catalogs`                    | SSG, no hydration                     | CSR          | SSG, Server Components                      |
-| Showcase | `/showcases/motor-oils`        | SSR with progressive enhancement      | CSR          | SSR, Client Component filter form           |
-| Product  | `/products/synthetic-oil-5w30` | SSR with purchase and gallery islands | CSR          | SSR, gallery and purchase Client Components |
+| Scenario | Canonical route                | Astro                                 | React + Vite | Next.js                                     | SvelteKit             |
+| -------- | ------------------------------ | ------------------------------------- | ------------ | ------------------------------------------- | --------------------- |
+| Home     | `/`                            | SSG, no application JavaScript        | CSR          | SSG, Server Components                      | Prerendered, hydrated |
+| Catalogs | `/catalogs`                    | SSG, no hydration                     | CSR          | SSG, Server Components                      | Prerendered, hydrated |
+| Showcase | `/showcases/motor-oils`        | SSR with progressive enhancement      | CSR          | SSR, Client Component filter form           | SSR, hydrated         |
+| Product  | `/products/synthetic-oil-5w30` | SSR with purchase and gallery islands | CSR          | SSR, gallery and purchase Client Components | SSR, hydrated         |
 
 The showcase supports filters, sorting and pagination; the URL query is the source of its state. Product interactions include gallery navigation, variant selection and a cart persisted in browser storage under `nir3-cart-v1`. Local interactions do not request API data.
 
 Initial data requests of the canonical pages, counted as server / browser endpoint requests:
 
-| Scenario | Astro | React + Vite | Next.js |
-| -------- | ----- | ------------ | ------- |
-| Home     | 0 / 0 | 0 / 0        | 0 / 0   |
-| Catalogs | 0 / 0 | 0 / 1        | 0 / 0   |
-| Showcase | 1 / 0 | 0 / 1        | 1 / 0   |
-| Product  | 2 / 0 | 0 / 2        | 2 / 0   |
+| Scenario | Astro | React + Vite | Next.js | SvelteKit |
+| -------- | ----- | ------------ | ------- | --------- |
+| Home     | 0 / 0 | 0 / 0        | 0 / 0   | 0 / 0     |
+| Catalogs | 0 / 0 | 0 / 1        | 0 / 0   | 0 / 0     |
+| Showcase | 1 / 0 | 0 / 1        | 1 / 0   | 1 / 0     |
+| Product  | 2 / 0 | 0 / 2        | 2 / 0   | 2 / 0     |
 
-Server-rendered implementations show the main content without JavaScript; the CSR implementation shows only its shell. Product and recommendation requests run in parallel in every implementation. Next.js client navigation additionally fetches the RSC payload of the target route; links never prefetch.
+Server-rendered implementations show the main content without JavaScript; the CSR implementation shows only its shell. Product and recommendation requests run in parallel in every implementation. Client navigation in Next.js fetches the RSC payload of the target route, in SvelteKit its route data; links never prefetch.
 
 ## Experiment B: controlled rendering modes
 
@@ -45,8 +45,9 @@ Within one framework, the rendering-mode routes use one component tree, the same
 | Astro        | `/benchmark/rendering/{ssg,ssr,csr}`       |
 | React + Vite | `/benchmark/rendering/csr` (CSR reference) |
 | Next.js      | `/benchmark/rendering/{ssg,ssr,csr}`       |
+| SvelteKit    | `/benchmark/rendering/{ssg,ssr,csr}`       |
 
-Ready business DOM and the canonical action sequence are compared across modes and frameworks, excluding only predefined diagnostic attributes.
+Ready business DOM and the canonical action sequence are compared across modes and frameworks, excluding only predefined diagnostic attributes; adjacent text nodes are compared as one text run.
 
 ## Islands series: interactive zones with controlled load
 
@@ -66,10 +67,11 @@ A work unit is a fixed number of integer operations executed synchronously while
 | Astro        | SSR       | One `client:load` island per card: `count` independent hydration roots               |
 | React + Vite | CSR       | Components of the single client application                                          |
 | Next.js      | SSR       | One Client Component per card inside one hydrated tree; card links are plain anchors |
+| SvelteKit    | SSR       | One component per card inside the hydrated page                                      |
 
 ## Shared implementation and topology
 
-Production Compose runs the selected application, a Fastify API, local asset serving and an Nginx reverse proxy. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`. Every application is measured through the same production delivery: HTTP compression off, API responses `no-store` and unbuffered, hashed frontend files immutable. The API applies a fixed delay of 150 ms to data responses; the optional `delay` query parameter overrides it for one request (0–10 000 ms) and is used only by the islands series.
+Production Compose runs the selected application, a Fastify API, local asset serving and an Nginx reverse proxy. The proxy configuration is one template for every application; each Compose override only selects the frontend upstream. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`. Every application is measured through the same production delivery: HTTP compression off, API responses `no-store` and unbuffered, hashed frontend files immutable. The API applies a fixed delay of 150 ms to data responses; the optional `delay` query parameter overrides it for one request (0–10 000 ms) and is used only by the islands series.
 
 - `packages/contracts`: OpenAPI schema and generated TypeScript types.
 - `packages/fixtures`: fixed dataset, validation and integrity metadata; server/build use only.

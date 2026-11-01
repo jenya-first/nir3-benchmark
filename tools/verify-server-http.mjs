@@ -1,12 +1,37 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+// Server-rendering implementations differ only in how prerendering and browser bundles show up.
+const targets = {
+  next: {
+    composeFile: 'infra/compose.next.yaml',
+    // The standalone server marks prerendered responses; request-time responses are no-store.
+    prerendered: async (_route, response) => Boolean(response.headers.get('x-nextjs-prerender')),
+    requestTimeCacheControl: /no-store/,
+    browserBundle: 'apps/next/.next/static/chunks',
+  },
+  sveltekit: {
+    composeFile: 'infra/compose.sveltekit.yaml',
+    // adapter-node serves prerendered routes as files written by the build.
+    prerendered: (route) =>
+      access(`apps/sveltekit/build/prerendered/${route === '/' ? 'index' : route.slice(1)}.html`)
+        .then(() => true)
+        .catch(() => false),
+    requestTimeCacheControl: null,
+    browserBundle: 'apps/sveltekit/build/client/_app/immutable',
+  },
+};
+const targetIndex = process.argv.indexOf('--target');
+const app = targetIndex === -1 ? undefined : process.argv[targetIndex + 1];
+const target = targets[app];
+if (!target) throw new Error(`Use --target ${Object.keys(targets).join('|')}.`);
+
 const origin = process.env.BENCHMARK_ORIGIN ?? 'http://127.0.0.1:8080';
-const output = process.env.ACCEPTANCE_DIR ?? 'test-results/next';
+const output = process.env.ACCEPTANCE_DIR ?? `test-results/${app}`;
 await mkdir(path.join(output, 'html'), { recursive: true });
-const composeFiles = ['-f', 'infra/compose.yaml', '-f', 'infra/compose.next.yaml'];
+const composeFiles = ['-f', 'infra/compose.yaml', '-f', target.composeFile];
 const dataRequests = () =>
   execFileSync('docker', ['compose', ...composeFiles, 'logs', '--no-log-prefix', 'benchmark-api'], {
     encoding: 'utf8',
@@ -97,12 +122,9 @@ for (const { route, serverDataRequests, prerendered, check } of routes)
     const requests = dataRequests().filter((id) => !before.has(id)).length;
     assert.equal(response.status, 200, route);
     assert.equal(requests, serverDataRequests, `${route}: runtime server data requests`);
-    assert.equal(
-      Boolean(response.headers.get('x-nextjs-prerender')),
-      prerendered,
-      `${route}: prerender`,
-    );
-    if (!prerendered) assert.match(response.headers.get('cache-control') ?? '', /no-store/);
+    assert.equal(await target.prerendered(route, response), prerendered, `${route}: prerender`);
+    if (!prerendered && target.requestTimeCacheControl)
+      assert.match(response.headers.get('cache-control') ?? '', target.requestTimeCacheControl);
     check(html);
     const name = route === '/' ? 'home' : route.split('/').filter(Boolean).join('-');
     if (attempt === 1) await writeFile(path.join(output, 'html', `${name}.html`), html);
@@ -119,12 +141,12 @@ for (const { route, serverDataRequests, prerendered, check } of routes)
 assert.equal(rows.find((row) => row.route === '/benchmark/rendering/ssr').renderMode, 'ssr');
 
 // Fixtures are server/build-only: no browser chunk may contain the fixture product model.
-const chunks = path.resolve('apps/next/.next/static/chunks');
-const files = (await readdir(chunks, { recursive: true })).filter((file) => file.endsWith('.js'));
-assert.ok(files.length > 0, 'Next browser chunks are missing; run the production build first.');
+const bundle = path.resolve(target.browserBundle);
+const files = (await readdir(bundle, { recursive: true })).filter((file) => file.endsWith('.js'));
+assert.ok(files.length > 0, `${app} browser chunks are missing; run the production build first.`);
 for (const file of files)
   assert.doesNotMatch(
-    await readFile(path.join(chunks, file), 'utf8'),
+    await readFile(path.join(bundle, file), 'utf8'),
     /showcaseSlug/,
     `${file} contains fixtures`,
   );
@@ -139,5 +161,5 @@ await writeFile(
 );
 console.log(JSON.stringify(rows, null, 2));
 console.log(
-  `Next HTTP checks PASS: ${rows.length} navigations, ${files.length} browser chunks without fixtures.`,
+  `${app} HTTP checks PASS: ${rows.length} navigations, ${files.length} browser chunks without fixtures.`,
 );

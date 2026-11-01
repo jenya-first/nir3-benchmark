@@ -15,3 +15,5 @@ artifacts/
 .next/
 next-env.d.ts
 *.tsbuildinfo
+.svelte-kit/
+apps/sveltekit/build/
