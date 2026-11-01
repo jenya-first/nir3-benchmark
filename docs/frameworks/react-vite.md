@@ -48,10 +48,10 @@ HTTP compression is off, frontend proxy buffering uses the Nginx default, API bu
 
 ## Running
 
-Start the production stack with React instead of Astro:
+Start the production stack with React instead of the current frontend:
 
 ```bash
-docker compose -f infra/compose.yaml stop astro
+docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml stop astro next
 docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml up -d --build --wait
 ```
 
@@ -75,4 +75,4 @@ docker run --rm --network host --ipc=host -v "$PWD/artifacts:/workspace/artifact
 
 They cover the CSR shell, behavior without JavaScript, API counts, auxiliary navigation, showcase URL, history and ordering, request cancellation, product and cart scenarios and the 12 shared visual references. Product interaction tests are shared with Astro; CSR assertions wait for API readiness.
 
-`npm run acceptance -- --app react-vite` runs the complete acceptance. It requires passing Astro evidence with the same lockfile, dataset and assets, and compares the B canonical state and all canonical actions against it. It also checks zero server data requests for CSR HTML, the client module boundary, initial browser API counts and cold-navigation resource sizes.
+`npm run verify:stage -- --target react-vite` runs the complete acceptance. It uses the latest passing Astro run with the same lockfile, dataset and assets, and compares the B canonical state and all canonical actions against it. It also checks zero server data requests for CSR HTML, the client module boundary, initial browser API counts and cold-navigation resource sizes.

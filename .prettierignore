@@ -8,3 +8,5 @@ packages/fixtures/data/
 package-lock.json
 .local/
 artifacts/
+**/.next/
+apps/next/next-env.d.ts

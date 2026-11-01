@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { getBuildShowcasePage } from '../src/lib/repository/build-repository.js';
+import { getBuildShowcasePage } from '@nir3/fixtures';
 
 test('build showcase creates the canonical 24-card first page', () => {
   const data = getBuildShowcasePage('1.0.1');

@@ -1,4 +1,4 @@
-import type { ShowcaseQuery } from './types.js';
+import type { ShowcaseQuery } from './types';
 
 const SORT_VALUES = ['price-asc', 'price-desc', 'title-asc'] as const;
 

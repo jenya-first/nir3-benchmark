@@ -1,5 +1,5 @@
-import { requestJson, type ApiRequestOptions } from './request.js';
-import { serializeShowcaseQuery } from './query.js';
+import { requestJson, type ApiRequestOptions } from './request';
+import { serializeShowcaseQuery } from './query';
 import type {
   CatalogDetail,
   CatalogSummary,
@@ -7,7 +7,7 @@ import type {
   ProductDetail,
   ShowcasePageResponse,
   ShowcaseQuery,
-} from './types.js';
+} from './types';
 
 export function createApiClient(options: ApiRequestOptions) {
   return {

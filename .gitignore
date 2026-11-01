@@ -12,3 +12,6 @@ test-results/
 blob-report/
 artifacts/
 .local/
+.next/
+next-env.d.ts
+*.tsbuildinfo

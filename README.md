@@ -6,6 +6,7 @@ Deterministic monorepo for comparing idiomatic frontend-framework implementation
 | ----------------- | -------------------------------------------------------------- |
 | `apps/astro`      | [docs/frameworks/astro.md](docs/frameworks/astro.md)           |
 | `apps/react-vite` | [docs/frameworks/react-vite.md](docs/frameworks/react-vite.md) |
+| `apps/next`       | [docs/frameworks/next.md](docs/frameworks/next.md)             |
 
 ## Requirements
 
@@ -48,18 +49,19 @@ Browser tests use `http://127.0.0.1:8080` by default. Override it with `PLAYWRIG
 ## Acceptance
 
 ```bash
-npm run acceptance -- --app astro
-npm run acceptance -- --app react-vite
+npm run verify:stage -- --target astro
+npm run verify:stage -- --target react-vite
+npm run verify:stage -- --target next
 ```
 
-The runner stops the other frontend, starts the requested production stack and runs contracts, fixtures, typecheck, unit tests, production builds, Linux browser tests, visual comparison and request-count checks. `npm run acceptance` defaults to Astro. Astro results are saved in `artifacts/acceptance/f05-f08/`, React results in `artifacts/acceptance/react-vite/`; `summary.txt` indicates PASS or FAIL. Traces and screenshots for failures are in `test-results/`. Versions, image identities, hashes and logs are saved with the results. Timings and byte sizes are descriptive observations, with no speed ranking gate. The local production stack is left running for inspection.
+The runner stops the other frontends, starts the requested production stack and runs contracts, fixtures, typecheck, unit tests, production builds, Linux browser tests, visual comparison and request-count checks. `--target` is required. React + Vite and Next compare their experiment B results with the latest passing Astro run that has the same lockfile, dataset and assets, so the Astro target runs first. Each run is saved in `artifacts/acceptance/<target>/<run-id>/`, where the run ID is the UTC start time and short commit, with a `-dirty` suffix for uncommitted changes. `summary.md` indicates PASS or FAIL; `checks.json` and `environment.json` hold the machine-readable results. Traces and screenshots for failures are in `test-results/`. Versions, image identities, hashes and logs are saved with the results. Timings and byte sizes are descriptive observations, with no speed ranking gate. The local production stack is left running for inspection.
 
 On Docker Desktop the Linux runner requires host networking enabled to reach the published `127.0.0.1:8080` origin. The runner verifies this prerequisite.
 
 Intentional creation or update of the visual references is followed by a separate verification run:
 
 ```bash
-npm run acceptance:update-visual
+npm run verify:stage -- --target astro --update-visual
 ```
 
 CI runs the same container-based Astro acceptance and uploads its evidence. Network checks passively observe actual browser requests and resource errors; application server API calls enforce the configured internal origin and are logged. This is observed request control, not OS-level egress isolation.
@@ -76,7 +78,7 @@ npm run assets:manifest
 
 ## Shared logic
 
-`packages/benchmark-shared` exports explicit browser-safe subpaths for API request/client/query/types/errors, cart, money and home content. Fixtures and repositories stay server/build-only. The package has no Astro, React or Next runtime dependency. Each application uses these modules with its own env adapter. `packages/test-kit` supplies reusable selectors, scenarios and assertions solely for tests.
+`packages/benchmark-shared` exports explicit browser-safe subpaths for API request/client/query/types/errors, cart, money and home content. Fixtures, including the build-time repository for statically generated pages, stay server/build-only. The package uses bundler module resolution: it is consumed by Vite, Turbopack and tsx. The package has no Astro, React or Next runtime dependency. Each application uses these modules with its own env adapter. `packages/test-kit` supplies reusable selectors, scenarios and assertions solely for tests.
 
 ## Canonical pages
 
@@ -92,6 +94,7 @@ The research design, dataset and comparison conditions are described in [docs/PR
 
 - `apps/astro/` — Astro pages, React islands and framework-specific adapters.
 - `apps/react-vite/` — React + Vite CSR application.
+- `apps/next/` — Next.js App Router application.
 - `apps/benchmark-api/` — local Fastify API.
 - `packages/` — contracts, fixtures, styles, shared runtime logic and test helpers.
 - `assets/` — local image and design resources with integrity metadata.

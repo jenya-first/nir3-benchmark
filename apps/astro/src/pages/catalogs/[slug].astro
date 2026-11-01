@@ -3,7 +3,7 @@ import { BENCH_DATASET_VERSION } from 'astro:env/server';
 import type { components } from '@nir3/contracts';
 import CatalogCard from '../../components/catalogs/CatalogCard.astro';
 import BenchmarkLayout from '../../layouts/BenchmarkLayout.astro';
-import { getBuildFixtureData } from '../../lib/repository/build-repository.js';
+import { getBuildFixtureData } from '@nir3/fixtures';
 import '@nir3/styles/catalogs.css';
 
 type CatalogDetail = components['schemas']['CatalogDetail'];

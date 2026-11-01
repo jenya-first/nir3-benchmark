@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '../support/test.js';
 import {
   applyModeAction,
@@ -43,9 +44,21 @@ test('B modes normalize initial queries and share business DOM, actions and hist
   }
   expect(snapshots.ssr).toEqual(snapshots.ssg);
   expect(snapshots.csr).toEqual(snapshots.ssg);
+  // Other frameworks are compared with the accepted Astro B evidence supplied by the runner.
+  const referenceFile = process.env.BENCHMARK_REFERENCE_DOM;
+  if (referenceFile) {
+    const reference = JSON.parse(await readFile(referenceFile, 'utf8'));
+    for (const mode of ['ssg', 'ssr', 'csr'])
+      expect(snapshots[mode]).toEqual(reference.snapshots[mode]);
+  }
   await testInfo.attach('business-dom-parity', {
     body: JSON.stringify(
-      { initialBrowserRequests: counts, actions: modeActions, snapshots },
+      {
+        initialBrowserRequests: counts,
+        actions: modeActions,
+        snapshots,
+        ...(referenceFile ? { astroReferenceCompared: true } : {}),
+      },
       null,
       2,
     ),

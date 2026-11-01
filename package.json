@@ -9,12 +9,11 @@
     "packages/*"
   ],
   "scripts": {
-    "acceptance": "node tools/run-acceptance.mjs",
-    "acceptance:update-visual": "node tools/run-acceptance.mjs --update-visual",
+    "verify:stage": "node tools/verify-stage.mjs",
     "lint": "npm run build --workspace @nir3/fixtures && npm run lint --workspaces --if-present",
     "typecheck": "npm run build --workspace @nir3/fixtures && npm run typecheck --workspaces --if-present",
     "test": "npm run build --workspace @nir3/fixtures && npm run test --workspaces --if-present",
-    "build": "npm run build --workspace @nir3/contracts && npm run build --workspace @nir3/fixtures && npm run build --workspace @nir3/benchmark-shared && npm run build --workspace @nir3/styles && npm run build --workspace @nir3/test-kit && npm run build --workspace @nir3/benchmark-api && npm run build --workspace @nir3/astro && npm run build --workspace @nir3/react-vite",
+    "build": "npm run build --workspace @nir3/contracts && npm run build --workspace @nir3/fixtures && npm run build --workspace @nir3/benchmark-shared && npm run build --workspace @nir3/styles && npm run build --workspace @nir3/test-kit && npm run build --workspace @nir3/benchmark-api && npm run build --workspace @nir3/astro && npm run build --workspace @nir3/react-vite && npm run build --workspace @nir3/next",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "contracts:generate": "openapi-typescript packages/contracts/openapi.yaml -o packages/contracts/src/generated.ts",

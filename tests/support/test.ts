@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 
 export const test = base.extend({
-  page: async ({ page, baseURL }, use, testInfo) => {
+  page: async ({ page, baseURL, javaScriptEnabled }, use, testInfo) => {
     const allowedOrigin = new URL(baseURL!).origin;
     const requests: { url: string; type: string; status?: number | string }[] = [];
     const violations: string[] = [];
@@ -21,13 +21,21 @@ export const test = base.extend({
     page.on('requestfailed', (request) => {
       const failure = request.failure()?.errorText ?? 'unknown failure';
       const url = new URL(request.url());
+      const item = requests.findLast((item) => item.url === request.url());
+      const answered = typeof item?.status === 'number' && item.status < 400;
+      // Superseded showcase queries, and Next router payloads it stops reading after a successful response.
       const cancelledDataRequest =
         failure === 'net::ERR_ABORTED' &&
         url.origin === allowedOrigin &&
-        url.pathname.startsWith('/api/v1/showcases/');
-      if (!cancelledDataRequest) violations.push(`Resource failed: ${request.url()} (${failure})`);
-      const item = requests.findLast((item) => item.url === request.url());
-      if (item) item.status = cancelledDataRequest ? 'cancelled' : failure;
+        (url.pathname.startsWith('/api/v1/showcases/') ||
+          (url.searchParams.has('_rsc') && answered));
+      // With JavaScript disabled Chromium refuses script preloads instead of downloading them.
+      const blockedScript =
+        !javaScriptEnabled && failure === 'csp' && request.resourceType() === 'script';
+      if (!cancelledDataRequest && !blockedScript)
+        violations.push(`Resource failed: ${request.url()} (${failure})`);
+      if (item)
+        item.status = cancelledDataRequest ? 'cancelled' : blockedScript ? 'blocked' : failure;
     });
     page.on('pageerror', (error) => violations.push(`Page error: ${error.message}`));
     await use(page);

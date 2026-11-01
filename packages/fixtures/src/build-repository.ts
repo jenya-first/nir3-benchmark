@@ -1,6 +1,10 @@
-import { fixtureData } from '@nir3/fixtures';
-import type { ProductCard, ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
+import type { components } from '@nir3/contracts';
+import { fixtureData } from './data.js';
 
+type ProductCard = components['schemas']['ProductCard'];
+type ShowcasePageResponse = components['schemas']['ShowcasePageResponse'];
+
+// Build-time data access for statically generated pages; never imported by browser code.
 export function getBuildFixtureData(expectedDatasetVersion: string) {
   if (fixtureData.manifest.datasetVersion !== expectedDatasetVersion) {
     throw new Error(

@@ -8,7 +8,7 @@ import {
   serializeShowcaseQuery,
   ShowcaseQueryError,
 } from '@nir3/benchmark-shared/api/query';
-import { getBuildFixtureData } from '../src/lib/repository/build-repository.js';
+import { getBuildFixtureData } from '@nir3/fixtures';
 
 const baseOptions = {
   origin: 'http://api.benchmark.local',

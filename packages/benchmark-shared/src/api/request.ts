@@ -1,4 +1,4 @@
-import { BenchmarkApiError } from './errors.js';
+import { BenchmarkApiError } from './errors';
 
 export interface ApiRequestOptions {
   origin: string;

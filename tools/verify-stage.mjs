@@ -1,36 +1,81 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectBrowserEvidence } from './collect-acceptance-evidence.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
-const appIndex = process.argv.indexOf('--app');
-const app = appIndex === -1 ? 'astro' : process.argv[appIndex + 1];
-if (!['astro', 'react-vite'].includes(app)) throw new Error('Use --app astro or --app react-vite.');
-const isReact = app === 'react-vite';
-if (isReact && process.argv.includes('--update-visual'))
-  throw new Error('React acceptance must use the shared Astro visual references.');
-const artifactPath = `artifacts/acceptance/${isReact ? 'react-vite' : 'f05-f08'}`;
+// Each target differs only in its production topology, target-specific checks and browser suite.
+const targets = {
+  astro: {
+    composeFile: null,
+    referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
+    playwrightConfig: null,
+    comparesWithAstro: false,
+    checks: [
+      [
+        'render-modes',
+        'npm',
+        ['run', 'verify:render-modes'],
+        { ASTRO_ORIGIN: 'http://127.0.0.1:8080' },
+      ],
+      [
+        'performance-smoke',
+        'npm',
+        ['run', 'performance:smoke'],
+        { ASTRO_ORIGIN: 'http://127.0.0.1:8080' },
+      ],
+    ],
+  },
+  'react-vite': {
+    composeFile: 'infra/compose.react-vite.yaml',
+    referenceRoute: '/benchmark/rendering/csr',
+    playwrightConfig: 'apps/react-vite/playwright.config.ts',
+    comparesWithAstro: true,
+    checks: [
+      ['csr-http', 'node', ['tools/verify-react-csr.mjs']],
+      ['client-boundary', 'node', ['tools/verify-react-client.mjs']],
+    ],
+  },
+  next: {
+    composeFile: 'infra/compose.next.yaml',
+    referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
+    playwrightConfig: 'apps/next/playwright.config.ts',
+    comparesWithAstro: true,
+    checks: [['next-http', 'node', ['tools/verify-next.mjs']]],
+  },
+};
+const targetIndex = process.argv.indexOf('--target');
+const app = targetIndex === -1 ? undefined : process.argv[targetIndex + 1];
+const target = targets[app];
+if (!target) throw new Error(`Use --target ${Object.keys(targets).join('|')}.`);
+if (target.comparesWithAstro && process.argv.includes('--update-visual'))
+  throw new Error(`${app} acceptance must use the shared Astro visual references.`);
+const capture = (command, args) =>
+  execFileSync(command, args, { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+const testedCommit = capture('git', ['rev-parse', 'HEAD']).trim();
+const dirtyWorktree = capture('git', ['status', '--porcelain']).trim().length > 0;
+// Timestamp first, so lexical order of run directories is chronological.
+const runId = `${new Date()
+  .toISOString()
+  .replace(/[-:]/g, '')
+  .replace(/\.\d+Z$/, 'Z')}-${testedCommit.slice(0, 7)}${dirtyWorktree ? '-dirty' : ''}`;
+const acceptanceRoot = 'artifacts/acceptance';
+const artifactPath = `${acceptanceRoot}/${app}/${runId}`;
 const output = path.resolve(root, artifactPath);
 const composeFiles = [
   '-f',
   'infra/compose.yaml',
-  ...(isReact ? ['-f', 'infra/compose.react-vite.yaml'] : []),
+  ...(target.composeFile ? ['-f', target.composeFile] : []),
 ];
 const runnerImage = `nir3-acceptance:${app}`;
 await mkdir(output, { recursive: true });
 await mkdir(path.join(root, 'test-results'), { recursive: true });
 await mkdir(path.join(root, 'tests/__snapshots__'), { recursive: true });
-for (const file of ['playwright-results.json', 'api-requests.log', 'server-requests.log']) {
-  await rm(path.join(output, file), { force: true });
-}
 const checks = [];
 const sha = (value) => createHash('sha256').update(value).digest('hex');
-const capture = (command, args) =>
-  execFileSync(command, args, { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 const optionalCapture = (command, args) => {
   try {
     return capture(command, args).trim();
@@ -40,9 +85,10 @@ const optionalCapture = (command, args) => {
 };
 const environment = {
   app,
-  referenceRoute: isReact ? '/benchmark/rendering/csr' : '/benchmark/rendering/{ssg,ssr,csr}',
-  testedCommit: capture('git', ['rev-parse', 'HEAD']).trim(),
-  dirtyWorktree: capture('git', ['status', '--porcelain']).trim().length > 0,
+  runId,
+  referenceRoute: target.referenceRoute,
+  testedCommit,
+  dirtyWorktree,
   node: process.version,
   npm: capture(
     process.platform === 'win32' ? 'cmd.exe' : 'npm',
@@ -55,6 +101,7 @@ const environment = {
     astro: JSON.parse(await readFile('apps/astro/package.json', 'utf8')).dependencies,
     api: JSON.parse(await readFile('apps/benchmark-api/package.json', 'utf8')).dependencies,
     'react-vite': JSON.parse(await readFile('apps/react-vite/package.json', 'utf8')).dependencies,
+    next: JSON.parse(await readFile('apps/next/package.json', 'utf8')).dependencies,
   },
   docker: {
     engine: optionalCapture('docker', ['version', '--format', '{{.Server.Version}}']),
@@ -77,7 +124,7 @@ const environment = {
   },
   limitations: [
     'No OS-level egress enforcement; browser checks are passive origin/resource checks, and server API calls have an origin guard.',
-    ...(capture('git', ['status', '--porcelain']).trim()
+    ...(dirtyWorktree
       ? [
           'The tested HEAD has uncommitted changes; the source hash identifies the actual worktree, not a new immutable reference tag.',
         ]
@@ -132,9 +179,8 @@ const expectedChecks = [
   'unit-contract',
   'production-build',
   'compose',
-  ...(isReact
-    ? ['csr-http', 'client-boundary', 'astro-reference']
-    : ['render-modes', 'performance-smoke']),
+  ...target.checks.map(([name]) => name),
+  ...(target.comparesWithAstro ? ['astro-reference'] : []),
   'linux-runner-build',
   'linux-host-network',
   'linux-browser',
@@ -155,10 +201,9 @@ try {
     'compose',
     '-f',
     'infra/compose.yaml',
-    '-f',
-    'infra/compose.react-vite.yaml',
+    ...Object.values(targets).flatMap((item) => (item.composeFile ? ['-f', item.composeFile] : [])),
     'stop',
-    isReact ? 'astro' : 'react-vite',
+    ...Object.keys(targets).filter((name) => name !== app),
   ]);
   await run('compose', 'docker', ['compose', ...composeFiles, 'up', '-d', '--build', '--wait']);
   const images = [
@@ -176,39 +221,51 @@ try {
       platform: `${value.Os}/${value.Architecture}`,
     };
   });
-  if (isReact) {
-    await run('csr-http', 'node', ['tools/verify-react-csr.mjs'], { ACCEPTANCE_DIR: output });
-    await run('client-boundary', 'node', ['tools/verify-react-client.mjs'], {
-      ACCEPTANCE_DIR: output,
-    });
-    const reference = JSON.parse(
-      await readFile('artifacts/acceptance/f05-f08/business-dom-parity.json', 'utf8'),
-    );
-    const referenceEnvironment = JSON.parse(
-      await readFile('artifacts/acceptance/f05-f08/environment.json', 'utf8'),
-    );
-    const referenceChecks = JSON.parse(
-      await readFile('artifacts/acceptance/f05-f08/checks.json', 'utf8'),
-    );
-    if (
-      referenceEnvironment.failure ||
-      referenceChecks.some((check) => check.status !== 'passed') ||
-      referenceEnvironment.lockSha256 !== environment.lockSha256 ||
-      JSON.stringify(referenceEnvironment.baseline) !== JSON.stringify(environment.baseline) ||
-      referenceEnvironment.assetManifestSha256 !== environment.assetManifestSha256
-    )
+  for (const [name, command, args, extraEnv = {}] of target.checks)
+    await run(name, command, args, { ...extraEnv, ACCEPTANCE_DIR: output });
+  if (target.comparesWithAstro) {
+    const astroRuns = path.join(root, acceptanceRoot, 'astro');
+    const readRun = async (runDirectory, file) =>
+      JSON.parse(await readFile(path.join(astroRuns, runDirectory, file), 'utf8'));
+    let referenceRun;
+    const runDirectories = await readdir(astroRuns, { withFileTypes: true }).catch(() => []);
+    for (const entry of runDirectories
+      .filter((item) => item.isDirectory())
+      .map((item) => item.name)
+      .sort()
+      .reverse()) {
+      try {
+        const referenceEnvironment = await readRun(entry, 'environment.json');
+        const referenceChecks = await readRun(entry, 'checks.json');
+        if (
+          !referenceEnvironment.failure &&
+          referenceChecks.every((check) => check.status === 'passed') &&
+          referenceEnvironment.lockSha256 === environment.lockSha256 &&
+          JSON.stringify(referenceEnvironment.baseline) === JSON.stringify(environment.baseline) &&
+          referenceEnvironment.assetManifestSha256 === environment.assetManifestSha256
+        ) {
+          referenceRun = { runId: entry, environment: referenceEnvironment };
+          break;
+        }
+      } catch {
+        /* Incomplete runs have no evidence to compare against. */
+      }
+    }
+    if (!referenceRun)
       throw new Error(
-        'Run a passing Astro acceptance with the same lockfile/data/assets before React acceptance.',
+        `Run a passing Astro acceptance with the same lockfile/data/assets before ${app} acceptance.`,
       );
+    const reference = await readRun(referenceRun.runId, 'business-dom-parity.json');
     environment.astroReference = {
-      testedCommit: referenceEnvironment.testedCommit,
-      sourceSha256: referenceEnvironment.sourceSha256,
-      lockSha256: referenceEnvironment.lockSha256,
+      runId: referenceRun.runId,
+      testedCommit: referenceRun.environment.testedCommit,
+      sourceSha256: referenceRun.environment.sourceSha256,
+      lockSha256: referenceRun.environment.lockSha256,
     };
     checks.push({
       name: 'astro-reference',
       status: 'passed',
-      command: ['npm', 'run', 'acceptance', '--', '--app', 'astro'],
+      command: ['npm', 'run', 'verify:stage', '--', '--target', 'astro'],
       exitCode: 0,
     });
     await persist();
@@ -216,14 +273,6 @@ try {
       path.join(output, 'astro-business-dom-reference.json'),
       JSON.stringify(reference, null, 2),
     );
-  } else {
-    await run('render-modes', 'npm', ['run', 'verify:render-modes'], {
-      ASTRO_ORIGIN: 'http://127.0.0.1:8080',
-      ACCEPTANCE_DIR: output,
-    });
-    await run('performance-smoke', 'npm', ['run', 'performance:smoke'], {
-      ASTRO_ORIGIN: 'http://127.0.0.1:8080',
-    });
   }
   await run('linux-runner-build', 'docker', [
     'build',
@@ -270,7 +319,7 @@ try {
     `type=bind,source=${path.join(root, 'tests/__snapshots__')},target=/workspace/tests/__snapshots__`,
     '-e',
     `ACCEPTANCE_DIR=/workspace/${artifactPath}`,
-    ...(isReact
+    ...(target.comparesWithAstro
       ? [
           '-e',
           `BENCHMARK_REFERENCE_DOM=/workspace/${artifactPath}/astro-business-dom-reference.json`,
@@ -292,7 +341,7 @@ try {
     'npx',
     'playwright',
     'test',
-    ...(isReact ? ['--config', 'apps/react-vite/playwright.config.ts'] : []),
+    ...(target.playwrightConfig ? ['--config', target.playwrightConfig] : []),
   ]);
   await run('diff-check', 'git', ['diff', '--check']);
 } catch (error) {
@@ -355,16 +404,28 @@ try {
     .catch(() => null);
   const summary =
     [
-      `${app} acceptance: ${process.exitCode ? 'FAIL / incomplete' : 'PASS'}`,
-      `Tested HEAD: ${environment.testedCommit}; dirty worktree: ${environment.dirtyWorktree}`,
-      `Source SHA-256: ${environment.sourceSha256}`,
+      `# ${app} acceptance: ${process.exitCode ? 'FAIL / incomplete' : 'PASS'}`,
+      '',
+      `- Run: \`${runId}\``,
+      `- Tested HEAD: \`${environment.testedCommit}\`; dirty worktree: ${environment.dirtyWorktree}`,
+      `- Source SHA-256: \`${environment.sourceSha256}\``,
+      ...(environment.astroReference
+        ? [`- Astro reference run: \`${environment.astroReference.runId}\``]
+        : []),
+      ...(browserReport ? [`- Browser results: \`${JSON.stringify(browserReport.stats)}\``] : []),
+      '',
+      '## Checks',
+      '',
       ...checks.map(
-        (check) => `${check.status.toUpperCase()}: ${check.name} (exit ${check.exitCode ?? 'n/a'})`,
+        (check) =>
+          `- ${check.status.toUpperCase()}: ${check.name} (exit ${check.exitCode ?? 'n/a'})`,
       ),
-      ...(browserReport ? [`Browser results: ${JSON.stringify(browserReport.stats)}`] : []),
-      ...environment.limitations.map((limitation) => `Limitation: ${limitation}`),
-      ...(environment.failure ? [`Failure: ${environment.failure}`] : []),
+      '',
+      '## Limitations',
+      '',
+      ...environment.limitations.map((limitation) => `- ${limitation}`),
+      ...(environment.failure ? ['', '## Failure', '', environment.failure] : []),
     ].join('\n') + '\n';
-  await writeFile(path.join(output, 'summary.txt'), summary);
+  await writeFile(path.join(output, 'summary.md'), summary);
   console.log(summary);
 }

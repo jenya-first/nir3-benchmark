@@ -4,31 +4,31 @@
 
 The project compares frontend frameworks using a reconstructed oil-store interface, fixed local data and repeatable scenarios. It separates two experiments: framework-native implementations (A) and controlled rendering modes (B). Their results must be reported separately because they answer different questions.
 
-Implemented applications are Astro 7.3.8 and React + Vite 8.3.4. Both use React 19.3.0 and Node.js 24.21.0. Next.js, SvelteKit and Nuxt are the remaining participants. Each implementation is described in `docs/frameworks/`.
+Implemented applications are Astro 7.3.8, React + Vite 8.3.4 and Next.js 16.4.3. All of them use React 19.3.0 and Node.js 24.21.0. SvelteKit and Nuxt are the remaining participants. Each implementation is described in `docs/frameworks/`.
 
 ## Experiment A: framework-native implementations
 
 Each implementation uses the same pages, content, visual design and user scenarios, with rendering approaches appropriate to its framework.
 
-| Scenario | Canonical route                | Astro                                 | React + Vite |
-| -------- | ------------------------------ | ------------------------------------- | ------------ |
-| Home     | `/`                            | SSG, no application JavaScript        | CSR          |
-| Catalogs | `/catalogs`                    | SSG, no hydration                     | CSR          |
-| Showcase | `/showcases/motor-oils`        | SSR with progressive enhancement      | CSR          |
-| Product  | `/products/synthetic-oil-5w30` | SSR with purchase and gallery islands | CSR          |
+| Scenario | Canonical route                | Astro                                 | React + Vite | Next.js                                     |
+| -------- | ------------------------------ | ------------------------------------- | ------------ | ------------------------------------------- |
+| Home     | `/`                            | SSG, no application JavaScript        | CSR          | SSG, Server Components                      |
+| Catalogs | `/catalogs`                    | SSG, no hydration                     | CSR          | SSG, Server Components                      |
+| Showcase | `/showcases/motor-oils`        | SSR with progressive enhancement      | CSR          | SSR, Client Component filter form           |
+| Product  | `/products/synthetic-oil-5w30` | SSR with purchase and gallery islands | CSR          | SSR, gallery and purchase Client Components |
 
 The showcase supports filters, sorting and pagination; the URL query is the source of its state. Product interactions include gallery navigation, variant selection and a cart persisted in browser storage under `nir3-cart-v1`. Local interactions do not request API data.
 
 Initial data requests of the canonical pages, counted as server / browser endpoint requests:
 
-| Scenario | Astro | React + Vite |
-| -------- | ----- | ------------ |
-| Home     | 0 / 0 | 0 / 0        |
-| Catalogs | 0 / 0 | 0 / 1        |
-| Showcase | 1 / 0 | 0 / 1        |
-| Product  | 2 / 0 | 0 / 2        |
+| Scenario | Astro | React + Vite | Next.js |
+| -------- | ----- | ------------ | ------- |
+| Home     | 0 / 0 | 0 / 0        | 0 / 0   |
+| Catalogs | 0 / 0 | 0 / 1        | 0 / 0   |
+| Showcase | 1 / 0 | 0 / 1        | 1 / 0   |
+| Product  | 2 / 0 | 0 / 2        | 2 / 0   |
 
-Server-rendered implementations show the main content without JavaScript; the CSR implementation shows only its shell. Product and recommendation requests run in parallel in both implementations.
+Server-rendered implementations show the main content without JavaScript; the CSR implementation shows only its shell. Product and recommendation requests run in parallel in every implementation. Next.js client navigation additionally fetches the RSC payload of the target route; links never prefetch.
 
 ## Experiment B: controlled rendering modes
 
@@ -44,6 +44,7 @@ Within one framework, the rendering-mode routes use one component tree, the same
 | ------------ | ------------------------------------------ |
 | Astro        | `/benchmark/rendering/{ssg,ssr,csr}`       |
 | React + Vite | `/benchmark/rendering/csr` (CSR reference) |
+| Next.js      | `/benchmark/rendering/{ssg,ssr,csr}`       |
 
 Ready business DOM and the canonical action sequence are compared across modes and frameworks, excluding only predefined diagnostic attributes.
 
