@@ -62,6 +62,8 @@ The runner stops the other frontends, starts the requested production stack and 
 
 On Docker Desktop the Linux runner requires host networking enabled to reach the published `127.0.0.1:8080` origin. The runner verifies this prerequisite.
 
+Production services and the browser run on separate CPU sets with memory limits; the default layout needs a Docker VM with 8 CPUs and at least 6 GB of memory. See resource isolation in [docs/PROJECT.md](docs/PROJECT.md) for the layout, the `BENCH_*_CPUSET` and `BENCH_*_MEMORY` overrides and the run conditions.
+
 Intentional creation or update of the visual references is followed by a separate verification run:
 
 ```bash

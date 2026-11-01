@@ -102,6 +102,21 @@ The primary browser environment is pinned in the test Docker image. Visual check
 
 Acceptance records exact package/runtime/browser versions, source/lock/data/asset/CSS/visual hashes, production image identities, browser and server API counts and correctness checks. Cold full navigations record Resource Timing `transferSize`, `encodedBodySize` and `decodedBodySize` through readiness and loading of all visible and lazy images, with the Chromium HTTP cache cleared before each navigation. These single-run values describe transferred resources; they are not statistical performance results.
 
+### Resource isolation
+
+Server processes and the browser run on separate CPUs of the Docker VM, so server rendering and browser work do not compete for the same cores. The layout assumes a VM with 8 CPUs and at least 6 GB of memory:
+
+| Process                        | CPUs | Memory limit |
+| ------------------------------ | ---- | ------------ |
+| Reverse proxy and asset server | 0    | 256 MB each  |
+| Benchmark API                  | 1    | 512 MB       |
+| Frontend application           | 2–3  | 1 GB         |
+| Browser (Linux runner)         | 4–7  | —            |
+
+Compose sets the CPU sets and memory limits for every stack; the acceptance runner starts the browser with the browser CPU set, records the actual layout, the host and the Docker VM in `environment.json`, and fails if a running service has no limits. On a machine with a different VM size the layout is changed with `BENCH_PROXY_CPUSET`, `BENCH_API_CPUSET`, `BENCH_FRONTEND_CPUSET`, `BENCH_BROWSER_CPUSET` and the matching `BENCH_*_MEMORY` variables; the recorded layout then identifies the conditions of the run.
+
+Runs are comparable only under the same conditions: one frontend stack at a time, the host on mains power with a fixed power plan, and no other containers or heavy applications running. The rest of the Docker VM, including the Docker daemon, is not pinned.
+
 Every implementation marks the page title (`elementtiming="nir3-title"`) and the main image or first card image (`elementtiming="nir3-media"`) of the canonical pages, experiment B and the islands series. The browser Element Timing API reports when these business elements are painted, independently of loading UI or skeletons.
 
 The benchmark checks application behavior and comparable experiment conditions. It does not establish general production readiness. Network checks observe actual browser traffic, and server API adapters restrict requests to their configured origin; there is no operating-system-level egress isolation. A complete comparison additionally requires collecting measurements under one protocol.

@@ -1,6 +1,7 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectBrowserEvidence } from './collect-acceptance-evidence.mjs';
@@ -85,6 +86,8 @@ const composeFiles = [
   ...(target.composeFile ? ['-f', target.composeFile] : []),
 ];
 const runnerImage = `nir3-acceptance:${app}`;
+// The browser runs on CPUs that the production services do not use (see infra/compose.yaml).
+const browserCpuset = process.env.BENCH_BROWSER_CPUSET ?? '4-7';
 await mkdir(output, { recursive: true });
 await mkdir(path.join(root, 'test-results'), { recursive: true });
 await mkdir(path.join(root, 'tests/__snapshots__'), { recursive: true });
@@ -120,7 +123,20 @@ const environment = {
     sveltekit: JSON.parse(await readFile('apps/sveltekit/package.json', 'utf8')).devDependencies,
     nuxt: JSON.parse(await readFile('apps/nuxt/package.json', 'utf8')).dependencies,
   },
+  host: {
+    platform: `${os.platform()} ${os.release()}`,
+    cpu: os.cpus()[0]?.model.trim(),
+    logicalCpus: os.cpus().length,
+    memoryBytes: os.totalmem(),
+  },
   docker: {
+    vm: JSON.parse(
+      optionalCapture('docker', [
+        'info',
+        '--format',
+        '{"cpus":{{.NCPU}},"memoryBytes":{{.MemTotal}},"os":"{{.OperatingSystem}}","kernel":"{{.KernelVersion}}"}',
+      ]) ?? 'null',
+    ),
     engine: optionalCapture('docker', ['version', '--format', '{{.Server.Version}}']),
     compose: optionalCapture('docker', ['compose', 'version', '--short']),
   },
@@ -223,6 +239,28 @@ try {
     ...Object.keys(targets).filter((name) => name !== app),
   ]);
   await run('compose', 'docker', ['compose', ...composeFiles, 'up', '-d', '--build', '--wait']);
+  // Every running service must have its CPU set and memory limit; containers created before the
+  // limits existed would silently share CPUs with the browser.
+  environment.resourceLayout = capture('docker', ['compose', ...composeFiles, 'ps', '-q'])
+    .trim()
+    .split(/\r?\n/)
+    .map((id) => {
+      const value = JSON.parse(capture('docker', ['inspect', id]))[0];
+      return {
+        service: value.Config.Labels['com.docker.compose.service'],
+        cpuset: value.HostConfig.CpusetCpus,
+        memoryBytes: value.HostConfig.Memory,
+      };
+    })
+    .sort((left, right) => left.service.localeCompare(right.service));
+  environment.resourceLayout.push({ service: 'browser', cpuset: browserCpuset, memoryBytes: 0 });
+  const unlimited = environment.resourceLayout.filter(
+    (item) => item.service !== 'browser' && (!item.cpuset || !item.memoryBytes),
+  );
+  if (unlimited.length > 0)
+    throw new Error(
+      `Services without CPU set or memory limit: ${unlimited.map((item) => item.service).join(', ')}`,
+    );
   const images = [
     `nir3-benchmark-${app}:latest`,
     'nir3-benchmark-benchmark-api:latest',
@@ -328,6 +366,8 @@ try {
     '--network',
     'host',
     '--ipc=host',
+    '--cpuset-cpus',
+    browserCpuset,
     '--mount',
     `type=bind,source=${output},target=/workspace/${artifactPath}`,
     '--mount',

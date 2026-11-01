@@ -2,6 +2,8 @@ services:
   astro:
     profiles: ['astro-reference']
   nuxt:
+    cpuset: '${BENCH_FRONTEND_CPUSET:-2-3}'
+    mem_limit: ${BENCH_FRONTEND_MEMORY:-1g}
     build:
       context: ..
       dockerfile: apps/nuxt/Dockerfile

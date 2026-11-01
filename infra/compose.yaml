@@ -1,7 +1,11 @@
 name: nir3-benchmark
 
+# Resource layout of the Docker VM: proxy and assets on CPU 0, the API on CPU 1, the frontend on
+# CPUs 2-3; CPUs 4-7 stay free for the browser. Override with BENCH_*_CPUSET and BENCH_*_MEMORY.
 services:
   benchmark-api:
+    cpuset: '${BENCH_API_CPUSET:-1}'
+    mem_limit: ${BENCH_API_MEMORY:-512m}
     build:
       context: ..
       dockerfile: apps/benchmark-api/Dockerfile
@@ -24,6 +28,8 @@ services:
       retries: 10
 
   astro:
+    cpuset: '${BENCH_FRONTEND_CPUSET:-2-3}'
+    mem_limit: ${BENCH_FRONTEND_MEMORY:-1g}
     build:
       context: ..
       dockerfile: apps/astro/Dockerfile
@@ -53,6 +59,8 @@ services:
       retries: 10
 
   asset-server:
+    cpuset: '${BENCH_PROXY_CPUSET:-0}'
+    mem_limit: ${BENCH_PROXY_MEMORY:-256m}
     build:
       context: ..
       dockerfile: infra/assets.Dockerfile
@@ -63,6 +71,8 @@ services:
       retries: 10
 
   reverse-proxy:
+    cpuset: '${BENCH_PROXY_CPUSET:-0}'
+    mem_limit: ${BENCH_PROXY_MEMORY:-256m}
     image: nginx:1.27.5-alpine
     ports:
       - '8080:80'
