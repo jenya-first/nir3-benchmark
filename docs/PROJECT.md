@@ -4,31 +4,31 @@
 
 The project compares frontend frameworks using a reconstructed oil-store interface, fixed local data and repeatable scenarios. It separates two experiments: framework-native implementations (A) and controlled rendering modes (B). Their results must be reported separately because they answer different questions.
 
-Implemented applications are Astro 7.3.8, React + Vite 8.3.4 and Next.js 16.4.3, all with React 19.3.0, and SvelteKit 3.1.1 with Svelte 5.57.3. All of them run on Node.js 24.21.0. Nuxt is the remaining participant. Each implementation is described in `docs/frameworks/`.
+Implemented applications are Astro 7.3.8, React + Vite 8.3.5 and Next.js 16.4.3, all with React 19.3.0, SvelteKit 3.1.1 with Svelte 5.57.3, and Nuxt 4.6.3 with Vue 3.5.44. All of them run on Node.js 24.21.0. Each implementation is described in `docs/frameworks/`.
 
 ## Experiment A: framework-native implementations
 
 Each implementation uses the same pages, content, visual design and user scenarios, with rendering approaches appropriate to its framework.
 
-| Scenario | Canonical route                | Astro                                 | React + Vite | Next.js                                     | SvelteKit             |
-| -------- | ------------------------------ | ------------------------------------- | ------------ | ------------------------------------------- | --------------------- |
-| Home     | `/`                            | SSG, no application JavaScript        | CSR          | SSG, Server Components                      | Prerendered, hydrated |
-| Catalogs | `/catalogs`                    | SSG, no hydration                     | CSR          | SSG, Server Components                      | Prerendered, hydrated |
-| Showcase | `/showcases/motor-oils`        | SSR with progressive enhancement      | CSR          | SSR, Client Component filter form           | SSR, hydrated         |
-| Product  | `/products/synthetic-oil-5w30` | SSR with purchase and gallery islands | CSR          | SSR, gallery and purchase Client Components | SSR, hydrated         |
+| Scenario | Canonical route                | Astro                                 | React + Vite | Next.js                                     | SvelteKit             | Nuxt                  |
+| -------- | ------------------------------ | ------------------------------------- | ------------ | ------------------------------------------- | --------------------- | --------------------- |
+| Home     | `/`                            | SSG, no application JavaScript        | CSR          | SSG, Server Components                      | Prerendered, hydrated | Prerendered, hydrated |
+| Catalogs | `/catalogs`                    | SSG, no hydration                     | CSR          | SSG, Server Components                      | Prerendered, hydrated | Prerendered, hydrated |
+| Showcase | `/showcases/motor-oils`        | SSR with progressive enhancement      | CSR          | SSR, Client Component filter form           | SSR, hydrated         | SSR, hydrated         |
+| Product  | `/products/synthetic-oil-5w30` | SSR with purchase and gallery islands | CSR          | SSR, gallery and purchase Client Components | SSR, hydrated         | SSR, hydrated         |
 
 The showcase supports filters, sorting and pagination; the URL query is the source of its state. Product interactions include gallery navigation, variant selection and a cart persisted in browser storage under `nir3-cart-v1`. Local interactions do not request API data.
 
 Initial data requests of the canonical pages, counted as server / browser endpoint requests:
 
-| Scenario | Astro | React + Vite | Next.js | SvelteKit |
-| -------- | ----- | ------------ | ------- | --------- |
-| Home     | 0 / 0 | 0 / 0        | 0 / 0   | 0 / 0     |
-| Catalogs | 0 / 0 | 0 / 1        | 0 / 0   | 0 / 0     |
-| Showcase | 1 / 0 | 0 / 1        | 1 / 0   | 1 / 0     |
-| Product  | 2 / 0 | 0 / 2        | 2 / 0   | 2 / 0     |
+| Scenario | Astro | React + Vite | Next.js | SvelteKit | Nuxt  |
+| -------- | ----- | ------------ | ------- | --------- | ----- |
+| Home     | 0 / 0 | 0 / 0        | 0 / 0   | 0 / 0     | 0 / 0 |
+| Catalogs | 0 / 0 | 0 / 1        | 0 / 0   | 0 / 0     | 0 / 0 |
+| Showcase | 1 / 0 | 0 / 1        | 1 / 0   | 1 / 0     | 1 / 0 |
+| Product  | 2 / 0 | 0 / 2        | 2 / 0   | 2 / 0     | 2 / 0 |
 
-Server-rendered implementations show the main content without JavaScript; the CSR implementation shows only its shell. Product and recommendation requests run in parallel in every implementation. Client navigation in Next.js fetches the RSC payload of the target route, in SvelteKit its route data; links never prefetch.
+Server-rendered implementations show the main content without JavaScript; the CSR implementation shows only its shell. Product and recommendation requests run in parallel in every implementation. Client navigation in Next.js fetches the RSC payload of the target route, in SvelteKit its route data, in Nuxt the page payload of prerendered routes or the API data of request-time routes; links never prefetch.
 
 ## Experiment B: controlled rendering modes
 
@@ -46,6 +46,7 @@ Within one framework, the rendering-mode routes use one component tree, the same
 | React + Vite | `/benchmark/rendering/csr` (CSR reference) |
 | Next.js      | `/benchmark/rendering/{ssg,ssr,csr}`       |
 | SvelteKit    | `/benchmark/rendering/{ssg,ssr,csr}`       |
+| Nuxt         | `/benchmark/rendering/{ssg,ssr,csr}`       |
 
 Ready business DOM and the canonical action sequence are compared across modes and frameworks, excluding only predefined diagnostic attributes; adjacent text nodes are compared as one text run.
 
@@ -53,21 +54,23 @@ Ready business DOM and the canonical action sequence are compared across modes a
 
 A separate series examines how the cost of making a page interactive depends on the number of independent interactive zones. It is not part of experiments A or B.
 
-`/benchmark/islands/{count}-{load}` renders the first `count` products of `motor-oils` (`price-asc`) as cards; each card contains one interactive zone, a favorites toggle stored in browser storage under `nir3-favorites-v1`. The page requests the showcase with the API delay override `delay=0`, so the configured API delay does not affect the series.
+`/benchmark/islands/{count}-{load}` and `/benchmark/islands/{count}-{load}-idle` render the first `count` products of `motor-oils` (`price-asc`) as cards; each card contains one interactive zone, a favorites toggle stored in browser storage under `nir3-favorites-v1`. The page requests the showcase with the API delay override `delay=0`, so the configured API delay does not affect the series.
 
 | Parameter | Values                   | Meaning                                |
 | --------- | ------------------------ | -------------------------------------- |
 | `count`   | 1, 6, 24, 48             | Number of interactive zones            |
 | `load`    | `none`, `light`, `heavy` | 0, 1 000 or 10 000 work units per zone |
+| `-idle`   | suffix present or absent | Zones hydrate when the browser is idle |
 
-A work unit is a fixed number of integer operations executed synchronously while a zone renders in the browser, during hydration or client rendering. It never runs during server rendering and does not change the rendered output. Zones are disabled until they mount; each mounted zone sets `data-ready` and records the `nir3:island-ready` performance mark.
+A work unit is a fixed number of integer operations executed synchronously while a zone renders in the browser, during hydration or client rendering. It never runs during server rendering and does not change the rendered output. Without the suffix, zones hydrate on load. The idle variants use the framework's lazy hydration and exist only where the framework has it: Astro (`client:idle`) and Nuxt (`hydrate-on-idle`). Zones are disabled until they mount; each mounted zone sets `data-ready` and records the `nir3:island-ready` performance mark.
 
 | Framework    | Rendering | Interactive zones                                                                    |
 | ------------ | --------- | ------------------------------------------------------------------------------------ |
-| Astro        | SSR       | One `client:load` island per card: `count` independent hydration roots               |
+| Astro        | SSR       | One `client:load` (`-idle`: `client:idle`) island per card: `count` hydration roots  |
 | React + Vite | CSR       | Components of the single client application                                          |
 | Next.js      | SSR       | One Client Component per card inside one hydrated tree; card links are plain anchors |
 | SvelteKit    | SSR       | One component per card inside the hydrated page                                      |
+| Nuxt         | SSR       | One component per card inside the hydrated page; `-idle` uses `hydrate-on-idle`      |
 
 ## Shared implementation and topology
 
@@ -101,4 +104,4 @@ Acceptance records exact package/runtime/browser versions, source/lock/data/asse
 
 Every implementation marks the page title (`elementtiming="nir3-title"`) and the main image or first card image (`elementtiming="nir3-media"`) of the canonical pages, experiment B and the islands series. The browser Element Timing API reports when these business elements are painted, independently of loading UI or skeletons.
 
-The benchmark checks application behavior and comparable experiment conditions. It does not establish general production readiness. Network checks observe actual browser traffic, and server API adapters restrict requests to their configured origin; there is no operating-system-level egress isolation. A complete comparison additionally requires implementing the remaining frameworks and collecting measurements under one protocol.
+The benchmark checks application behavior and comparable experiment conditions. It does not establish general production readiness. Network checks observe actual browser traffic, and server API adapters restrict requests to their configured origin; there is no operating-system-level egress isolation. A complete comparison additionally requires collecting measurements under one protocol.

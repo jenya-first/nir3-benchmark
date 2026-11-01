@@ -5,7 +5,7 @@ React + Vite is the client-side rendering baseline. The production HTML is an em
 ## Versions
 
 - React 19.3.0, React DOM 19.3.0;
-- Vite 8.3.4;
+- Vite 8.3.5;
 - React Router 8.4.0 in declarative mode;
 - Node.js 24.21.0 for the build.
 
@@ -55,7 +55,7 @@ HTTP compression is off, frontend proxy buffering uses the Nginx default, API bu
 Start the production stack with React instead of the current frontend:
 
 ```bash
-docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml -f infra/compose.sveltekit.yaml stop astro next sveltekit
+docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml -f infra/compose.sveltekit.yaml -f infra/compose.nuxt.yaml stop astro next sveltekit nuxt
 docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml up -d --build --wait
 ```
 

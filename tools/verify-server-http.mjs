@@ -22,6 +22,16 @@ const targets = {
     requestTimeCacheControl: null,
     browserBundle: 'apps/sveltekit/build/client/_app/immutable',
   },
+  nuxt: {
+    composeFile: 'infra/compose.nuxt.yaml',
+    // Nitro serves prerendered routes as public files written by the build.
+    prerendered: (route) =>
+      access(`apps/nuxt/.output/public${route === '/' ? '' : route}/index.html`)
+        .then(() => true)
+        .catch(() => false),
+    requestTimeCacheControl: null,
+    browserBundle: 'apps/nuxt/.output/public/_nuxt',
+  },
 };
 const targetIndex = process.argv.indexOf('--target');
 const app = targetIndex === -1 ? undefined : process.argv[targetIndex + 1];

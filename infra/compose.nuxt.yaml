@@ -1,0 +1,38 @@
+services:
+  astro:
+    profiles: ['astro-reference']
+  nuxt:
+    build:
+      context: ..
+      dockerfile: apps/nuxt/Dockerfile
+      args:
+        NUXT_PUBLIC_API_ORIGIN: /api
+        BENCH_DATASET_VERSION: 1.0.1
+    environment:
+      NUXT_API_INTERNAL_ORIGIN: http://benchmark-api:4100
+      NUXT_PUBLIC_DATASET_VERSION: 1.0.1
+      NUXT_API_TIMEOUT_MS: 3000
+    depends_on:
+      benchmark-api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  reverse-proxy:
+    environment:
+      FRONTEND_UPSTREAM: nuxt:3000
+    depends_on: !override
+      nuxt:
+        condition: service_healthy
+      asset-server:
+        condition: service_healthy
+      benchmark-api:
+        condition: service_healthy

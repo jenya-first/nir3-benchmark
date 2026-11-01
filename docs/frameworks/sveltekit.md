@@ -5,7 +5,7 @@ SvelteKit renders every page on the server or at build time and hydrates the who
 ## Versions
 
 - SvelteKit 3.1.1, Svelte 5.57.3;
-- `@sveltejs/adapter-node` 6.0.1, `@sveltejs/vite-plugin-svelte` 7.3.1, Vite 8.3.4;
+- `@sveltejs/adapter-node` 6.0.1, `@sveltejs/vite-plugin-svelte` 7.3.1, Vite 8.3.5;
 - Node.js 24.21.0.
 
 The configuration lives in `vite.config.ts` (`sveltekit({ ... })`). `adapter-node` runs with `precompress: false`; version polling is off (`version.pollInterval: 0`); prerendering does not crawl links (`prerender.crawl: false`), so exactly the routes that opt in are prerendered. All packages, including workspace packages, are development dependencies: the build bundles them, and the production server needs no `node_modules`. Application modules are imported through `#lib` (`package.json` `imports`).
@@ -68,7 +68,7 @@ Environment variables are declared in `src/env.ts` and read through `$app/env/pr
 Start the production stack with SvelteKit instead of the current frontend:
 
 ```bash
-docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml -f infra/compose.sveltekit.yaml stop astro react-vite next
+docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml -f infra/compose.sveltekit.yaml -f infra/compose.nuxt.yaml stop astro react-vite next nuxt
 docker compose -f infra/compose.yaml -f infra/compose.sveltekit.yaml up -d --build --wait
 ```
 

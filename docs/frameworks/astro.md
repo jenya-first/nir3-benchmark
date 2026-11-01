@@ -36,7 +36,7 @@ CSR here is a React application hosted by an Astro page; Astro components do not
 
 ## Islands series
 
-`/benchmark/islands/[variant]` is rendered on request (`prerender = false`) with one server API request using `delay=0`. Cards are static Astro markup; each card contains one `IslandAction` React island with `client:load`, so the page has one independent hydration root per zone. Unknown variants return 404.
+`/benchmark/islands/[variant]` is rendered on request (`prerender = false`) with one server API request using `delay=0`. Cards are static Astro markup; each card contains one `IslandAction` React island, so the page has one independent hydration root per zone. Zones use `client:load`; the `{count}-{load}-idle` variants use `client:idle`, which hydrates them once the browser is idle. Unknown variants return 404.
 
 ## Data access and environment
 

@@ -13,7 +13,7 @@
     "lint": "npm run build --workspace @nir3/fixtures && npm run lint --workspaces --if-present",
     "typecheck": "npm run build --workspace @nir3/fixtures && npm run typecheck --workspaces --if-present",
     "test": "npm run build --workspace @nir3/fixtures && npm run test --workspaces --if-present",
-    "build": "npm run build --workspace @nir3/contracts && npm run build --workspace @nir3/fixtures && npm run build --workspace @nir3/benchmark-shared && npm run build --workspace @nir3/styles && npm run build --workspace @nir3/test-kit && npm run build --workspace @nir3/benchmark-api && npm run build --workspace @nir3/astro && npm run build --workspace @nir3/react-vite && npm run build --workspace @nir3/next && npm run build --workspace @nir3/sveltekit",
+    "build": "npm run build --workspace @nir3/contracts && npm run build --workspace @nir3/fixtures && npm run build --workspace @nir3/benchmark-shared && npm run build --workspace @nir3/styles && npm run build --workspace @nir3/test-kit && npm run build --workspace @nir3/benchmark-api && npm run build --workspace @nir3/astro && npm run build --workspace @nir3/react-vite && npm run build --workspace @nir3/next && npm run build --workspace @nir3/sveltekit && npm run build --workspace @nir3/nuxt",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "contracts:generate": "npm run generate --workspace @nir3/contracts",
@@ -42,7 +42,7 @@
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-svelte": "4.1.1",
     "sharp": "0.35.5",
-    "tsx": "4.20.0",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
     "yaml": "2.9.1"
   }

@@ -12,6 +12,8 @@ dist
 .svelte-kit
 **/.svelte-kit
 apps/sveltekit/build
+**/.nuxt
+**/.output
 coverage
 **/coverage
 test-results

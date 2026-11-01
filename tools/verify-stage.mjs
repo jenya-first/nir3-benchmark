@@ -53,6 +53,13 @@ const targets = {
     comparesWithAstro: true,
     checks: [['sveltekit-http', 'node', ['tools/verify-server-http.mjs', '--target', 'sveltekit']]],
   },
+  nuxt: {
+    composeFile: 'infra/compose.nuxt.yaml',
+    referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
+    playwrightConfig: 'apps/nuxt/playwright.config.ts',
+    comparesWithAstro: true,
+    checks: [['nuxt-http', 'node', ['tools/verify-server-http.mjs', '--target', 'nuxt']]],
+  },
 };
 const targetIndex = process.argv.indexOf('--target');
 const app = targetIndex === -1 ? undefined : process.argv[targetIndex + 1];
@@ -111,6 +118,7 @@ const environment = {
     next: JSON.parse(await readFile('apps/next/package.json', 'utf8')).dependencies,
     // The SvelteKit build bundles all of its packages, so they are development dependencies.
     sveltekit: JSON.parse(await readFile('apps/sveltekit/package.json', 'utf8')).devDependencies,
+    nuxt: JSON.parse(await readFile('apps/nuxt/package.json', 'utf8')).dependencies,
   },
   docker: {
     engine: optionalCapture('docker', ['version', '--format', '{{.Server.Version}}']),

@@ -24,14 +24,18 @@ test('neutral modules work without Astro runtime or fixture imports', () => {
 });
 
 test('island variants, controlled work and favorites are deterministic', () => {
-  assert.equal(islandVariants.length, 12);
+  assert.equal(islandVariants.length, 24);
   assert.deepEqual(findIslandVariant('24-heavy'), {
     slug: '24-heavy',
     count: 24,
     load: 'heavy',
     workUnits: 10_000,
+    hydration: 'eager',
   });
   assert.equal(findIslandVariant('5-light'), undefined);
+  // Lazy hydration variants exist only for implementations that declare support for them.
+  assert.equal(findIslandVariant('6-light-idle'), undefined);
+  assert.equal(findIslandVariant('6-light-idle', ['eager', 'idle'])?.hydration, 'idle');
   assert.equal(runWorkUnits(2), runWorkUnits(2));
   assert.notEqual(runWorkUnits(1), runWorkUnits(2));
   assert.deepEqual(toggleFavorite(toggleFavorite([], 7), 3), [3, 7]);

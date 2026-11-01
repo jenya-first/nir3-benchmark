@@ -1,0 +1,27 @@
+{
+  "name": "@nir3/nuxt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "start": "node .output/server/index.mjs",
+    "lint": "nuxt typecheck",
+    "typecheck": "nuxt typecheck",
+    "build": "nuxt build",
+    "test:browser": "playwright test --config playwright.config.ts"
+  },
+  "dependencies": {
+    "@nir3/benchmark-shared": "0.1.0",
+    "@nir3/fixtures": "0.1.0",
+    "@nir3/styles": "0.1.0",
+    "nuxt": "4.6.3",
+    "vue": "3.5.44",
+    "vue-router": "5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.14"
+  }
+}

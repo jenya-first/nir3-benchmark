@@ -5,24 +5,38 @@ export const islandCounts = [1, 6, 24, 48] as const;
 export const islandLoads = { none: 0, light: 1_000, heavy: 10_000 } as const;
 export type IslandLoad = keyof typeof islandLoads;
 
+// `eager` hydrates every zone on load; `idle` defers it until the browser is idle (lazy hydration,
+// only where the framework has it).
+export const islandHydrations = ['eager', 'idle'] as const;
+export type IslandHydration = (typeof islandHydrations)[number];
+
 export interface IslandVariant {
   slug: string;
   count: (typeof islandCounts)[number];
   load: IslandLoad;
   workUnits: number;
+  hydration: IslandHydration;
 }
 
-export const islandVariants: IslandVariant[] = islandCounts.flatMap((count) =>
-  (Object.keys(islandLoads) as IslandLoad[]).map((load) => ({
-    slug: `${count}-${load}`,
-    count,
-    load,
-    workUnits: islandLoads[load],
-  })),
+export const islandVariants: IslandVariant[] = islandHydrations.flatMap((hydration) =>
+  islandCounts.flatMap((count) =>
+    (Object.keys(islandLoads) as IslandLoad[]).map((load) => ({
+      slug: hydration === 'eager' ? `${count}-${load}` : `${count}-${load}-${hydration}`,
+      count,
+      load,
+      workUnits: islandLoads[load],
+      hydration,
+    })),
+  ),
 );
 
-export function findIslandVariant(slug: string): IslandVariant | undefined {
-  return islandVariants.find((variant) => variant.slug === slug);
+export function findIslandVariant(
+  slug: string,
+  supported: readonly IslandHydration[] = ['eager'],
+): IslandVariant | undefined {
+  return islandVariants.find(
+    (variant) => variant.slug === slug && supported.includes(variant.hydration),
+  );
 }
 
 // Data for the series comes from the showcase without the configured API delay.

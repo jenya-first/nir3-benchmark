@@ -74,7 +74,7 @@ Server requests go through the shared API client with a Next adapter in `src/lib
 Start the production stack with Next instead of the current frontend:
 
 ```bash
-docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml -f infra/compose.sveltekit.yaml stop astro react-vite sveltekit
+docker compose -f infra/compose.yaml -f infra/compose.react-vite.yaml -f infra/compose.next.yaml -f infra/compose.sveltekit.yaml -f infra/compose.nuxt.yaml stop astro react-vite sveltekit nuxt
 docker compose -f infra/compose.yaml -f infra/compose.next.yaml up -d --build --wait
 ```
 

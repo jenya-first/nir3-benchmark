@@ -12,3 +12,5 @@ artifacts/
 apps/next/next-env.d.ts
 **/.svelte-kit/
 apps/sveltekit/build/
+**/.nuxt/
+**/.output/

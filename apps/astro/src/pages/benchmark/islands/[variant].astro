@@ -10,7 +10,7 @@ import '@nir3/styles/showcase.css';
 import '@nir3/styles/islands.css';
 
 export const prerender = false;
-const variant = findIslandVariant(Astro.params.variant ?? '');
+const variant = findIslandVariant(Astro.params.variant ?? '', ['eager', 'idle']);
 let data: ShowcasePageResponse | null = null;
 if (!variant) Astro.response.status = 404;
 else
@@ -36,6 +36,7 @@ else
         data-testid="islands-page"
         data-island-count={variant.count}
         data-island-load={variant.load}
+        data-island-hydration={variant.hydration}
       >
         <header class="islands-page__header">
           <div>
@@ -69,7 +70,11 @@ else
                   <a href={`/products/${product.slug}`}>{product.title}</a>
                 </h2>
                 <p class="product-card__price">от {formatRubles(product.minPrice.amountMinor)}</p>
-                <IslandAction productId={product.id} workUnits={variant.workUnits} client:load />
+                {variant.hydration === 'idle' ? (
+                  <IslandAction productId={product.id} workUnits={variant.workUnits} client:idle />
+                ) : (
+                  <IslandAction productId={product.id} workUnits={variant.workUnits} client:load />
+                )}
               </div>
             </article>
           ))}
