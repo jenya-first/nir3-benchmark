@@ -7,6 +7,7 @@ export const routes = {
   product: '/products/synthetic-oil-5w30',
   auxiliaryProduct: '/products/mag-endurance-plus-5w30-api-ck-4-acea-e6-e9-5',
 } as const;
+export const islandRoute = (variant: string) => `/benchmark/islands/${variant}`;
 export const selectors = {
   cards: '[data-testid="product-card"]',
   modeCards: '[data-testid="mode-product-card"]',
@@ -15,6 +16,8 @@ export const selectors = {
   quantity: '[data-testid="cart-quantity"]',
   variants: '[data-testid="variant-option"]',
   apply: 'button[type="submit"]',
+  islandCards: '[data-testid="island-card"]',
+  readyIslands: '[data-testid="island-action"][data-ready="true"]',
 } as const;
 export const modeActions = [
   'premium',
@@ -86,7 +89,7 @@ export async function applyModeAction(page: Page, action: (typeof modeActions)[n
 export async function businessDom(page: Page) {
   return page.locator(selectors.modeApp).evaluate((root) => {
     // Only diagnostics are excluded; cards, prices, filters, classes and content stay.
-    const excluded = new Set(['data-testid', 'data-render-mode', 'data-ready']);
+    const excluded = new Set(['data-testid', 'data-render-mode', 'data-ready', 'elementtiming']);
     function visit(node: Node): unknown {
       if (node.nodeType === Node.TEXT_NODE)
         return node.textContent?.replace(/\s+/g, ' ').trim() || null;
@@ -138,4 +141,19 @@ export async function waitForImages(page: Page) {
         ),
     )
     .toBe(true);
+}
+
+// Element Timing entries are not in the performance timeline; a buffered observer returns them.
+export async function elementTimingIdentifiers(page: Page): Promise<string[]> {
+  return page.evaluate(
+    () =>
+      new Promise<string[]>((resolve) => {
+        const identifiers: string[] = [];
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries())
+            identifiers.push((entry as PerformanceEntry & { identifier: string }).identifier);
+        }).observe({ type: 'element', buffered: true });
+        setTimeout(() => resolve(identifiers), 100);
+      }),
+  );
 }

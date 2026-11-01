@@ -31,6 +31,10 @@ UI components are local to the application and use shared styles and business lo
 
 `/benchmark/rendering/csr` is the CSR reference for experiment B. It is a local port of the Astro `ShowcaseModeApp` with the same business DOM, controls, skeleton, canonical input and actions, and uses the shared mode styles. Its initial HTML is the empty Vite shell, followed by the skeleton and one browser request for 24 products. Direct entry with a query is normalized to the canonical input; subsequent actions use history. The B component is separate from the experiment A showcase UI.
 
+## Islands series
+
+`/benchmark/islands/:variant` shows a loading UI, requests the showcase from the browser with `delay=0` and renders the cards and their `IslandAction` components as part of the single client application. The islands styles are included in the application CSS bundle.
+
 ## Environment
 
 | Variable               | Production value |

@@ -4,7 +4,13 @@ import { formatRubles } from '@nir3/benchmark-shared/money';
 
 const badgeLabels = { standard: 'Стандарт', improved: 'Улучшенное', premium: 'Премиум' } as const;
 
-export default function ProductCard({ product }: { product: ProductCardData }) {
+export default function ProductCard({
+  product,
+  timing,
+}: {
+  product: ProductCardData;
+  timing?: string | undefined;
+}) {
   const href = `/products/${product.slug}`;
   return (
     <article className="product-card" data-product-id={product.id} data-testid="product-card">
@@ -22,6 +28,7 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
           height={product.image.height}
           loading="lazy"
           decoding="async"
+          elementtiming={timing}
         />
       </Link>
       <div className="product-card__content">

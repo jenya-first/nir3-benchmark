@@ -1,5 +1,6 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import type { ProductDetail } from '@nir3/benchmark-shared/api/types';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 
 type Image = ProductDetail['gallery'][number];
 
@@ -53,6 +54,7 @@ export default function ProductGalleryIsland({ images }: { images: Image[] }) {
           fetchPriority="high"
           decoding="async"
           data-testid="gallery-active-image"
+          elementtiming={elementTiming.media}
         />
       </div>
       <div className="product-gallery__controls">

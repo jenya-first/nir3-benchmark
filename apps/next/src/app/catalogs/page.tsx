@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getBuildFixtureData } from '@nir3/fixtures';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import CatalogCard from '../../components/CatalogCard';
 import { datasetVersion } from '../../lib/env';
 import '@nir3/styles/catalogs.css';
@@ -24,15 +25,18 @@ export default function Catalogs() {
         <span aria-hidden="true">/</span>
         <span aria-current="page">Каталоги</span>
       </nav>
-      <h1 className="catalog-page__title">Каталоги</h1>
+      <h1 className="catalog-page__title" elementtiming={elementTiming.title}>
+        Каталоги
+      </h1>
       <ul className="catalog-grid" data-testid="catalog-grid">
-        {catalogs.map((catalog) => (
+        {catalogs.map((catalog, index) => (
           <li key={catalog.id}>
             <CatalogCard
               href={`/catalogs/${catalog.slug}`}
               name={catalog.name}
               description={catalog.description}
               image={catalog.image}
+              timing={index === 0 ? elementTiming.media : undefined}
             />
           </li>
         ))}

@@ -9,6 +9,7 @@ import {
   serializeCanonicalShowcaseQuery,
 } from '@nir3/benchmark-shared/api/query';
 import type { ProductCard, ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import { formatRubles } from '@nir3/benchmark-shared/money';
 
 interface ShowcaseModeAppProps {
@@ -114,7 +115,7 @@ export default function ShowcaseModeApp({
     >
       <header className="mode-showcase__header">
         <div>
-          <h1>{data.showcase.name}</h1>
+          <h1 elementtiming={elementTiming.title}>{data.showcase.name}</h1>
           <p>{data.showcase.description}</p>
         </div>
         <p>
@@ -158,8 +159,12 @@ export default function ShowcaseModeApp({
         </form>
         <section aria-label="Товары" aria-busy={loading}>
           <div className="mode-product-grid">
-            {data.products.items.map((product) => (
-              <ModeProductCard key={product.id} product={product} />
+            {data.products.items.map((product, index) => (
+              <ModeProductCard
+                key={product.id}
+                product={product}
+                timing={index === 0 ? elementTiming.media : undefined}
+              />
             ))}
           </div>
           {data.products.items.length === 0 && <p className="mode-empty">Товары не найдены</p>}
@@ -186,7 +191,13 @@ export default function ShowcaseModeApp({
   );
 }
 
-function ModeProductCard({ product }: { product: ProductCard }) {
+function ModeProductCard({
+  product,
+  timing,
+}: {
+  product: ProductCard;
+  timing?: string | undefined;
+}) {
   return (
     <article
       className="mode-product-card"
@@ -200,6 +211,7 @@ function ModeProductCard({ product }: { product: ProductCard }) {
           width={product.image.width}
           height={product.image.height}
           loading="lazy"
+          elementtiming={timing}
         />
         <h2>{product.title}</h2>
       </a>

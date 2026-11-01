@@ -7,9 +7,17 @@ interface Props {
   description: string;
   image: CatalogSummary['image'];
   kind?: 'catalog' | 'showcase';
+  timing?: string | undefined;
 }
 
-export default function CatalogCard({ href, name, description, image, kind = 'catalog' }: Props) {
+export default function CatalogCard({
+  href,
+  name,
+  description,
+  image,
+  kind = 'catalog',
+  timing,
+}: Props) {
   return (
     <Link className="catalog-card" href={href} prefetch={false} data-card-kind={kind}>
       <span className="catalog-card__media">
@@ -20,6 +28,7 @@ export default function CatalogCard({ href, name, description, image, kind = 'ca
           height={image.height}
           loading="lazy"
           decoding="async"
+          elementtiming={timing}
         />
       </span>
       <span className="catalog-card__body">

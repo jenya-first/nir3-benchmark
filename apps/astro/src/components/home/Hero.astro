@@ -1,4 +1,5 @@
 ---
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import type { homeContent } from '@nir3/benchmark-shared/home';
 interface Props {
   content: typeof homeContent.hero;
@@ -21,9 +22,10 @@ const { content } = Astro.props;
           height="480"
           loading="eager"
           fetchpriority="high"
+          elementtiming={elementTiming.media}
         />
       </picture>
-      <h1 id="home-title">{content.title}</h1>
+      <h1 id="home-title" elementtiming={elementTiming.title}>{content.title}</h1>
       <p>{content.description}</p>
       <a class="legacy-banner__button legacy-banner__button--yellow" href={content.primaryLink.href}
         >{content.primaryLink.label}</a

@@ -1,5 +1,5 @@
 import { test, expect } from '../support/test.js';
-import { routes, selectors } from '@nir3/test-kit';
+import { islandRoute, routes, selectors } from '@nir3/test-kit';
 
 test.use({ javaScriptEnabled: false });
 for (const [name, route] of Object.entries(routes).filter(
@@ -31,3 +31,13 @@ for (const mode of ['ssg', 'ssr', 'csr']) {
     }
   });
 }
+
+test('Islands show every card without JavaScript and keep their zones inactive', async ({
+  page,
+}) => {
+  const response = await page.goto(islandRoute('24-light'));
+  expect(response?.status()).toBe(200);
+  await expect(page.locator(selectors.islandCards)).toHaveCount(24);
+  await expect(page.getByTestId('island-action').first()).toBeDisabled();
+  await expect(page.locator(selectors.readyIslands)).toHaveCount(0);
+});

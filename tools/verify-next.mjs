@@ -68,6 +68,15 @@ const routes = [
     check: (html) => assert.equal(count(html, 'mode-product-card'), 24),
   },
   {
+    route: '/benchmark/islands/24-light',
+    serverDataRequests: 1,
+    prerendered: false,
+    check: (html) => {
+      assert.equal(count(html, 'island-card'), 24);
+      assert.equal(count(html, 'island-action'), 24);
+    },
+  },
+  {
     route: '/benchmark/rendering/csr',
     serverDataRequests: 0,
     prerendered: true,

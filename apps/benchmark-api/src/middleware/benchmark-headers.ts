@@ -1,6 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyReply } from 'fastify';
+
+const maxDelayMs = 10_000;
+const invalidDelay = (reply: FastifyReply) =>
+  reply.code(400).send({
+    code: 'INVALID_QUERY',
+    message: `delay must be an integer from 0 to ${maxDelayMs}`,
+  });
 
 export function installBenchmarkHooks(
   app: FastifyInstance,
@@ -12,10 +19,16 @@ export function installBenchmarkHooks(
     request.benchmarkStart = performance.now();
     reply.header('X-Request-ID', request.headers['x-request-id'] ?? randomUUID());
   });
-  app.addHook('preHandler', async (request) => {
-    if (request.url.startsWith('/v1/') && options.fixedDelayMs > 0) {
-      await new Promise((resolve) => setTimeout(resolve, options.fixedDelayMs));
-      request.benchmarkAppliedDelayMs = options.fixedDelayMs;
+  app.addHook('preHandler', async (request, reply) => {
+    if (!request.url.startsWith('/v1/')) return;
+    // An optional `delay` query parameter overrides the configured delay for this request.
+    const override = new URL(request.url, 'http://api.local').searchParams.get('delay');
+    if (override !== null && !/^\d{1,5}$/.test(override)) return invalidDelay(reply);
+    const delayMs = override === null ? options.fixedDelayMs : Number(override);
+    if (delayMs > maxDelayMs) return invalidDelay(reply);
+    if (delayMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      request.benchmarkAppliedDelayMs = delayMs;
     }
   });
   app.addHook('onSend', async (request, reply, payload) => {

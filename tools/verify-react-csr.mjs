@@ -32,6 +32,7 @@ for (const route of [
   '/showcases/motor-oils',
   '/products/synthetic-oil-5w30',
   '/benchmark/rendering/csr',
+  '/benchmark/islands/24-light',
 ]) {
   const before = dataRequests();
   const response = await fetch(origin + route);

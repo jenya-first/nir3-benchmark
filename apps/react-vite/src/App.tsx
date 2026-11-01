@@ -6,6 +6,7 @@ import Product from './pages/Product';
 import RenderingCsr from './pages/RenderingCsr';
 import Catalogs from './pages/Catalogs';
 import Category from './pages/Category';
+import Islands from './pages/Islands';
 import { NotFound } from './pages/Status';
 
 function CategoryRoute() {
@@ -21,6 +22,10 @@ function ShowcaseRoute() {
 function ProductRoute() {
   const { slug } = useParams();
   return slug ? <Product key={slug} slug={slug} /> : <NotFound />;
+}
+function IslandsRoute() {
+  const { variant } = useParams();
+  return variant ? <Islands key={variant} slug={variant} /> : <NotFound />;
 }
 function RouteScroll() {
   const { pathname, hash } = useLocation();
@@ -42,6 +47,7 @@ export default function App() {
         <Route path="/showcases/:slug" element={<ShowcaseRoute />} />
         <Route path="/products/:slug" element={<ProductRoute />} />
         <Route path="/benchmark/rendering/csr" element={<RenderingCsr />} />
+        <Route path="/benchmark/islands/:variant" element={<IslandsRoute />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

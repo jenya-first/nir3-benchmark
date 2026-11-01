@@ -11,7 +11,9 @@
     "./api/client": "./src/api/client.ts",
     "./cart": "./src/cart.ts",
     "./money": "./src/money.ts",
-    "./home": "./src/home.ts"
+    "./home": "./src/home.ts",
+    "./islands": "./src/islands.ts",
+    "./element-timing": "./src/element-timing.ts"
   },
   "scripts": {
     "lint": "tsc --noEmit",

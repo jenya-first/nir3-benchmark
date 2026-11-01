@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { createApiClient } from '@nir3/benchmark-shared/api/client';
 import { parseShowcaseQuery } from '@nir3/benchmark-shared/api/query';
+import { islandApiDelayMs } from '@nir3/benchmark-shared/islands';
 import { datasetVersion } from './env';
 
 // Env integration and server diagnostics stay outside the browser-safe package.
@@ -30,12 +31,15 @@ const auditedFetch: typeof fetch = async (input, init) => {
   }
 };
 
-export const serverApi = createApiClient({
+const options = {
   origin: apiOrigin,
   expectedDatasetVersion: datasetVersion,
   timeoutMs: Number(process.env.API_TIMEOUT_MS ?? 3000),
   fetchImpl: auditedFetch,
-});
+};
+export const serverApi = createApiClient(options);
+// The islands series isolates rendering and hydration from the configured API delay.
+export const islandsServerApi = createApiClient({ ...options, delayMs: islandApiDelayMs });
 
 // Metadata and page share one request per navigation.
 export const loadShowcase = cache((slug: string, search: string) =>

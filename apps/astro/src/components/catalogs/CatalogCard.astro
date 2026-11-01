@@ -12,9 +12,10 @@ interface Props {
   description: string;
   image: CardImage;
   kind?: 'catalog' | 'showcase';
+  timing?: string | undefined;
 }
 
-const { href, name, description, image, kind = 'catalog' } = Astro.props;
+const { href, name, description, image, kind = 'catalog', timing } = Astro.props;
 ---
 
 <a class="catalog-card" href={href} data-card-kind={kind}>
@@ -26,6 +27,7 @@ const { href, name, description, image, kind = 'catalog' } = Astro.props;
       height={image.height}
       loading="lazy"
       decoding="async"
+      elementtiming={timing}
     />
   </span>
   <span class="catalog-card__body">

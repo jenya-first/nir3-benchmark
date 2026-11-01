@@ -4,8 +4,9 @@ import { formatRubles } from '@nir3/benchmark-shared/money';
 
 interface Props {
   product: ProductCardData;
+  timing?: string | undefined;
 }
-const { product } = Astro.props;
+const { product, timing } = Astro.props;
 const badgeLabels = { standard: 'Стандарт', improved: 'Улучшенное', premium: 'Премиум' } as const;
 ---
 
@@ -23,6 +24,7 @@ const badgeLabels = { standard: 'Стандарт', improved: 'Улучшенн�
       height={product.image.height}
       loading="lazy"
       decoding="async"
+      elementtiming={timing}
     />
   </a>
   <div class="product-card__content">

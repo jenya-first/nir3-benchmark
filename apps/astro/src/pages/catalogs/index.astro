@@ -1,5 +1,6 @@
 ---
 import { BENCH_DATASET_VERSION } from 'astro:env/server';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import CatalogCard from '../../components/catalogs/CatalogCard.astro';
 import BenchmarkLayout from '../../layouts/BenchmarkLayout.astro';
 import { getBuildFixtureData } from '@nir3/fixtures';
@@ -23,16 +24,17 @@ const catalogs = [...data.catalogs].sort((left, right) => left.id - right.id);
         >Каталоги</span
       >
     </nav>
-    <h1 class="catalog-page__title">Каталоги</h1>
+    <h1 class="catalog-page__title" elementtiming={elementTiming.title}>Каталоги</h1>
     <ul class="catalog-grid" data-testid="catalog-grid">
       {
-        catalogs.map((catalog) => (
+        catalogs.map((catalog, index) => (
           <li>
             <CatalogCard
               href={`/catalogs/${catalog.slug}`}
               name={catalog.name}
               description={catalog.description}
               image={catalog.image}
+              timing={index === 0 ? elementTiming.media : undefined}
             />
           </li>
         ))

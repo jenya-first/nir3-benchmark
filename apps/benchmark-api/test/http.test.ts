@@ -124,6 +124,8 @@ test('documented development origins can read dataset and timing headers', async
 
 test('configured fixed delay is applied to data but not health', async () => {
   const app = createApp({ ...config, fixedDelayMs: 25 }, undefined, false);
+  // The first request initializes the application; it must not be one of the timed requests.
+  await app.inject({ method: 'GET', url: '/health' });
   const healthStart = performance.now();
   await app.inject({ method: 'GET', url: '/health' });
   const healthElapsed = performance.now() - healthStart;
@@ -132,5 +134,32 @@ test('configured fixed delay is applied to data but not health', async () => {
   const dataElapsed = performance.now() - dataStart;
   assert.ok(dataElapsed >= 20, `data elapsed ${dataElapsed}`);
   assert.ok(dataElapsed > healthElapsed, `health ${healthElapsed}, data ${dataElapsed}`);
+  await app.close();
+});
+
+test('the delay query parameter overrides the configured delay for one request', async () => {
+  const app = createApp({ ...config, fixedDelayMs: 200 }, undefined, false);
+  const started = performance.now();
+  const overridden = await app.inject({
+    method: 'GET',
+    url: '/v1/showcases/motor-oils?pageSize=48&delay=0',
+  });
+  const elapsed = performance.now() - started;
+  assert.equal(overridden.statusCode, 200);
+  assert.equal(overridden.json().products.items.length, 48);
+  assert.match(String(overridden.headers['server-timing']), /^fixed-delay;dur=0, handler;dur=/);
+  assert.ok(elapsed < 150, `override elapsed ${elapsed}`);
+  const longer = await app.inject({ method: 'GET', url: '/v1/catalogs?delay=30' });
+  assert.match(String(longer.headers['server-timing']), /^fixed-delay;dur=30, handler;dur=/);
+  for (const url of [
+    '/v1/catalogs?delay=-1',
+    '/v1/catalogs?delay=1.5',
+    '/v1/catalogs?delay=10001',
+    '/v1/products/synthetic-oil-5w30?delay=fast',
+  ]) {
+    const response = await app.inject({ method: 'GET', url });
+    assert.equal(response.statusCode, 400, url);
+    assert.equal(response.json().code, 'INVALID_QUERY', url);
+  }
   await app.close();
 });

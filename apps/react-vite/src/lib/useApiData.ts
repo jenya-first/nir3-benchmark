@@ -13,12 +13,13 @@ export function useApiData<T>(
   key: string,
   load: (client: Client) => Promise<T>,
   invalid?: unknown,
+  delayMs?: number,
 ) {
   const [state, setState] = useState<State<T>>({ kind: 'loading' });
   useEffect(() => {
     if (invalid) return;
     const controller = new AbortController();
-    load(createBrowserApiClient(controller.signal)).then(
+    load(createBrowserApiClient(controller.signal, undefined, delayMs)).then(
       (data) => {
         if (!controller.signal.aborted) setState({ kind: 'ready', data });
       },

@@ -4,6 +4,7 @@ import {
   serializeCanonicalShowcaseQuery,
 } from '@nir3/benchmark-shared/api/query';
 import type { ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import Layout from '../components/Layout';
 import ProductCard from '../components/ProductCard';
 import ShowcaseFilters from '../components/ShowcaseFilters';
@@ -53,7 +54,7 @@ export default function Showcase({ slug, search }: { slug: string; search: strin
           <header className="showcase-page__header">
             <div>
               <>
-                <h1>{data.showcase.name}</h1>
+                <h1 elementtiming={elementTiming.title}>{data.showcase.name}</h1>
                 <p>{data.showcase.description}</p>
               </>
             </div>
@@ -78,8 +79,12 @@ export default function Showcase({ slug, search }: { slug: string; search: strin
             <section className="showcase-page__results" aria-label="Товары">
               {data.products.items.length > 0 ? (
                 <div className="product-grid" data-testid="product-grid">
-                  {data.products.items.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                  {data.products.items.map((product, index) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      timing={index === 0 ? elementTiming.media : undefined}
+                    />
                   ))}
                 </div>
               ) : (

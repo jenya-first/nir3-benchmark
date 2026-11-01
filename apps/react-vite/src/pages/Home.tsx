@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import { homeContent } from '@nir3/benchmark-shared/home';
 import Layout from '../components/Layout';
 
@@ -25,9 +26,12 @@ export default function Home() {
                 height="480"
                 loading="eager"
                 fetchPriority="high"
+                elementtiming={elementTiming.media}
               />
             </picture>
-            <h1 id="home-title">{hero.title}</h1>
+            <h1 id="home-title" elementtiming={elementTiming.title}>
+              {hero.title}
+            </h1>
             <p>{hero.description}</p>
             <Link
               className="legacy-banner__button legacy-banner__button--yellow"

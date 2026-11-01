@@ -1,4 +1,4 @@
-import { routes, waitForMode, waitForPurchase } from '@nir3/test-kit';
+import { islandRoute, routes, selectors, waitForMode, waitForPurchase } from '@nir3/test-kit';
 import { expect, test } from '../../../../tests/support/test';
 
 // Console errors include hydration mismatches between server HTML and the client tree.
@@ -10,6 +10,7 @@ for (const route of [
   '/benchmark/rendering/ssg',
   '/benchmark/rendering/ssr',
   '/benchmark/rendering/csr',
+  islandRoute('24-heavy'),
 ]) {
   test(`${route} renders and hydrates without browser errors`, async ({ page }) => {
     const errors: string[] = [];
@@ -20,7 +21,9 @@ for (const route of [
     expect(response?.status()).toBe(200);
     await expect(page.locator('main')).toBeVisible();
     if (route === routes.product) await waitForPurchase(page);
-    if (route.startsWith('/benchmark/')) await waitForMode(page);
+    if (route.startsWith('/benchmark/rendering/')) await waitForMode(page);
+    if (route.startsWith('/benchmark/islands/'))
+      await expect(page.locator(selectors.readyIslands)).toHaveCount(24);
     expect(errors).toEqual([]);
   });
 }
@@ -72,7 +75,12 @@ test('static routes are prerendered and request-time routes are not cached', asy
     const response = await request.get(route);
     expect(response.headers()['x-nextjs-prerender'], route).toBeTruthy();
   }
-  for (const route of [routes.showcase, routes.product, '/benchmark/rendering/ssr']) {
+  for (const route of [
+    routes.showcase,
+    routes.product,
+    '/benchmark/rendering/ssr',
+    islandRoute('6-none'),
+  ]) {
     const response = await request.get(route);
     expect(response.headers()['x-nextjs-prerender'], route).toBeUndefined();
     expect(response.headers()['cache-control'], route).toContain('no-store');

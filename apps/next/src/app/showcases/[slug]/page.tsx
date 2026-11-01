@@ -7,6 +7,7 @@ import {
   serializeCanonicalShowcaseQuery,
   ShowcaseQueryError,
 } from '@nir3/benchmark-shared/api/query';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import Pagination from '../../../components/showcase/Pagination';
 import ProductCard from '../../../components/showcase/ProductCard';
 import ShowcaseFilters from '../../../components/showcase/ShowcaseFilters';
@@ -91,7 +92,7 @@ export default async function Showcase(props: Props) {
       </nav>
       <header className="showcase-page__header">
         <div>
-          <h1>{data.showcase.name}</h1>
+          <h1 elementtiming={elementTiming.title}>{data.showcase.name}</h1>
           <p>{data.showcase.description}</p>
         </div>
         <p className="showcase-page__count" data-testid="product-count">
@@ -113,8 +114,12 @@ export default async function Showcase(props: Props) {
         <section className="showcase-page__results" aria-label="Товары">
           {data.products.items.length > 0 ? (
             <div className="product-grid" data-testid="product-grid">
-              {data.products.items.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {data.products.items.map((product, index) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  timing={index === 0 ? elementTiming.media : undefined}
+                />
               ))}
             </div>
           ) : (

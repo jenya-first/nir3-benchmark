@@ -6,6 +6,8 @@ export interface ApiRequestOptions {
   timeoutMs: number;
   fetchImpl?: typeof fetch;
   signal?: AbortSignal;
+  /** Overrides the configured API response delay through the `delay` query parameter. */
+  delayMs?: number;
 }
 
 export async function requestJson<T>(path: string, options: ApiRequestOptions): Promise<T> {
@@ -19,7 +21,9 @@ export async function requestJson<T>(path: string, options: ApiRequestOptions): 
   );
   try {
     if (controller.signal.aborted) throw controller.signal.reason;
-    const response = await (options.fetchImpl ?? fetch)(resolveApiUrl(options.origin, path), {
+    const url = resolveApiUrl(options.origin, path);
+    if (options.delayMs !== undefined) url.searchParams.set('delay', String(options.delayMs));
+    const response = await (options.fetchImpl ?? fetch)(url, {
       headers: { accept: 'application/json' },
       credentials: 'omit',
       redirect: 'error',

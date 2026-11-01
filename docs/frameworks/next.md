@@ -38,6 +38,10 @@ All three routes render one local port of the Astro `ShowcaseModeApp` Client Com
 
 The CSR wrapper renders the shared skeleton on the server; the app module and its data are loaded only in the browser. The SSR response carries `X-Render-Mode: ssr`.
 
+## Islands series
+
+`/benchmark/islands/[variant]` is request-time (`force-dynamic`) with one server API request using `delay=0`; unknown variants call `notFound()`. Cards are Server Component markup with plain anchors, and each card contains one `IslandAction` Client Component, so all zones hydrate within one React tree.
+
 ## Data access and environment
 
 Server requests go through the shared API client with a Next adapter in `src/lib/server-api.ts`. The adapter rejects any origin other than `API_INTERNAL_ORIGIN`, passes `cache: 'no-store'` to every fetch and logs every server API request with URL, status and duration. Browser requests use `NEXT_PUBLIC_API_ORIGIN` relative to the page origin.

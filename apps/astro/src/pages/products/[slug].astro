@@ -2,6 +2,7 @@
 import { BenchmarkApiError } from '@nir3/benchmark-shared/api/errors';
 import { serverApi } from '../../lib/api/server-client.js';
 import type { ProductCard, ProductDetail } from '@nir3/benchmark-shared/api/types';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import ProductGalleryIsland from '../../components/islands/ProductGalleryIsland.js';
 import ProductPurchaseIsland from '../../components/islands/ProductPurchaseIsland.js';
 import RecommendationCard from '../../components/product/RecommendationCard.astro';
@@ -61,7 +62,7 @@ const attributeValue = (value: string) =>
         <div class="product-page__grid">
           <ProductGalleryIsland images={product.gallery} client:load />
           <article class="product-page__details">
-            <h1>{product.title}</h1>
+            <h1 elementtiming={elementTiming.title}>{product.title}</h1>
             <section class="product-page__section" aria-labelledby="attributes-heading">
               <>
                 <h2 id="attributes-heading">Характеристики</h2>

@@ -2,7 +2,13 @@ import { Link } from 'react-router';
 import type { ProductCard as ProductCardData } from '@nir3/benchmark-shared/api/types';
 import { formatRubles } from '@nir3/benchmark-shared/money';
 const badgeLabels = { standard: 'Стандарт', improved: 'Улучшенное', premium: 'Премиум' } as const;
-export default function ProductCard({ product }: { product: ProductCardData }) {
+export default function ProductCard({
+  product,
+  timing,
+}: {
+  product: ProductCardData;
+  timing?: string | undefined;
+}) {
   return (
     <article className="product-card" data-product-id={product.id} data-testid="product-card">
       <Link
@@ -18,6 +24,7 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
           height={product.image.height}
           loading="lazy"
           decoding="async"
+          elementtiming={timing}
         />
       </Link>
       <div className="product-card__content">

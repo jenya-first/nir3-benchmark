@@ -48,14 +48,33 @@ Within one framework, the rendering-mode routes use one component tree, the same
 
 Ready business DOM and the canonical action sequence are compared across modes and frameworks, excluding only predefined diagnostic attributes.
 
+## Islands series: interactive zones with controlled load
+
+A separate series examines how the cost of making a page interactive depends on the number of independent interactive zones. It is not part of experiments A or B.
+
+`/benchmark/islands/{count}-{load}` renders the first `count` products of `motor-oils` (`price-asc`) as cards; each card contains one interactive zone, a favorites toggle stored in browser storage under `nir3-favorites-v1`. The page requests the showcase with the API delay override `delay=0`, so the configured API delay does not affect the series.
+
+| Parameter | Values                   | Meaning                                |
+| --------- | ------------------------ | -------------------------------------- |
+| `count`   | 1, 6, 24, 48             | Number of interactive zones            |
+| `load`    | `none`, `light`, `heavy` | 0, 1 000 or 10 000 work units per zone |
+
+A work unit is a fixed number of integer operations executed synchronously while a zone renders in the browser, during hydration or client rendering. It never runs during server rendering and does not change the rendered output. Zones are disabled until they mount; each mounted zone sets `data-ready` and records the `nir3:island-ready` performance mark.
+
+| Framework    | Rendering | Interactive zones                                                                    |
+| ------------ | --------- | ------------------------------------------------------------------------------------ |
+| Astro        | SSR       | One `client:load` island per card: `count` independent hydration roots               |
+| React + Vite | CSR       | Components of the single client application                                          |
+| Next.js      | SSR       | One Client Component per card inside one hydrated tree; card links are plain anchors |
+
 ## Shared implementation and topology
 
-Production Compose runs the selected application, a Fastify API, local asset serving and an Nginx reverse proxy. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`. Every application is measured through the same production delivery: HTTP compression off, API responses `no-store` and unbuffered, hashed frontend files immutable.
+Production Compose runs the selected application, a Fastify API, local asset serving and an Nginx reverse proxy. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`. Every application is measured through the same production delivery: HTTP compression off, API responses `no-store` and unbuffered, hashed frontend files immutable. The API applies a fixed delay of 150 ms to data responses; the optional `delay` query parameter overrides it for one request (0–10 000 ms) and is used only by the islands series.
 
 - `packages/contracts`: OpenAPI schema and generated TypeScript types.
 - `packages/fixtures`: fixed dataset, validation and integrity metadata; server/build use only.
 - `packages/styles`: shared CSS.
-- `packages/benchmark-shared`: browser-safe API helpers, query handling, cart, money formatting and home content; no framework runtime dependency.
+- `packages/benchmark-shared`: browser-safe API helpers, query handling, cart, money formatting, home content, islands series parameters and Element Timing names; no framework runtime dependency.
 - `packages/test-kit`: shared test selectors, scenarios and assertions.
 
 Framework-specific environment adapters remain inside applications. Shared runtime modules export explicit TypeScript subpaths, so applications must support compiling workspace TypeScript. Legacy projects under `old_projects/` are local reference material and do not participate in builds or runtime.
@@ -77,5 +96,7 @@ Automated checks cover contracts, fixtures, types, production builds, initial HT
 The primary browser environment is pinned in the test Docker image. Visual checks use Linux Chromium, DPR 1, `ru-RU`, `Europe/Moscow`, light colors, reduced motion and full-page captures at 1440×900 and 390×844. Scenarios cover the four canonical pages, the premium-filtered showcase and the second product variant. All applications are compared against the same visual references.
 
 Acceptance records exact package/runtime/browser versions, source/lock/data/asset/CSS/visual hashes, production image identities, browser and server API counts and correctness checks. Cold full navigations record Resource Timing `transferSize`, `encodedBodySize` and `decodedBodySize` through readiness and loading of all visible and lazy images, with the Chromium HTTP cache cleared before each navigation. These single-run values describe transferred resources; they are not statistical performance results.
+
+Every implementation marks the page title (`elementtiming="nir3-title"`) and the main image or first card image (`elementtiming="nir3-media"`) of the canonical pages, experiment B and the islands series. The browser Element Timing API reports when these business elements are painted, independently of loading UI or skeletons.
 
 The benchmark checks application behavior and comparable experiment conditions. It does not establish general production readiness. Network checks observe actual browser traffic, and server API adapters restrict requests to their configured origin; there is no operating-system-level egress isolation. A complete comparison additionally requires implementing the remaining frameworks and collecting measurements under one protocol.

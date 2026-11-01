@@ -86,7 +86,8 @@ npm run assets:manifest
 - `/catalogs` — catalog list;
 - `/showcases/motor-oils` — showcase with filters, sorting and pagination;
 - `/products/synthetic-oil-5w30` — product with gallery, variants and cart;
-- `/benchmark/rendering/{ssg,ssr,csr}` — controlled rendering-mode comparison.
+- `/benchmark/rendering/{ssg,ssr,csr}` — controlled rendering-mode comparison;
+- `/benchmark/islands/{count}-{load}` — interactive zones with controlled client load.
 
 The research design, dataset and comparison conditions are described in [docs/PROJECT.md](docs/PROJECT.md).
 

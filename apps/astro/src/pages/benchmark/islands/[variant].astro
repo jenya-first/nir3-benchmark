@@ -1,0 +1,85 @@
+---
+import type { ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
+import { findIslandVariant, islandShowcaseQuery } from '@nir3/benchmark-shared/islands';
+import { formatRubles } from '@nir3/benchmark-shared/money';
+import IslandAction from '../../../components/islands/IslandAction.js';
+import BenchmarkLayout from '../../../layouts/BenchmarkLayout.astro';
+import { islandsServerApi } from '../../../lib/api/server-client.js';
+import '@nir3/styles/showcase.css';
+import '@nir3/styles/islands.css';
+
+export const prerender = false;
+const variant = findIslandVariant(Astro.params.variant ?? '');
+let data: ShowcasePageResponse | null = null;
+if (!variant) Astro.response.status = 404;
+else
+  try {
+    data = await islandsServerApi.getShowcase('motor-oils', islandShowcaseQuery(variant));
+  } catch {
+    Astro.response.status = 502;
+  }
+---
+
+<BenchmarkLayout
+  title={variant
+    ? `Интерактивные зоны: ${variant.count} — NIR3 Benchmark`
+    : 'Страница не найдена — NIR3 Benchmark'}
+  description="Серия интерактивных зон с управляемой нагрузкой"
+  pageId="islands"
+  renderMode="ssr"
+>
+  {
+    variant && data ? (
+      <div
+        class="islands-page"
+        data-testid="islands-page"
+        data-island-count={variant.count}
+        data-island-load={variant.load}
+      >
+        <header class="islands-page__header">
+          <div>
+            <h1 elementtiming={elementTiming.title}>Интерактивные зоны: {variant.count}</h1>
+            <p>
+              Нагрузка на зону: {variant.load}, {variant.workUnits} единиц работы
+            </p>
+          </div>
+        </header>
+        <div class="product-grid">
+          {data.products.items.map((product, index) => (
+            <article class="product-card" data-product-id={product.id} data-testid="island-card">
+              <a
+                class="product-card__image-link"
+                href={`/products/${product.slug}`}
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <img
+                  src={product.image.src}
+                  alt=""
+                  width={product.image.width}
+                  height={product.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  elementtiming={index === 0 ? elementTiming.media : undefined}
+                />
+              </a>
+              <div class="product-card__content">
+                <h2 class="product-card__title">
+                  <a href={`/products/${product.slug}`}>{product.title}</a>
+                </h2>
+                <p class="product-card__price">от {formatRubles(product.minPrice.amountMinor)}</p>
+                <IslandAction productId={product.id} workUnits={variant.workUnits} client:load />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <section class="status-page" data-testid="islands-error">
+        <h1>{variant ? 'Витрина временно недоступна' : 'Страница не найдена'}</h1>
+        <p>{variant ? 'Не удалось получить данные от benchmark API.' : 'Такой серии нет.'}</p>
+      </section>
+    )
+  }
+</BenchmarkLayout>

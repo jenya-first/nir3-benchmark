@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import type { ProductCard, ProductDetail } from '@nir3/benchmark-shared/api/types';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import Layout from '../components/Layout';
 import ProductGalleryIsland from '../components/ProductGalleryIsland';
 import ProductPurchaseIsland from '../components/ProductPurchaseIsland';
@@ -42,7 +43,7 @@ export default function Product({ slug }: { slug: string }) {
           <div className="product-page__grid">
             <ProductGalleryIsland images={product.gallery} />
             <article className="product-page__details">
-              <h1>{product.title}</h1>
+              <h1 elementtiming={elementTiming.title}>{product.title}</h1>
               <section className="product-page__section" aria-labelledby="attributes-heading">
                 <>
                   <h2 id="attributes-heading">Характеристики</h2>

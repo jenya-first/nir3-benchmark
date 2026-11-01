@@ -298,6 +298,8 @@ export interface components {
         };
     };
     parameters: {
+        /** @description Overrides the configured fixed response delay for this request */
+        Delay: number;
         Slug: string;
     };
     requestBodies: never;
@@ -328,7 +330,10 @@ export interface operations {
     };
     getMeta: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Overrides the configured fixed response delay for this request */
+                delay?: components["parameters"]["Delay"];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -336,11 +341,15 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: components["responses"]["MetaResponse"];
+            400: components["responses"]["InvalidQuery"];
         };
     };
     getCatalogs: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Overrides the configured fixed response delay for this request */
+                delay?: components["parameters"]["Delay"];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -356,11 +365,15 @@ export interface operations {
                     "application/json": components["schemas"]["CatalogSummary"][];
                 };
             };
+            400: components["responses"]["InvalidQuery"];
         };
     };
     getCatalog: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Overrides the configured fixed response delay for this request */
+                delay?: components["parameters"]["Delay"];
+            };
             header?: never;
             path: {
                 slug: components["parameters"]["Slug"];
@@ -378,6 +391,7 @@ export interface operations {
                     "application/json": components["schemas"]["CatalogDetail"];
                 };
             };
+            400: components["responses"]["InvalidQuery"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -395,6 +409,8 @@ export interface operations {
                 brand?: string[];
                 priceMin?: number;
                 priceMax?: number;
+                /** @description Overrides the configured fixed response delay for this request */
+                delay?: components["parameters"]["Delay"];
             };
             header?: never;
             path: {
@@ -419,7 +435,10 @@ export interface operations {
     };
     getProduct: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Overrides the configured fixed response delay for this request */
+                delay?: components["parameters"]["Delay"];
+            };
             header?: never;
             path: {
                 slug: components["parameters"]["Slug"];
@@ -437,6 +456,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProductDetail"];
                 };
             };
+            400: components["responses"]["InvalidQuery"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -444,6 +464,8 @@ export interface operations {
         parameters: {
             query?: {
                 limit?: number;
+                /** @description Overrides the configured fixed response delay for this request */
+                delay?: components["parameters"]["Delay"];
             };
             header?: never;
             path: {

@@ -9,6 +9,7 @@ import '@nir3/styles/catalogs.css';
 import '@nir3/styles/showcase.css';
 import '@nir3/styles/product.css';
 import '@nir3/styles/mode-benchmark.css';
+import '@nir3/styles/islands.css';
 import './loading.css';
 
 const root = document.getElementById('root');

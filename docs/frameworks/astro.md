@@ -34,6 +34,10 @@ All three routes render one `ShowcaseModeApp` React tree with the canonical inpu
 
 CSR here is a React application hosted by an Astro page; Astro components do not run in the browser. Direct entry with a query is normalized to the canonical input. After hydration, filtering, sorting, pagination and history navigation use the same client code in all three modes.
 
+## Islands series
+
+`/benchmark/islands/[variant]` is rendered on request (`prerender = false`) with one server API request using `delay=0`. Cards are static Astro markup; each card contains one `IslandAction` React island with `client:load`, so the page has one independent hydration root per zone. Unknown variants return 404.
+
 ## Data access and environment
 
 Server requests go through the shared API client with an Astro env adapter in `src/lib/api`. The adapter rejects any origin other than `API_INTERNAL_ORIGIN` and logs every server API request with URL, status and duration. Browser requests use `PUBLIC_API_ORIGIN`.

@@ -1,5 +1,6 @@
 import { API_INTERNAL_ORIGIN, API_TIMEOUT_MS, BENCH_DATASET_VERSION } from 'astro:env/server';
 import { createApiClient } from '@nir3/benchmark-shared/api/client';
+import { islandApiDelayMs } from '@nir3/benchmark-shared/islands';
 
 // Env integration and server diagnostics stay outside the browser-safe package.
 const allowedOrigin = new URL(API_INTERNAL_ORIGIN).origin;
@@ -25,9 +26,12 @@ const auditedFetch: typeof fetch = async (input, init) => {
   }
 };
 
-export const serverApi = createApiClient({
+const options = {
   origin: API_INTERNAL_ORIGIN,
   expectedDatasetVersion: BENCH_DATASET_VERSION,
   timeoutMs: API_TIMEOUT_MS,
   fetchImpl: auditedFetch,
-});
+};
+export const serverApi = createApiClient(options);
+// The islands series isolates rendering and hydration from the configured API delay.
+export const islandsServerApi = createApiClient({ ...options, delayMs: islandApiDelayMs });

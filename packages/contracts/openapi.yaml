@@ -17,11 +17,14 @@ paths:
   /v1/meta:
     get:
       operationId: getMeta
+      parameters: [{ $ref: '#/components/parameters/Delay' }]
       responses:
         '200': { $ref: '#/components/responses/MetaResponse' }
+        '400': { $ref: '#/components/responses/InvalidQuery' }
   /v1/catalogs:
     get:
       operationId: getCatalogs
+      parameters: [{ $ref: '#/components/parameters/Delay' }]
       responses:
         '200':
           description: Catalog list
@@ -30,16 +33,19 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/CatalogSummary' }
+        '400': { $ref: '#/components/responses/InvalidQuery' }
   /v1/catalogs/{slug}:
     get:
       operationId: getCatalog
-      parameters: [{ $ref: '#/components/parameters/Slug' }]
+      parameters:
+        [{ $ref: '#/components/parameters/Slug' }, { $ref: '#/components/parameters/Delay' }]
       responses:
         '200':
           description: Catalog details
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CatalogDetail' }
+        '400': { $ref: '#/components/responses/InvalidQuery' }
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/showcases/{slug}:
     get:
@@ -79,6 +85,7 @@ paths:
           }
         - { name: priceMin, in: query, schema: { type: integer, minimum: 0 } }
         - { name: priceMax, in: query, schema: { type: integer, minimum: 0 } }
+        - { $ref: '#/components/parameters/Delay' }
       responses:
         '200':
           description: Filtered showcase
@@ -90,13 +97,15 @@ paths:
   /v1/products/{slug}:
     get:
       operationId: getProduct
-      parameters: [{ $ref: '#/components/parameters/Slug' }]
+      parameters:
+        [{ $ref: '#/components/parameters/Slug' }, { $ref: '#/components/parameters/Delay' }]
       responses:
         '200':
           description: Product details
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ProductDetail' }
+        '400': { $ref: '#/components/responses/InvalidQuery' }
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/products/{slug}/recommendations:
     get:
@@ -104,6 +113,7 @@ paths:
       parameters:
         - { $ref: '#/components/parameters/Slug' }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 8, default: 4 } }
+        - { $ref: '#/components/parameters/Delay' }
       responses:
         '200':
           description: Stable recommendations
@@ -116,6 +126,14 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
 components:
   parameters:
+    Delay:
+      {
+        name: delay,
+        in: query,
+        description: Overrides the configured fixed response delay for this request,
+        in milliseconds.,
+        schema: { type: integer, minimum: 0, maximum: 10000 },
+      }
     Slug:
       {
         name: slug,

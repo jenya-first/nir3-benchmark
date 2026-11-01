@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BenchmarkApiError } from '@nir3/benchmark-shared/api/errors';
+import { elementTiming } from '@nir3/benchmark-shared/element-timing';
 import ProductGallery from '../../../components/product/ProductGallery';
 import ProductPurchase from '../../../components/product/ProductPurchase';
 import RecommendationCard from '../../../components/product/RecommendationCard';
@@ -57,7 +58,7 @@ export default async function Product(props: Props) {
       <div className="product-page__grid">
         <ProductGallery images={product.gallery} />
         <article className="product-page__details">
-          <h1>{product.title}</h1>
+          <h1 elementtiming={elementTiming.title}>{product.title}</h1>
           <section className="product-page__section" aria-labelledby="attributes-heading">
             <h2 id="attributes-heading">Характеристики</h2>
             <dl className="product-attributes">
