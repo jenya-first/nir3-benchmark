@@ -1,17 +1,18 @@
 FROM node:24.21.0-bookworm AS node-runtime
+WORKDIR /workspace
+COPY apps apps
+COPY packages packages
+# Keep only workspace manifests, so dependency layers do not depend on the set of workspaces.
+RUN find apps packages -mindepth 2 -maxdepth 2 -name package.json \
+    -exec sh -c 'mkdir -p "/manifests/$(dirname "$1")" && cp "$1" "/manifests/$1"' _ {} \;
+
 FROM mcr.microsoft.com/playwright:v1.55.1-noble
 COPY --from=node-runtime /usr/local/ /usr/local/
 WORKDIR /workspace
+RUN npm install --global npm@11.5.2
 COPY package.json package-lock.json tsconfig.base.json ./
-COPY apps/astro/package.json apps/astro/package.json
-COPY apps/benchmark-api/package.json apps/benchmark-api/package.json
-COPY apps/react-vite/package.json apps/react-vite/package.json
-COPY packages/contracts/package.json packages/contracts/package.json
-COPY packages/fixtures/package.json packages/fixtures/package.json
-COPY packages/styles/package.json packages/styles/package.json
-COPY packages/test-kit/package.json packages/test-kit/package.json
-COPY packages/benchmark-shared/package.json packages/benchmark-shared/package.json
-RUN npm install --global npm@11.5.2 && npm ci
+COPY --from=node-runtime /manifests ./
+RUN npm ci
 COPY . .
 ENV CI=1 PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080
 CMD ["npx", "playwright", "test"]

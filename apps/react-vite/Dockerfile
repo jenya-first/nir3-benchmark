@@ -1,18 +1,20 @@
+FROM node:24.21.0-alpine AS manifests
+WORKDIR /workspace
+COPY apps apps
+COPY packages packages
+# Keep only workspace manifests, so dependency layers do not depend on the set of workspaces.
+RUN find apps packages -mindepth 2 -maxdepth 2 -name package.json \
+    -exec sh -c 'mkdir -p "/manifests/$(dirname "$1")" && cp "$1" "/manifests/$1"' _ {} \;
+
 FROM node:24.21.0-alpine AS build
 ARG VITE_API_ORIGIN=/api
 ARG VITE_DATASET_VERSION=1.0.1
 ENV VITE_API_ORIGIN=$VITE_API_ORIGIN VITE_DATASET_VERSION=$VITE_DATASET_VERSION
 WORKDIR /workspace
+RUN npm install --global npm@11.5.2
 COPY package.json package-lock.json tsconfig.base.json ./
-COPY apps/astro/package.json apps/astro/package.json
-COPY apps/benchmark-api/package.json apps/benchmark-api/package.json
-COPY apps/react-vite/package.json apps/react-vite/package.json
-COPY packages/contracts/package.json packages/contracts/package.json
-COPY packages/fixtures/package.json packages/fixtures/package.json
-COPY packages/styles/package.json packages/styles/package.json
-COPY packages/test-kit/package.json packages/test-kit/package.json
-COPY packages/benchmark-shared/package.json packages/benchmark-shared/package.json
-RUN npm install --global npm@11.5.2 && npm ci --workspaces --include-workspace-root
+COPY --from=manifests /manifests ./
+RUN npm ci --workspaces --include-workspace-root
 COPY apps/react-vite apps/react-vite
 COPY packages/contracts packages/contracts
 COPY packages/styles packages/styles
