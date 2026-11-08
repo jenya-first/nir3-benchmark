@@ -72,6 +72,39 @@ npm run verify:stage -- --target astro --update-visual
 
 CI runs the same container-based Astro acceptance and uploads its evidence. Network checks passively observe actual browser requests and resource errors; application server API calls enforce the configured internal origin and are logged. This is observed request control, not OS-level egress isolation.
 
+## Measurements
+
+One command measures one stack and one series; larger campaigns are sequences of such runs:
+
+```bash
+npm run measure -- --target <astro|react-vite|next|sveltekit|nuxt> --series <b|islands|a> \
+  [--routes ssg,ssr] [--profile desktop,mobile] [--cache cold,warm] \
+  [--runs 10] [--seed N] [--label name] [--no-switch] [--build]
+```
+
+| Option        | Meaning                                                                                          | Default      |
+| ------------- | ------------------------------------------------------------------------------------------------ | ------------ |
+| `--target`    | Stack; the runner stops the other frontends, starts this one and checks the resource limits      | required     |
+| `--series`    | `b` rendering modes, `islands` islands series, `a` canonical pages                               | required     |
+| `--routes`    | Subset of the series routes, for example `ssr,ssr-stream`, `24-heavy,24-heavy-idle` or `product` | all          |
+| `--profile`   | `desktop`, `mobile` or both                                                                      | both         |
+| `--cache`     | `cold`, `warm` or both                                                                           | both         |
+| `--runs`      | Repetitions of every cell                                                                        | 10           |
+| `--seed`      | Seed of the random order, to reproduce a run                                                     | current time |
+| `--label`     | Suffix of the run directory, for example `pilot`                                                 | none         |
+| `--no-switch` | Use the running stack without restarting it                                                      | off          |
+| `--build`     | Rebuild the stack images before the run                                                          | off          |
+
+Each run writes `artifacts/measurements/<target>/<run-id>/` with `raw.jsonl` (one line per navigation), `summary.csv` (median, quartiles, IQR, minimum, maximum and count per cell and metric) and `environment.json` (versions, hashes, resource layout, protocol, seed and route list). `npm run measure:summary -- <run directory>` recomputes the summary; `npm run measure:report -- --series b [--label name] [--metrics ttfbMs,titleMs]` combines the latest complete run of every target into one CSV and prints median (IQR) tables. The protocol is described in [docs/PROJECT.md](docs/PROJECT.md).
+
+Examples:
+
+```bash
+npm run measure -- --target next --series b --profile mobile --cache cold --runs 3 --label try
+npm run measure -- --target astro --series islands --routes 24-heavy,24-heavy-idle --cache cold
+npm run measure -- --target sveltekit --series b --routes ssr,ssr-stream,csr --profile mobile
+```
+
 ## Data and contract maintenance
 
 ```bash

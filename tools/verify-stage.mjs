@@ -1,17 +1,27 @@
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { collectBrowserEvidence } from './collect-acceptance-evidence.mjs';
+import {
+  allComposeFiles,
+  browserCpuset,
+  capture,
+  composeFilesFor,
+  createRunId,
+  describeEnvironment,
+  otherStacks,
+  productionImages,
+  resourceLayout,
+  root,
+  runnerImage,
+  stacks,
+} from './stack.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
 // Each target differs only in its production topology, target-specific checks and browser suite.
 const targets = {
   astro: {
-    composeFile: null,
     referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
     playwrightConfig: null,
     comparesWithAstro: false,
@@ -32,7 +42,6 @@ const targets = {
     ],
   },
   'react-vite': {
-    composeFile: 'infra/compose.react-vite.yaml',
     referenceRoute: '/benchmark/rendering/csr',
     playwrightConfig: 'apps/react-vite/playwright.config.ts',
     comparesWithAstro: true,
@@ -42,7 +51,6 @@ const targets = {
     ],
   },
   next: {
-    composeFile: 'infra/compose.next.yaml',
     referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
     playwrightConfig: 'apps/next/playwright.config.ts',
     comparesWithAstro: true,
@@ -52,7 +60,6 @@ const targets = {
     ],
   },
   sveltekit: {
-    composeFile: 'infra/compose.sveltekit.yaml',
     referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
     playwrightConfig: 'apps/sveltekit/playwright.config.ts',
     comparesWithAstro: true,
@@ -62,7 +69,6 @@ const targets = {
     ],
   },
   nuxt: {
-    composeFile: 'infra/compose.nuxt.yaml',
     referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
     playwrightConfig: 'apps/nuxt/playwright.config.ts',
     comparesWithAstro: true,
@@ -72,82 +78,26 @@ const targets = {
 const targetIndex = process.argv.indexOf('--target');
 const app = targetIndex === -1 ? undefined : process.argv[targetIndex + 1];
 const target = targets[app];
-if (!target) throw new Error(`Use --target ${Object.keys(targets).join('|')}.`);
+if (!target || !stacks[app]) throw new Error(`Use --target ${Object.keys(targets).join('|')}.`);
 if (target.comparesWithAstro && process.argv.includes('--update-visual'))
   throw new Error(`${app} acceptance must use the shared Astro visual references.`);
-const capture = (command, args) =>
-  execFileSync(command, args, { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-const testedCommit = capture('git', ['rev-parse', 'HEAD']).trim();
-const dirtyWorktree = capture('git', ['status', '--porcelain']).trim().length > 0;
-// Timestamp first, so lexical order of run directories is chronological.
-const runId = `${new Date()
-  .toISOString()
-  .replace(/[-:]/g, '')
-  .replace(/\.\d+Z$/, 'Z')}-${testedCommit.slice(0, 7)}${dirtyWorktree ? '-dirty' : ''}`;
+const described = await describeEnvironment();
+const { testedCommit, dirtyWorktree } = described;
+const runId = createRunId(testedCommit, dirtyWorktree);
 const acceptanceRoot = 'artifacts/acceptance';
 const artifactPath = `${acceptanceRoot}/${app}/${runId}`;
 const output = path.resolve(root, artifactPath);
-const composeFiles = [
-  '-f',
-  'infra/compose.yaml',
-  ...(target.composeFile ? ['-f', target.composeFile] : []),
-];
-// One runner image serves every target; it contains the whole workspace.
-const runnerImage = 'nir3-acceptance:latest';
-// The browser runs on CPUs that the production services do not use (see infra/compose.yaml).
-const browserCpuset = process.env.BENCH_BROWSER_CPUSET ?? '4-7';
+const composeFiles = composeFilesFor(app);
 await mkdir(output, { recursive: true });
 await mkdir(path.join(root, 'test-results'), { recursive: true });
 await mkdir(path.join(root, 'tests/__snapshots__'), { recursive: true });
 const checks = [];
 const sha = (value) => createHash('sha256').update(value).digest('hex');
-const optionalCapture = (command, args) => {
-  try {
-    return capture(command, args).trim();
-  } catch {
-    return null;
-  }
-};
 const environment = {
   app,
   runId,
   referenceRoute: target.referenceRoute,
-  testedCommit,
-  dirtyWorktree,
-  node: process.version,
-  npm: capture(
-    process.platform === 'win32' ? 'cmd.exe' : 'npm',
-    process.platform === 'win32' ? ['/d', '/s', '/c', 'npm.cmd --version'] : ['--version'],
-  ).trim(),
-  baseline: JSON.parse(await readFile('packages/fixtures/data/manifest.json', 'utf8')),
-  assetManifestSha256: JSON.parse(await readFile('assets/manifest.json', 'utf8')).assetSha256,
-  lockSha256: sha(await readFile('package-lock.json')),
-  frameworkDependencies: {
-    astro: JSON.parse(await readFile('apps/astro/package.json', 'utf8')).dependencies,
-    api: JSON.parse(await readFile('apps/benchmark-api/package.json', 'utf8')).dependencies,
-    'react-vite': JSON.parse(await readFile('apps/react-vite/package.json', 'utf8')).dependencies,
-    next: JSON.parse(await readFile('apps/next/package.json', 'utf8')).dependencies,
-    // The SvelteKit build bundles all of its packages, so they are development dependencies.
-    sveltekit: JSON.parse(await readFile('apps/sveltekit/package.json', 'utf8')).devDependencies,
-    nuxt: JSON.parse(await readFile('apps/nuxt/package.json', 'utf8')).dependencies,
-  },
-  host: {
-    platform: `${os.platform()} ${os.release()}`,
-    cpu: os.cpus()[0]?.model.trim(),
-    logicalCpus: os.cpus().length,
-    memoryBytes: os.totalmem(),
-  },
-  docker: {
-    vm: JSON.parse(
-      optionalCapture('docker', [
-        'info',
-        '--format',
-        '{"cpus":{{.NCPU}},"memoryBytes":{{.MemTotal}},"os":"{{.OperatingSystem}}","kernel":"{{.KernelVersion}}"}',
-      ]) ?? 'null',
-    ),
-    engine: optionalCapture('docker', ['version', '--format', '{{.Server.Version}}']),
-    compose: optionalCapture('docker', ['compose', 'version', '--short']),
-  },
+  ...described,
   sourceHashScope:
     'Sorted git tracked/untracked paths and file bytes; excludes Markdown/docs and gitignored outputs; deleted tracked files contribute their path only.',
   browserProfile: {
@@ -240,50 +190,13 @@ try {
   await run('production-build', 'npm', ['run', 'build']);
   await run('stop-other-app', 'docker', [
     'compose',
-    '-f',
-    'infra/compose.yaml',
-    ...Object.values(targets).flatMap((item) => (item.composeFile ? ['-f', item.composeFile] : [])),
+    ...allComposeFiles(),
     'stop',
-    ...Object.keys(targets).filter((name) => name !== app),
+    ...otherStacks(app),
   ]);
   await run('compose', 'docker', ['compose', ...composeFiles, 'up', '-d', '--build', '--wait']);
-  // Every running service must have its CPU set and memory limit; containers created before the
-  // limits existed would silently share CPUs with the browser.
-  environment.resourceLayout = capture('docker', ['compose', ...composeFiles, 'ps', '-q'])
-    .trim()
-    .split(/\r?\n/)
-    .map((id) => {
-      const value = JSON.parse(capture('docker', ['inspect', id]))[0];
-      return {
-        service: value.Config.Labels['com.docker.compose.service'],
-        cpuset: value.HostConfig.CpusetCpus,
-        memoryBytes: value.HostConfig.Memory,
-      };
-    })
-    .sort((left, right) => left.service.localeCompare(right.service));
-  environment.resourceLayout.push({ service: 'browser', cpuset: browserCpuset, memoryBytes: 0 });
-  const unlimited = environment.resourceLayout.filter(
-    (item) => item.service !== 'browser' && (!item.cpuset || !item.memoryBytes),
-  );
-  if (unlimited.length > 0)
-    throw new Error(
-      `Services without CPU set or memory limit: ${unlimited.map((item) => item.service).join(', ')}`,
-    );
-  const images = [
-    `nir3-benchmark-${app}:latest`,
-    'nir3-benchmark-benchmark-api:latest',
-    'nir3-benchmark-asset-server:latest',
-    'nginx:1.27.5-alpine',
-  ];
-  environment.productionImages = images.map((image) => {
-    const value = JSON.parse(capture('docker', ['image', 'inspect', image]))[0];
-    return {
-      image,
-      id: value.Id,
-      repoDigests: value.RepoDigests,
-      platform: `${value.Os}/${value.Architecture}`,
-    };
-  });
+  environment.resourceLayout = resourceLayout(app);
+  environment.productionImages = productionImages(app);
   for (const [name, command, args, extraEnv = {}] of target.checks)
     await run(name, command, args, { ...extraEnv, ACCEPTANCE_DIR: output });
   if (target.comparesWithAstro) {

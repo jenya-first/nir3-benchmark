@@ -124,10 +124,37 @@ Server processes and the browser run on separate CPUs of the Docker VM, so serve
 | Frontend application           | 2–3  | 1 GB         |
 | Browser (Linux runner)         | 4–7  | —            |
 
-Compose sets the CPU sets and memory limits for every stack; the acceptance runner starts the browser with the browser CPU set, records the actual layout, the host and the Docker VM in `environment.json`, and fails if a running service has no limits. On a machine with a different VM size the layout is changed with `BENCH_PROXY_CPUSET`, `BENCH_API_CPUSET`, `BENCH_FRONTEND_CPUSET`, `BENCH_BROWSER_CPUSET` and the matching `BENCH_*_MEMORY` variables; the recorded layout then identifies the conditions of the run.
+Compose sets the CPU sets and memory limits for every stack; the acceptance and measurement runners start the browser with the browser CPU set, records the actual layout, the host and the Docker VM in `environment.json`, and fails if a running service has no limits. On a machine with a different VM size the layout is changed with `BENCH_PROXY_CPUSET`, `BENCH_API_CPUSET`, `BENCH_FRONTEND_CPUSET`, `BENCH_BROWSER_CPUSET` and the matching `BENCH_*_MEMORY` variables; the recorded layout then identifies the conditions of the run.
 
 Runs are comparable only under the same conditions: one frontend stack at a time, the host on mains power with a fixed power plan, and no other containers or heavy applications running. The rest of the Docker VM, including the Docker daemon, is not pinned.
 
 Every implementation marks the page title (`elementtiming="nir3-title"`) and the main image or first card image (`elementtiming="nir3-media"`) of the canonical pages, experiment B and the islands series. The browser Element Timing API reports when these business elements are painted, independently of loading UI or skeletons.
 
-The benchmark checks application behavior and comparable experiment conditions. It does not establish general production readiness. Network checks observe actual browser traffic, and server API adapters restrict requests to their configured origin; there is no operating-system-level egress isolation. A complete comparison additionally requires collecting measurements under one protocol.
+The benchmark checks application behavior and comparable experiment conditions. It does not establish general production readiness. Network checks observe actual browser traffic, and server API adapters restrict requests to their configured origin; there is no operating-system-level egress isolation.
+
+## Measurement protocol
+
+Measurements use the pinned Chromium of the Linux runner, driven through Playwright and the Chrome DevTools Protocol, on the production stack behind the reverse proxy. Metrics come directly from browser APIs: Navigation Timing, Paint Timing, Largest Contentful Paint, Element Timing, Long Tasks, Layout Instability and Resource Timing. Observers are installed before any page script; readiness is detected inside the page.
+
+| Metric                       | Definition                                                                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TTFB                         | `responseStart` of the document                                                                                                                                                 |
+| FCP, LCP                     | First Contentful Paint; Largest Contentful Paint with its element                                                                                                               |
+| Title, media                 | Element Timing render time of `nir3-title` and `nir3-media`                                                                                                                     |
+| Readiness                    | B: `data-ready="true"` on the B app; islands: the last `nir3:island-ready` mark; product: `data-ready` of the purchase panel; other pages: both Element Timing elements painted |
+| Visible to ready             | Readiness minus title paint: how long visible content is not yet interactive; zero or negative when content becomes interactive no later than it is painted                     |
+| TBT, long tasks              | Long tasks starting after FCP and up to 2 s after readiness; blocking time is the sum of their durations above 50 ms                                                            |
+| JavaScript and transfer size | Resource Timing `transferSize` and `decodedBodySize` of scripts, and of all resources with the document                                                                         |
+| CLS                          | Layout shifts without recent input; a correctness control                                                                                                                       |
+
+| Condition | Value                                                                                                                       |
+| --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Desktop   | 1440×900, no throttling                                                                                                     |
+| Mobile    | 390×844, CPU slowed 4× and network emulated as Slow 4G (150 ms latency, 1.6 Mbit/s down, 750 kbit/s up)                     |
+| Cold      | New browser context and cleared HTTP cache for every navigation                                                             |
+| Warm      | Second navigation in the same context after one navigation to the page                                                      |
+| Order     | Every repetition runs all cells in a seeded random order; the server receives three warm-up requests per route before a run |
+
+Chromium applies the emulated latency and bandwidth while the response body is received, not before the response headers. In the mobile profile TTFB therefore shows the server time only, while `responseEnd`, paints and readiness include the emulated network.
+
+Summaries report the median, quartiles, interquartile range, minimum, maximum and count per cell. Navigations with a page error or without readiness within 60 s are counted and excluded from the statistics.
