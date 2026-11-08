@@ -85,7 +85,8 @@ const composeFiles = [
   'infra/compose.yaml',
   ...(target.composeFile ? ['-f', target.composeFile] : []),
 ];
-const runnerImage = `nir3-acceptance:${app}`;
+// One runner image serves every target; it contains the whole workspace.
+const runnerImage = 'nir3-acceptance:latest';
 // The browser runs on CPUs that the production services do not use (see infra/compose.yaml).
 const browserCpuset = process.env.BENCH_BROWSER_CPUSET ?? '4-7';
 await mkdir(output, { recursive: true });

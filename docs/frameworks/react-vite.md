@@ -73,8 +73,8 @@ For local development, build fixtures and start the API as for Astro, then run `
 The application-specific browser checks run in the pinned Linux/Chromium image:
 
 ```bash
-docker build -f infra/acceptance.Dockerfile -t nir3-acceptance:react-vite .
-docker run --rm --network host --ipc=host -v "$PWD/artifacts:/workspace/artifacts" -v "$PWD/test-results:/workspace/test-results" nir3-acceptance:react-vite npm run test:browser --workspace @nir3/react-vite
+docker build -f infra/acceptance.Dockerfile -t nir3-acceptance:latest .
+docker run --rm --network host --ipc=host -v "$PWD/artifacts:/workspace/artifacts" -v "$PWD/test-results:/workspace/test-results" nir3-acceptance:latest npm run test:browser --workspace @nir3/react-vite
 ```
 
 They cover the CSR shell, behavior without JavaScript, API counts, auxiliary navigation, showcase URL, history and ordering, request cancellation, product and cart scenarios and the 12 shared visual references. Product interaction tests are shared with Astro; CSR assertions wait for API readiness.
