@@ -1,0 +1,17 @@
+---
+import StreamedShowcase from '../../../components/mode-benchmark/StreamedShowcase.astro';
+import BenchmarkLayout from '../../../layouts/BenchmarkLayout.astro';
+import '@nir3/styles/mode-benchmark.css';
+
+export const prerender = false;
+Astro.response.headers.set('X-Render-Mode', 'ssr-stream');
+---
+
+<BenchmarkLayout
+  title="Astro потоковый SSR с гидратацией — NIR3 Benchmark"
+  description="Контролируемый режим потокового SSR витрины"
+  pageId="mode-benchmark"
+  renderMode="ssr-stream"
+>
+  <StreamedShowcase />
+</BenchmarkLayout>

@@ -28,15 +28,18 @@ Unknown showcases and products call `notFound()` and return 404 with the route e
 
 ## Experiment B routes
 
-All three routes render one local port of the Astro `ShowcaseModeApp` Client Component with the canonical input. The business DOM and the canonical action sequence are compared with the accepted Astro B evidence.
+All four routes render one local port of the Astro `ShowcaseModeApp` Client Component with the canonical input. The business DOM and the canonical action sequence are compared with the accepted Astro B evidence.
 
-| Route                      | Next configuration                                                                         | Initial data        | Initial HTML   | Server / browser data requests |
-| -------------------------- | ------------------------------------------------------------------------------------------ | ------------------- | -------------- | ------------------------------ |
-| `/benchmark/rendering/ssg` | `force-static`, `initialData` from fixtures at build                                       | Fixtures at build   | 24 products    | 0 / 0                          |
-| `/benchmark/rendering/ssr` | `force-dynamic`, `initialData` from a request-time API call                                | Server API request  | 24 products    | 1 / 0                          |
-| `/benchmark/rendering/csr` | `force-static` page with a Client Component wrapper using `next/dynamic` with `ssr: false` | Browser API request | Fixed skeleton | 0 / 1                          |
+| Route                             | Next configuration                                                                         | Initial data        | Initial HTML                                    | Server / browser data requests |
+| --------------------------------- | ------------------------------------------------------------------------------------------ | ------------------- | ----------------------------------------------- | ------------------------------ |
+| `/benchmark/rendering/ssg`        | `force-static`, `initialData` from fixtures at build                                       | Fixtures at build   | 24 products                                     | 0 / 0                          |
+| `/benchmark/rendering/ssr`        | `force-dynamic`, `initialData` from a request-time API call                                | Server API request  | 24 products                                     | 1 / 0                          |
+| `/benchmark/rendering/ssr-stream` | `force-dynamic`, an async Server Component inside `<Suspense>`                             | Server API request  | Skeleton, then 24 products in the same response | 1 / 0                          |
+| `/benchmark/rendering/csr`        | `force-static` page with a Client Component wrapper using `next/dynamic` with `ssr: false` | Browser API request | Fixed skeleton                                  | 0 / 1                          |
 
 The CSR wrapper renders the shared skeleton on the server; the app module and its data are loaded only in the browser. The SSR response carries `X-Render-Mode: ssr`.
+
+The streamed route sends the shared skeleton as the `<Suspense>` fallback before the API response. The resolved showcase follows in the same response as a hidden block that an inline script swaps in; without JavaScript the skeleton stays visible. The response carries `X-Render-Mode: ssr-stream`.
 
 ## Islands series
 
@@ -63,11 +66,11 @@ Server requests go through the shared API client with a Next adapter in `src/lib
 - `/_next/static/` files use `public, max-age=31536000, immutable`; shared images keep the asset service headers.
 - Every `next/link` has `prefetch={false}`; initial loads make no background RSC requests. Following a link fetches the target RSC payload (`?_rsc=`); for request-time routes the server then makes the page's API requests.
 - Server HTML includes the inline RSC payload and the React runtime; this transport is part of the framework and is not removed.
-- Pages have no Suspense boundaries, so the HTML is sent after the page data is ready. The reverse proxy uses the Nginx default buffering for the frontend.
+- Pages other than `/benchmark/rendering/ssr-stream` have no Suspense boundaries, so their HTML is sent after the page data is ready. The reverse proxy does not buffer frontend responses.
 
 ## Delivery
 
-`infra/compose.next.yaml` adds the `next` service and switches the reverse proxy to it; Astro is excluded from the dependency graph. The image runs the standalone Node server on port 3000 with only its traced dependencies. HTTP compression is off at every layer, API buffering is off and API responses are `no-store`.
+`infra/compose.next.yaml` adds the `next` service and switches the reverse proxy to it; Astro is excluded from the dependency graph. The image runs the standalone Node server on port 3000 with only its traced dependencies. HTTP compression is off at every layer, the proxy buffers neither frontend nor API responses, and API responses are `no-store`.
 
 ## Running
 
@@ -84,4 +87,4 @@ For local development, build fixtures and start the API as for Astro, then run `
 
 ## Checks
 
-`npm run verify:stage -- --target next` runs the complete acceptance. Besides the shared steps it checks each canonical route over HTTP: server data requests per navigation, including a repeated request-time navigation, prerender headers, cache headers, content visible before JavaScript and the absence of fixtures in browser chunks. The browser suite in `apps/next/test/browser` reuses the shared no-JS, showcase, product, rendering-mode and visual scenarios unchanged and adds Next routes, hydration-error and cold-navigation measurement checks. The B business DOM and actions are compared with the latest passing Astro run.
+`npm run verify:stage -- --target next` runs the complete acceptance. Besides the shared steps it checks each canonical route over HTTP: server data requests per navigation, including a repeated request-time navigation, prerender headers, cache headers, content visible before JavaScript and the absence of fixtures in browser chunks. `tools/verify-streaming.mjs` checks that the streamed route sends the page shell at least 100 ms before the end of the response, without showcase data, and the data in the same response. The browser suite in `apps/next/test/browser` reuses the shared no-JS, showcase, product, rendering-mode and visual scenarios unchanged and adds Next routes, hydration-error and cold-navigation measurement checks. The B business DOM and actions are compared with the latest passing Astro run.

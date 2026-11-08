@@ -24,15 +24,18 @@ Showcase filter and sort changes submit page 1; pagination renders separate link
 
 ## Experiment B routes
 
-All three routes render one `ShowcaseModeApp` React tree with the canonical input: `motor-oils`, page 1, 24 products, `price-asc`, no filters.
+All four routes render one `ShowcaseModeApp` React tree with the canonical input: `motor-oils`, page 1, 24 products, `price-asc`, no filters.
 
-| Route                      | Astro configuration                       | Initial data        | Initial HTML   | Server / browser data requests |
-| -------------------------- | ----------------------------------------- | ------------------- | -------------- | ------------------------------ |
-| `/benchmark/rendering/ssg` | `prerender = true`, `client:load`         | Fixtures at build   | 24 products    | 0 / 0                          |
-| `/benchmark/rendering/ssr` | `prerender = false`, `client:load`        | Server API request  | 24 products    | 1 / 0                          |
-| `/benchmark/rendering/csr` | `prerender = true`, `client:only="react"` | Browser API request | Fixed skeleton | 0 / 1                          |
+| Route                             | Astro configuration                            | Initial data        | Initial HTML                                       | Server / browser data requests |
+| --------------------------------- | ---------------------------------------------- | ------------------- | -------------------------------------------------- | ------------------------------ |
+| `/benchmark/rendering/ssg`        | `prerender = true`, `client:load`              | Fixtures at build   | 24 products                                        | 0 / 0                          |
+| `/benchmark/rendering/ssr`        | `prerender = false`, `client:load`             | Server API request  | 24 products                                        | 1 / 0                          |
+| `/benchmark/rendering/ssr-stream` | `prerender = false`, data in a child component | Server API request  | Page chrome, then 24 products in the same response | 1 / 0                          |
+| `/benchmark/rendering/csr`        | `prerender = true`, `client:only="react"`      | Browser API request | Fixed skeleton                                     | 0 / 1                          |
 
-CSR here is a React application hosted by an Astro page; Astro components do not run in the browser. Direct entry with a query is normalized to the canonical input. After hydration, filtering, sorting, pagination and history navigation use the same client code in all three modes.
+CSR here is a React application hosted by an Astro page; Astro components do not run in the browser. Direct entry with a query is normalized to the canonical input. After hydration, filtering, sorting, pagination and history navigation use the same client code in all modes.
+
+The streamed route relies on in-order HTML streaming: the page awaits the API in `StreamedShowcase.astro`, so the layout and header are sent before the response from the API, and the island with 24 products follows in the same response. Astro cannot replace HTML that has already been sent, so the stream has no skeleton; without JavaScript the showcase is visible. The response carries `X-Render-Mode: ssr-stream`.
 
 ## Islands series
 
@@ -52,7 +55,7 @@ Server requests go through the shared API client with an Astro env adapter in `s
 
 ## Delivery
 
-The `astro` service in `infra/compose.yaml` runs the Node adapter server behind the Nginx reverse proxy. HTTP compression is off, frontend proxy buffering uses the Nginx default and API buffering is off. Hashed client files are served with `public, max-age=31536000, immutable` by the Node adapter; shared images come from the asset service.
+The `astro` service in `infra/compose.yaml` runs the Node adapter server behind the Nginx reverse proxy. HTTP compression is off, and the proxy buffers neither frontend nor API responses. Hashed client files are served with `public, max-age=31536000, immutable` by the Node adapter; shared images come from the asset service.
 
 ## Running
 

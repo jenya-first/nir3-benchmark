@@ -16,6 +16,8 @@ server {
     }
     location / {
         proxy_pass http://${FRONTEND_UPSTREAM};
+        # Responses pass through as the frontend writes them, so streamed HTML reaches the browser.
+        proxy_buffering off;
         proxy_set_header Host $host;
         proxy_set_header X-Request-Id $benchmark_request_id;
     }

@@ -26,15 +26,18 @@ Errors use `error()` from `load` and route `+error.svelte` pages: an invalid sho
 
 ## Experiment B routes
 
-All three routes render one Svelte port of the Astro `ShowcaseModeApp` with the canonical input. The business DOM and the canonical action sequence are compared with the accepted Astro B evidence.
+All four routes render one Svelte port of the Astro `ShowcaseModeApp` with the canonical input. The business DOM and the canonical action sequence are compared with the accepted Astro B evidence.
 
-| Route                      | SvelteKit configuration                                            | Initial data        | Initial HTML   | Server / browser data requests |
-| -------------------------- | ------------------------------------------------------------------ | ------------------- | -------------- | ------------------------------ |
-| `/benchmark/rendering/ssg` | `prerender = true`, `initialData` from fixtures at build           | Fixtures at build   | 24 products    | 0 / 0                          |
-| `/benchmark/rendering/ssr` | Request-time `load` with one API call                              | Server API request  | 24 products    | 1 / 0                          |
-| `/benchmark/rendering/csr` | `prerender = true`; the app is imported dynamically after mounting | Browser API request | Fixed skeleton | 0 / 1                          |
+| Route                             | SvelteKit configuration                                            | Initial data        | Initial HTML                              | Server / browser data requests |
+| --------------------------------- | ------------------------------------------------------------------ | ------------------- | ----------------------------------------- | ------------------------------ |
+| `/benchmark/rendering/ssg`        | `prerender = true`, `initialData` from fixtures at build           | Fixtures at build   | 24 products                               | 0 / 0                          |
+| `/benchmark/rendering/ssr`        | Request-time `load` with one API call                              | Server API request  | 24 products                               | 1 / 0                          |
+| `/benchmark/rendering/ssr-stream` | Request-time `load` returning the unawaited API promise            | Server API request  | Skeleton; data later in the same response | 1 / 0                          |
+| `/benchmark/rendering/csr`        | `prerender = true`; the app is imported dynamically after mounting | Browser API request | Fixed skeleton                            | 0 / 1                          |
 
 The CSR page prerenders the shared skeleton; the app module and its data are loaded only in the browser. History entries of the app use shallow routing (`goto(url, { shallow: true })`), so the router keeps its own history state and leaving the page and returning to it works. The SSR response carries `X-Render-Mode: ssr`.
+
+The streamed route renders the `{#await}` pending branch, the shared skeleton, before the API response. The resolved data follows in the same response as a script, and the client renders the showcase after hydration; without JavaScript the skeleton stays visible. The response carries `X-Render-Mode: ssr-stream`.
 
 ## Islands series
 
@@ -61,7 +64,7 @@ Environment variables are declared in `src/env.ts` and read through `$app/env/pr
 
 ## Delivery
 
-`infra/compose.sveltekit.yaml` adds the `sveltekit` service and switches the reverse proxy to it; Astro is excluded from the dependency graph. The image runs the `adapter-node` server (`node build`) on port 3000. HTTP compression is off at every layer, API buffering is off and API responses are `no-store`.
+`infra/compose.sveltekit.yaml` adds the `sveltekit` service and switches the reverse proxy to it; Astro is excluded from the dependency graph. The image runs the `adapter-node` server (`node build`) on port 3000. HTTP compression is off at every layer, the proxy buffers neither frontend nor API responses, and API responses are `no-store`.
 
 ## Running
 
@@ -78,4 +81,4 @@ For local development, build fixtures and start the API as for Astro, then run `
 
 ## Checks
 
-`npm run verify:stage -- --target sveltekit` runs the complete acceptance. Besides the shared steps it checks each canonical route over HTTP (`tools/verify-server-http.mjs`): server data requests per navigation, including a repeated request-time navigation, prerendered output, content visible before JavaScript and the absence of fixtures in browser chunks. The browser suite in `apps/sveltekit/test/browser` reuses the shared scenarios unchanged and adds routes, error statuses, history and cold-navigation measurement checks. Svelte repairs a failed hydration silently in production by mounting the app again, so the route checks also require the server `<main>` element to survive hydration and its text to match the server HTML. The B business DOM and actions are compared with the latest passing Astro run.
+`npm run verify:stage -- --target sveltekit` runs the complete acceptance. Besides the shared steps it checks each canonical route over HTTP (`tools/verify-server-http.mjs`): server data requests per navigation, including a repeated request-time navigation, prerendered output, content visible before JavaScript and the absence of fixtures in browser chunks. `tools/verify-streaming.mjs` checks that the streamed route sends the page shell at least 100 ms before the end of the response, without showcase data, and the data in the same response. The browser suite in `apps/sveltekit/test/browser` reuses the shared scenarios unchanged and adds routes, error statuses, history and cold-navigation measurement checks. Svelte repairs a failed hydration silently in production by mounting the app again, so the route checks also require the server `<main>` element to survive hydration and its text to match the server HTML. The B business DOM and actions are compared with the latest passing Astro run.

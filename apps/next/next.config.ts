@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/benchmark/rendering/ssr', headers: [{ key: 'X-Render-Mode', value: 'ssr' }] },
+      {
+        source: '/benchmark/rendering/ssr-stream',
+        headers: [{ key: 'X-Render-Mode', value: 'ssr-stream' }],
+      },
     ];
   },
   async rewrites() {

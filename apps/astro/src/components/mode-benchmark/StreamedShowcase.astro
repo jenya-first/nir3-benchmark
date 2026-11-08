@@ -1,0 +1,39 @@
+---
+import { BENCH_DATASET_VERSION } from 'astro:env/server';
+import type { ShowcasePageResponse } from '@nir3/benchmark-shared/api/types';
+import ShowcaseModeApp from './ShowcaseModeApp.js';
+import { serverApi } from '../../lib/api/server-client.js';
+
+// The page streams in order: everything before this component is sent while it waits for data.
+let initialData: ShowcasePageResponse | null = null;
+try {
+  initialData = await serverApi.getShowcase('motor-oils', {
+    page: 1,
+    pageSize: 24,
+    sort: 'price-asc',
+    quality: [],
+    viscosity: [],
+    brand: [],
+  });
+} catch {
+  // The status line is already sent; the error UI replaces the showcase in the stream.
+}
+---
+
+{
+  initialData ? (
+    <ShowcaseModeApp
+      initialData={initialData}
+      expectedDatasetVersion={BENCH_DATASET_VERSION}
+      mode="ssr-stream"
+      client:load
+    />
+  ) : (
+    <section class="mode-error">
+      <>
+        <h1>Витрина временно недоступна</h1>
+        <p>Не удалось получить данные benchmark API.</p>
+      </>
+    </section>
+  )
+}

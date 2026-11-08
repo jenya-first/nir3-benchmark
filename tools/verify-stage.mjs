@@ -28,6 +28,7 @@ const targets = {
         ['run', 'performance:smoke'],
         { ASTRO_ORIGIN: 'http://127.0.0.1:8080' },
       ],
+      ['streaming', 'node', ['tools/verify-streaming.mjs', '--target', 'astro']],
     ],
   },
   'react-vite': {
@@ -45,14 +46,20 @@ const targets = {
     referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
     playwrightConfig: 'apps/next/playwright.config.ts',
     comparesWithAstro: true,
-    checks: [['next-http', 'node', ['tools/verify-server-http.mjs', '--target', 'next']]],
+    checks: [
+      ['next-http', 'node', ['tools/verify-server-http.mjs', '--target', 'next']],
+      ['streaming', 'node', ['tools/verify-streaming.mjs', '--target', 'next']],
+    ],
   },
   sveltekit: {
     composeFile: 'infra/compose.sveltekit.yaml',
     referenceRoute: '/benchmark/rendering/{ssg,ssr,csr}',
     playwrightConfig: 'apps/sveltekit/playwright.config.ts',
     comparesWithAstro: true,
-    checks: [['sveltekit-http', 'node', ['tools/verify-server-http.mjs', '--target', 'sveltekit']]],
+    checks: [
+      ['sveltekit-http', 'node', ['tools/verify-server-http.mjs', '--target', 'sveltekit']],
+      ['streaming', 'node', ['tools/verify-streaming.mjs', '--target', 'sveltekit']],
+    ],
   },
   nuxt: {
     composeFile: 'infra/compose.nuxt.yaml',

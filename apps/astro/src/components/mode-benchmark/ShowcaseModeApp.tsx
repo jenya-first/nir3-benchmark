@@ -12,7 +12,7 @@ import { formatRubles } from '@nir3/benchmark-shared/money';
 interface ShowcaseModeAppProps {
   initialData: ShowcasePageResponse | null;
   expectedDatasetVersion: string;
-  mode: 'ssg' | 'ssr' | 'csr';
+  mode: 'ssg' | 'ssr' | 'ssr-stream' | 'csr';
 }
 type FilterKey = 'quality' | 'viscosity' | 'brand';
 

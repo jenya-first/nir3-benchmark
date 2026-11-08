@@ -48,7 +48,7 @@ Values are embedded at build time. Browser API requests go through the shared AP
 
 `infra/compose.react-vite.yaml` adds the `react-vite` service and switches the reverse proxy to it; Astro is excluded from the dependency graph. Nginx serves the production `dist` with SPA fallback; missing scripts, images and API paths return real errors. Vite files use `/_frontend/`, while shared images keep `/assets/` and `/design/`.
 
-HTTP compression is off, frontend proxy buffering uses the Nginx default, API buffering is off and API responses are `no-store`. HTML uses `public, max-age=0`; hashed frontend files use `public, max-age=31536000, immutable`, as in the Astro Node adapter. Measurements use this production delivery, not Vite dev or preview.
+HTTP compression is off, the proxy buffers neither frontend nor API responses, and API responses are `no-store`. HTML uses `public, max-age=0`; hashed frontend files use `public, max-age=31536000, immutable`, as in the Astro Node adapter. Measurements use this production delivery, not Vite dev or preview.
 
 ## Running
 

@@ -34,21 +34,32 @@ Server-rendered implementations show the main content without JavaScript; the CS
 
 Within one framework, the rendering-mode routes use one component tree, the same styles, handlers and API endpoint. Only the place and time of initial rendering and of the first data request differ. All modes start from the canonical input: `motor-oils`, page 1, 24 products, `price-asc`, no filters. Direct entry with a query is normalized to this input; filtered deep links belong to experiment A. Subsequent filtering, sorting, pagination and history navigation use the same client code.
 
-| Mode | Initial HTML   | Server / browser data requests |
-| ---- | -------------- | ------------------------------ |
-| SSG  | 24 products    | 0 / 0                          |
-| SSR  | 24 products    | 1 / 0                          |
-| CSR  | Fixed skeleton | 0 / 1                          |
+| Mode         | Initial HTML                                              | Server / browser data requests |
+| ------------ | --------------------------------------------------------- | ------------------------------ |
+| SSG          | 24 products                                               | 0 / 0                          |
+| SSR          | 24 products, sent after the API response                  | 1 / 0                          |
+| Streamed SSR | Page shell first, the showcase later in the same response | 1 / 0                          |
+| CSR          | Fixed skeleton                                            | 0 / 1                          |
 
-| Framework    | Routes                                     |
-| ------------ | ------------------------------------------ |
-| Astro        | `/benchmark/rendering/{ssg,ssr,csr}`       |
-| React + Vite | `/benchmark/rendering/csr` (CSR reference) |
-| Next.js      | `/benchmark/rendering/{ssg,ssr,csr}`       |
-| SvelteKit    | `/benchmark/rendering/{ssg,ssr,csr}`       |
-| Nuxt         | `/benchmark/rendering/{ssg,ssr,csr}`       |
+| Framework    | Routes                                          |
+| ------------ | ----------------------------------------------- |
+| Astro        | `/benchmark/rendering/{ssg,ssr,ssr-stream,csr}` |
+| React + Vite | `/benchmark/rendering/csr` (CSR reference)      |
+| Next.js      | `/benchmark/rendering/{ssg,ssr,ssr-stream,csr}` |
+| SvelteKit    | `/benchmark/rendering/{ssg,ssr,ssr-stream,csr}` |
+| Nuxt         | `/benchmark/rendering/{ssg,ssr,csr}`            |
 
-Ready business DOM and the canonical action sequence are compared across modes and frameworks, excluding only predefined diagnostic attributes; adjacent text nodes are compared as one text run.
+Streamed SSR sends the page shell before the API response and the showcase data later in the same response, without a browser data request. The shell differs by framework, because each framework streams differently:
+
+| Framework | Streaming mechanism                                  | Shell                    | How the showcase appears                                         | Without JavaScript |
+| --------- | ---------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- | ------------------ |
+| Astro     | In-order HTML streaming up to the awaiting component | Page chrome, no skeleton | Server HTML appended to the stream                               | Showcase           |
+| Next.js   | `<Suspense>` with the skeleton as fallback           | Page chrome and skeleton | Server HTML streamed in a hidden block, swapped by inline script | Skeleton           |
+| SvelteKit | Unawaited promise from `load` with `{#await}`        | Page chrome and skeleton | Data streamed in a script; the client renders the showcase       | Skeleton           |
+
+Nuxt and React + Vite have no comparable mechanism and have no streamed route.
+
+Ready business DOM and the canonical action sequence are compared across all modes and frameworks, excluding only predefined diagnostic attributes; adjacent text nodes are compared as one text run.
 
 ## Islands series: interactive zones with controlled load
 
@@ -74,7 +85,7 @@ A work unit is a fixed number of integer operations executed synchronously while
 
 ## Shared implementation and topology
 
-Production Compose runs the selected application, a Fastify API, local asset serving and an Nginx reverse proxy. The proxy configuration is one template for every application; each Compose override only selects the frontend upstream. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`. Every application is measured through the same production delivery: HTTP compression off, API responses `no-store` and unbuffered, hashed frontend files immutable. The API applies a fixed delay of 150 ms to data responses; the optional `delay` query parameter overrides it for one request (0–10 000 ms) and is used only by the islands series.
+Production Compose runs the selected application, a Fastify API, local asset serving and an Nginx reverse proxy. The proxy configuration is one template for every application; each Compose override only selects the frontend upstream. The public origin is `http://127.0.0.1:8080`; browser API calls use `/api/`, images use `/assets/`, and design resources use `/design/`. Every application is measured through the same production delivery: HTTP compression off, API and frontend responses unbuffered by the proxy, API responses `no-store`, hashed frontend files immutable. The API applies a fixed delay of 150 ms to data responses; the optional `delay` query parameter overrides it for one request (0–10 000 ms) and is used only by the islands series.
 
 - `packages/contracts`: OpenAPI schema and generated TypeScript types.
 - `packages/fixtures`: fixed dataset, validation and integrity metadata; server/build use only.

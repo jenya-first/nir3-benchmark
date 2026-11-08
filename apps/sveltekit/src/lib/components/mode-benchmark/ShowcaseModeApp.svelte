@@ -15,7 +15,7 @@
   interface Props {
     initialData: ShowcasePageResponse | null;
     expectedDatasetVersion: string;
-    mode: 'ssg' | 'ssr' | 'csr';
+    mode: 'ssg' | 'ssr' | 'ssr-stream' | 'csr';
   }
   type FilterKey = 'quality' | 'viscosity' | 'brand';
 

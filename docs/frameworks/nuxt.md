@@ -44,7 +44,7 @@ All three routes render one Vue port of the Astro `ShowcaseModeApp` with the can
 | `/benchmark/rendering/ssr` | Request-time `useAsyncData` with one API call        | Server API request  | 24 products    | 1 / 0                          |
 | `/benchmark/rendering/csr` | Prerendered `<ClientOnly>` with a lazy app component | Browser API request | Fixed skeleton | 0 / 1                          |
 
-The CSR page prerenders the shared skeleton as the `<ClientOnly>` fallback; the app chunk and its data are loaded only in the browser. History entries of the app change only the query through Vue Router, so the page is not reloaded. Form defaults are rendered as attributes (`:checked.attr`, `:selected.attr`), as in the React implementations. The SSR response carries `X-Render-Mode: ssr`.
+The CSR page prerenders the shared skeleton as the `<ClientOnly>` fallback; the app chunk and its data are loaded only in the browser. History entries of the app change only the query through Vue Router, so the page is not reloaded. Form defaults are rendered as attributes (`:checked.attr`, `:selected.attr`), as in the React implementations. The SSR response carries `X-Render-Mode: ssr`. Nuxt has no mechanism to stream the page shell before its data, so there is no streamed SSR route.
 
 ## Islands series
 
@@ -71,7 +71,7 @@ The CSR page prerenders the shared skeleton as the `<ClientOnly>` fallback; the 
 
 ## Delivery
 
-`infra/compose.nuxt.yaml` adds the `nuxt` service and switches the reverse proxy to it; Astro is excluded from the dependency graph. The image runs the Nitro server (`.output/server/index.mjs`) on port 3000 with its traced dependencies. HTTP compression is off at every layer, API buffering is off and API responses are `no-store`.
+`infra/compose.nuxt.yaml` adds the `nuxt` service and switches the reverse proxy to it; Astro is excluded from the dependency graph. The image runs the Nitro server (`.output/server/index.mjs`) on port 3000 with its traced dependencies. HTTP compression is off at every layer, the proxy buffers neither frontend nor API responses, and API responses are `no-store`.
 
 ## Running
 

@@ -1,12 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '../support/test.js';
-import {
-  applyModeAction,
-  assertShowcase,
-  businessDom,
-  modeActions,
-  waitForMode,
-} from '@nir3/test-kit';
+import { captureModeSequence } from '../support/modes.js';
+import { modeActions, waitForMode } from '@nir3/test-kit';
 
 test('B modes normalize initial queries and share business DOM, actions and history', async ({
   page,
@@ -15,32 +10,9 @@ test('B modes normalize initial queries and share business DOM, actions and hist
   const snapshots: Record<string, unknown[]> = {};
   const counts: Record<string, number> = {};
   for (const mode of ['ssg', 'ssr', 'csr']) {
-    let count = 0;
-    const onRequest = (request: import('@playwright/test').Request) => {
-      if (new URL(request.url()).pathname === '/api/v1/showcases/motor-oils') count++;
-    };
-    page.on('request', onRequest);
-    await page.goto(`/benchmark/rendering/${mode}?page=2&quality=premium&sort=price-desc`);
-    await waitForMode(page);
-    await expect(page).toHaveURL(new RegExp(`/benchmark/rendering/${mode}$`));
-    counts[mode] = count;
-    expect(count).toBe(mode === 'csr' ? 1 : 0);
-    snapshots[mode] = [];
-    const capture = async () => {
-      const query = new URL(page.url()).search;
-      await assertShowcase(
-        page,
-        await (await request.get(`/api/v1/showcases/motor-oils${query}`)).json(),
-        true,
-      );
-      snapshots[mode]!.push(await businessDom(page));
-    };
-    await capture();
-    for (const action of modeActions) {
-      await applyModeAction(page, action);
-      await capture();
-    }
-    page.off('request', onRequest);
+    const result = await captureModeSequence(page, request, mode, mode === 'csr' ? 1 : 0);
+    counts[mode] = result.initialBrowserRequests;
+    snapshots[mode] = result.snapshots;
   }
   expect(snapshots.ssr).toEqual(snapshots.ssg);
   expect(snapshots.csr).toEqual(snapshots.ssg);
