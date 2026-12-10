@@ -1,0 +1,10 @@
+{
+  "seed": 20261207,
+  "target": "astro",
+  "series": "b",
+  "routes": "ssg,ssr,csr",
+  "profiles": "desktop,mobile",
+  "cache": "cold",
+  "repetitions": 10,
+  "aaPairs": 10
+}
